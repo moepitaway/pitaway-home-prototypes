@@ -548,22 +548,29 @@
   .nwa__also a { color:var(--ink); font-weight:700; text-decoration:none; border-bottom:2px solid var(--red); }
   .nwa__also a:hover { color:var(--red); text-decoration:none; }
 
-  /* ---- Dill Fries band (brand yellow) ---- */
-  .dla { background:radial-gradient(90% 140% at 22% 50%, #ffe94d 0%, #ffde17 45%, #f5c800 100%); color:#161616; position:relative; overflow:hidden; padding:70px 0; }
-  .dla__in { max-width:1180px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:40px; position:relative; z-index:1; }
-  .dla__media { position:relative; justify-self:center; width:min(100%,470px); }
-  .dla__media img { width:100%; height:auto; display:block; transform:rotate(-7deg); filter:drop-shadow(0 26px 30px rgba(90,60,0,.35)); }
-  .dla__stamp { display:inline-block; background:#cf1818; color:#fff; font-family:'Code Bold','Rubik',sans-serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase; padding:6px 14px; border-radius:6px; margin-bottom:14px; }
-  .dla__eyebrow { font-family:'Code Bold','Rubik',sans-serif; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#8a5a00; margin-bottom:10px; display:block; }
-  .dla__pun { font-family:'Semringah',cursive; font-size:clamp(30px,3.4vw,44px); line-height:1; color:#cf1818; margin:0 0 6px; }
-  .dla__name { font-family:'Code Bold','Rubik',sans-serif; font-size:clamp(46px,6vw,84px); line-height:.9; text-transform:uppercase; margin:0 0 18px; color:#161616; letter-spacing:-.01em; }
-  .dla__chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; padding:0; list-style:none; }
-  .dla__chips li { font-size:13px; font-weight:700; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.55); border:1px solid rgba(0,0,0,.1); }
-  .dla__note { font-size:15px; line-height:1.55; color:#3b3320; margin:0 0 26px; max-width:440px; }
-  .dla__note b { color:#161616; }
-  .dla__btn { display:inline-flex; align-items:center; gap:10px; padding:15px 32px; border-radius:999px; background:#161616; color:#fff; font-family:'Code Bold','Rubik',sans-serif; font-size:14px; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; box-shadow:0 12px 26px rgba(0,0,0,.2); transition:transform .25s ease, background .25s ease; }
-  .dla__btn:hover { transform:translateY(-2px); background:#cf1818; color:#fff; text-decoration:none; }
-  .dla__btn img { width:18px; height:auto; }
+  /* ---- Dill Fries card (same as design G) ---- */
+  .dlg { --red:#cf1818; --ink:#171717; background:#fff; padding:44px 0 6px; }
+  .dlg__card { max-width:1132px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:30px; background:#fff8d6; border-radius:22px; padding:20px 40px 20px 20px; }
+  .dlg__photo { background:#ffde17; border-radius:16px; display:flex; align-items:center; justify-content:center; padding:18px; }
+  .dlg__photo img { width:100%; max-width:360px; height:auto; filter:drop-shadow(0 18px 18px rgba(90,60,0,.3)); }
+  .dlg__tag { display:inline-block; font-family:'Code Bold','Rubik',sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--red); margin-bottom:8px; }
+  .dlg__name { font-family:'Code Bold','Rubik',sans-serif; font-size:clamp(34px,4vw,52px); line-height:1; text-transform:uppercase; color:var(--ink); margin:0 0 10px; }
+  .dlg__desc { font-size:16px; line-height:1.55; color:#3b3320; margin:0 0 4px; }
+  .dlg__plus { font-size:14.5px; color:#5b4c1c; margin:0 0 18px; }
+  .dlg__plus b { color:var(--ink); }
+  .dlg__btn { display:inline-flex; align-items:center; gap:10px; font-family:'Code Bold','Rubik',sans-serif; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--red); padding:13px 26px; border-radius:999px; text-decoration:none; transition:background .25s ease; }
+  .dlg__btn:hover { background:var(--ink); color:#fff; text-decoration:none; }
+  .dlg__btn img { width:17px; }
+  @media (max-width:991px){
+    .dlg { padding:36px 24px 6px; }
+    .dlg__card { gap:20px; padding:16px 24px 16px 16px; }
+  }
+  @media (max-width:700px){
+    .dlg { padding:28px 16px 6px; }
+    .dlg__card { grid-template-columns:1fr; gap:14px; padding:14px 14px 20px; text-align:center; border-radius:18px; }
+    .dlg__photo img { max-width:230px; }
+    .dlg__btn { width:100%; justify-content:center; }
+  }
 
   /* reveal (only when JS is running) */
   .nw-js .nw-rise { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -599,10 +606,6 @@
     .nwt__img, .nwt--soup .nwt__img, .nwt--wings .nwt__img, .nwt--wrap .nwt__img { width:40%; right:12px; bottom:auto; top:50%; transform:translateY(-50%); }
     .nwt:hover .nwt__img { transform:translateY(-50%); }
     .nwa__also { font-size:14px; line-height:1.8; }
-    .dla { padding:48px 0 52px; }
-    .dla__in { grid-template-columns:1fr; gap:16px; padding:0 16px; text-align:left; }
-    .dla__media { width:min(78%,320px); }
-    .dla__btn { width:100%; justify-content:center; }
   }
   @media (max-width:360px){
     .nwt__copy, .nwt--soup .nwt__copy, .nwt--wings .nwt__copy, .nwt--wrap .nwt__copy { max-width:57%; padding-left:16px; }
@@ -659,17 +662,15 @@
   </div>
 </section>
 
-<section class="dla" aria-label="Dill Fries, limited time">
-  <div class="dla__in">
-    <div class="dla__media nw-rise">
-      <img loading="lazy" src="menu-images/dill-fries.png?v=20261003a" alt="Dill Fries with creamy dill, pickles and feta">
-    </div>
-    <div class="dla__copy nw-rise">
-      <span class="dla__stamp">Limited time</span>
-      <h2 class="dla__name">Dill Fries</h2>
-      <p class="dla__note">Crispy fries topped with creamy dill, pickles and feta.</p>
-      <p class="dla__note">Add our <b>new Dill Sauce</b> to any Sandweech or Bowl.</p>
-      <a class="dla__btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Get Dill Fries</a>
+<section class="dlg" aria-label="Dill Fries, limited time">
+  <div class="dlg__card nw-rise">
+    <div class="dlg__photo"><img loading="lazy" src="menu-images/dill-fries.png?v=20261003a" alt="Dill Fries with creamy dill, pickles and feta"></div>
+    <div>
+      <span class="dlg__tag">Limited time</span>
+      <h2 class="dlg__name">Dill Fries</h2>
+      <p class="dlg__desc">Crispy fries topped with creamy dill, pickles and feta.</p>
+      <p class="dlg__plus">Add our <b>new Dill Sauce</b> to any Sandweech or Bowl.</p>
+      <a class="dlg__btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Get Dill Fries</a>
     </div>
   </div>
 </section>
