@@ -758,6 +758,17 @@
   @media (max-width:380px) { .qt-box .g-recaptcha { transform:scale(.86); transform-origin:center top; } }
   @media (max-width:340px) { .qt-box .g-recaptcha { transform:scale(.78); } }
   @media (max-width:991px) { .qt-box .row:has(.qtp) { grid-template-columns:minmax(0, 1fr); row-gap:34px; } .qtp__print { max-width:min(92%, 520px); } }
+  /* New on the menu: title, "Just added", dish name and tag read as one group */
+  .fli__row { margin-top:6px !important; }
+  .fli .mb-plaque--wide { line-height:1.1; }
+  .fls-row .fls:first-child, .fls-row .fls { padding-top:14px !important; }
+  .fls__name { line-height:.95 !important; }
+  .fls__tag { margin-top:4px !important; display:inline-block; line-height:1.1; }
+  .fls__dish { margin-top:10px !important; }
+  @media (max-width:991px) { .fls-row .fls + .fls { padding-top:46px !important; } }
+  /* Made by hand: never clip the script word */
+  .pp-before-save { overflow:visible !important; }
+  .pph__title em { display:inline-block; padding-top:.06em; }
   /* ---------- spacing audit (Dec 12): one rhythm between sections. --s = gap between sections;
      a section only pads its top, so two paddings never stack ---------- */
   :root { --s:clamp(56px, 6.4vw, 96px); }
@@ -999,10 +1010,10 @@
     .byo2__table { aspect-ratio:auto; padding:0; display:grid; grid-template-columns:40% 18% 42%; grid-template-areas:"bowl bowl ts" "tb sw sw"; align-items:start; row-gap:0; }
     .byo2__d { position:static; width:auto !important; }
     .byo2__d--bowl { grid-area:bowl; }
-    .byo2__d--sw { grid-area:sw; margin-top:-4%; }
+    .byo2__d--sw { grid-area:sw; margin-top:-13vw; position:relative; z-index:2; }  /* overlaps the bowl's corner on purpose, like desktop */
     .byo2__tag { position:static; }
     .byo2__tag--bowl { grid-area:tb; text-align:left; padding:8px 0 0 calc((100vw - 320px) * .14 + 10px); align-self:start; }  /* nudged in from the edge; more on wider phones */
-    .byo2__tag--sw { grid-area:ts; text-align:right; padding:0 calc((100vw - 320px) * .14 + 8px) 6px 0; align-self:end; }
+    .byo2__tag--sw { grid-area:ts; text-align:right; padding:0 calc((100vw - 320px) * .14 + 8px) calc(13vw + 6px) 0; align-self:end; }
     .byo2__tag .byo__name { font-size:clamp(20px, 6.4vw, 27px); white-space:normal; line-height:.92; }
     .byo2__tag .byo__name em { display:block; line-height:.78; }
     .byo2__tag span { margin-top:-5px; }
