@@ -394,10 +394,10 @@
   .mb-js .mb [data-in] { transform:translateY(44px); transition:opacity .8s ease, transform 1s cubic-bezier(.16,1,.3,1); }
   .mb-js .mb [data-in].is-in, .mb-js .mb .fla__item[data-in].is-in { opacity:1; transform:none; }
   .mb-js .fl-anim .fl-cup, .mb-js .fl-anim .fl-hero { opacity:0; }
-  .mb-js .fl-anim.is-in .fl-cup.is-ready { animation:flCup 1.15s cubic-bezier(.2,1.12,.36,1) both; animation-delay:calc(.15s + var(--i, 0) * .08s); }
-  .mb-js .fl-anim.is-in .fl-hero.is-ready { animation:flHero 1.2s cubic-bezier(.16,1,.3,1) both; }
+  .mb-js .fl-anim.is-in .fl-cup.is-ready { animation:flCup .95s cubic-bezier(.2,1.12,.36,1) both; animation-delay:calc(.06s + var(--i, 0) * .05s); }
+  .mb-js .fl-anim.is-in .fl-hero.is-ready { animation:flHero .8s cubic-bezier(.16,1,.3,1) both; }
   @keyframes flCup  { from { opacity:0; transform:translate(-50%,-50%) translate(calc(var(--dx, 0) * 1px), calc(var(--dy, 60) * 1px)) rotate(calc(var(--r, 0) * 1deg)) scale(.86); } 40% { opacity:1; } to { opacity:1; transform:translate(-50%,-50%); } }
-  @keyframes flHero { from { opacity:0; transform:translate(-50%,-50%) translateY(60px) scale(.88) rotate(-6deg); } to { opacity:1; transform:translate(-50%,-50%); } }
+  @keyframes flHero { from { opacity:0; transform:translate(-50%,-50%) translateY(40px) scale(.92) rotate(-4deg); } 35% { opacity:1; } to { opacity:1; transform:translate(-50%,-50%); } }
 
   /* ---------- spread stage: dish in the middle, ingredients around it, scales with the screen ---------- */
   .fl-stage { position:relative; max-width:1120px; margin:0 auto; aspect-ratio:1120 / 600; }
@@ -490,6 +490,17 @@
   .stuff-box .heading-title p { background:none !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important; margin-top:18px !important;
     font-family:'Oswald', sans-serif !important; font-weight:500 !important; font-size:clamp(15px, 1.45vw, 21px) !important; letter-spacing:.14em !important; text-transform:uppercase; color:#5f564c !important; max-width:none !important; margin-top:10px !important; }
 
+  /* ---------- email signup: Subscribe text centred in its button, button never touching the card edge ---------- */
+  .qt-box .sib-form-block__button { display:inline-flex !important; align-items:center; justify-content:center; height:52px !important; line-height:1 !important; padding:0 42px !important;
+    font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:16px !important; letter-spacing:.1em !important; text-transform:uppercase; box-shadow:none !important; }
+  .qt-box .sib-form-block { text-align:center; }
+  .qt-box.qt-background { padding-bottom:56px !important; }
+
+  /* ---------- tighter hand-off from Our Menu into More Protein ---------- */
+  .stuff-box { padding-bottom:0 !important; }
+  .stuff-box .row:last-child, .stuff-box .row:last-child > [class*="col"], .stuff-box .row:last-child .our-team { margin-bottom:0 !important; }
+  .protein-promo { padding-top:clamp(60px, 6.6vw, 96px) !important; }
+
   /* ---------- tablet ---------- */
   @media (max-width:991px) {
     .flc__in { grid-template-columns:1fr; gap:34px; text-align:center; }
@@ -504,6 +515,7 @@
     .fl-stage { aspect-ratio:1 / var(--mr, 1.3); }
     .fl-hero { width:var(--mhw, 62%) !important; top:var(--mhy, 50%); }
     .fl-cup { left:var(--mx, var(--x)); top:var(--my, var(--y)); width:var(--mcw, 23%); }
+    .fl-cup { --dy:12 !important; }  /* phones: cups slide in from the sides only, never across the text above */
     .fl-cup figcaption { position:relative; left:50%; transform:translateX(-50%); display:block; width:max-content; font-size:10.5px !important; letter-spacing:.02em; margin-top:8px; }
     .fl-stage--5 { margin-bottom:24px; }
     .flt { padding-top:14px; }
@@ -569,15 +581,15 @@
       <h2 class="mb-title flb__title" data-in>Build your own</h2>
       <span class="mb-plaque mb-plaque--wide" data-in style="--d:.08">Base &bull; Protein &bull; Toppings &bull; Sauce</span>
       <div class="fl-stage fl-anim flb__stage" style="--hw:38%; --hy:52%; --mhw:62%; --mhy:47%; --mr:1.12; --mcw:21%">
-        <img class="mb-food fl-hero" src="mb/newbowl.webp" width="910" height="612" alt="Pita Way Bowl with chicken shawarma over yellow rice" decoding="async" loading="lazy">
-        <figure class="fl-cup" style="--x:9%; --y:24%; --mx:13%; --my:8%; --dx:-340; --dy:-60; --r:-26; --i:0"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
-        <figure class="fl-cup" style="--x:25%; --y:12%; --mx:38%; --my:8%; --dx:-200; --dy:-200; --r:20; --i:1"><img class="mb-food" src="mb/turnips.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Pickled Turnips</figcaption></figure>
-        <figure class="fl-cup" style="--x:75%; --y:12%; --mx:62%; --my:8%; --dx:200; --dy:-200; --r:-20; --i:2"><img class="mb-food" src="mb/tourshi.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Tourshi</figcaption></figure>
-        <figure class="fl-cup" style="--x:91%; --y:24%; --mx:87%; --my:8%; --dx:340; --dy:-60; --r:26; --i:3"><img class="mb-food" src="mb/pickles.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Pickles</figcaption></figure>
-        <figure class="fl-cup" style="--x:9%; --y:72%; --mx:13%; --my:86%; --dx:-340; --dy:60; --r:22; --i:4"><img class="mb-food" src="mb/garlic.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Garlic</figcaption></figure>
-        <figure class="fl-cup" style="--x:25%; --y:86%; --mx:38%; --my:86%; --dx:-200; --dy:200; --r:-18; --i:5"><img class="mb-food" src="mb/hummus.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Hummus</figcaption></figure>
-        <figure class="fl-cup" style="--x:75%; --y:86%; --mx:62%; --my:86%; --dx:200; --dy:200; --r:18; --i:6"><img class="mb-food" src="mb/feta.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Feta</figcaption></figure>
-        <figure class="fl-cup" style="--x:91%; --y:72%; --mx:87%; --my:86%; --dx:340; --dy:60; --r:-24; --i:7"><img class="mb-food" src="mb/chipotle.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Chipotle Fire</figcaption></figure>
+        <img class="mb-food fl-hero" src="mb/newbowl.webp" width="910" height="612" alt="Pita Way Bowl with chicken shawarma over yellow rice" decoding="async" fetchpriority="low">
+        <figure class="fl-cup" style="--x:9%; --y:24%; --mx:13%; --my:8%; --dx:-340; --dy:-60; --r:-26; --i:0"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
+        <figure class="fl-cup" style="--x:25%; --y:12%; --mx:38%; --my:8%; --dx:-200; --dy:-200; --r:20; --i:1"><img class="mb-food" src="mb/turnips.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Pickled Turnips</figcaption></figure>
+        <figure class="fl-cup" style="--x:75%; --y:12%; --mx:62%; --my:8%; --dx:200; --dy:-200; --r:-20; --i:2"><img class="mb-food" src="mb/tourshi.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Tourshi</figcaption></figure>
+        <figure class="fl-cup" style="--x:91%; --y:24%; --mx:87%; --my:8%; --dx:340; --dy:-60; --r:26; --i:3"><img class="mb-food" src="mb/pickles.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Pickles</figcaption></figure>
+        <figure class="fl-cup" style="--x:9%; --y:72%; --mx:13%; --my:86%; --dx:-340; --dy:60; --r:22; --i:4"><img class="mb-food" src="mb/garlic.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Garlic</figcaption></figure>
+        <figure class="fl-cup" style="--x:25%; --y:86%; --mx:38%; --my:86%; --dx:-200; --dy:200; --r:-18; --i:5"><img class="mb-food" src="mb/hummus.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Hummus</figcaption></figure>
+        <figure class="fl-cup" style="--x:75%; --y:86%; --mx:62%; --my:86%; --dx:200; --dy:200; --r:18; --i:6"><img class="mb-food" src="mb/feta.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Feta</figcaption></figure>
+        <figure class="fl-cup" style="--x:91%; --y:72%; --mx:87%; --my:86%; --dx:340; --dy:60; --r:-24; --i:7"><img class="mb-food" src="mb/chipotle.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Chipotle Fire</figcaption></figure>
       </div>
       <div class="flb__cta" data-in><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Build yours</a><a class="mb-link" href="menu.html">See the full menu</a></div>
     </div>
@@ -701,7 +713,7 @@
   var groups = [].slice.call(document.querySelectorAll('.mb .fl-anim, .flt__line'));
   if (!('IntersectionObserver' in window)) { groups.forEach(function (g) { g.classList.add('is-in', 'is-on'); }); return; }
   // entrances run once
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px 8% 0px' });
   groups.forEach(function (g) { io.observe(g); });
   // moving lines only move while on screen
   var run = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-on', e.isIntersecting); }); });
@@ -1603,6 +1615,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 <style id="design-c-home">
+/* 2026-12-11: Subscribe text centred in its button (it sat 14px low), room under it, tighter Our Menu -> More Protein gap */
+.qt-box .sib-form-block__button { display:inline-flex !important; align-items:center; justify-content:center; height:52px !important; line-height:1 !important; padding:0 42px !important; }
+.qt-box .sib-form-block { text-align:center; }
+.qt-box.qt-background { padding-bottom:56px !important; }
+.stuff-box { padding-bottom:0 !important; }
+.stuff-box .row:last-child, .stuff-box .row:last-child > [class*="col"], .stuff-box .row:last-child .our-team { margin-bottom:0 !important; }
+.protein-promo { padding-top:clamp(60px, 6.6vw, 96px) !important; }
+
 /* Prototype C theme: warm cream canvas, protein promo + Save More restyled (markup and form untouched) */
 .protein-promo { background:#fff; border-top:0; padding:80px 0; }
 .protein-promo-video { border-radius:30px; box-shadow:0 30px 60px rgba(80,50,10,.16); }
