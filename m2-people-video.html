@@ -697,12 +697,15 @@
   .flt__line--one .flt__item figcaption { white-space:normal !important; max-width:calc(var(--sz) + 20px); margin-left:auto; margin-right:auto; line-height:1.2; }
   .flt--one + section, .flt--one + .flb { padding-top:clamp(56px, 6vw, 90px); }
   .mb-js .flt__line--one.is-paused .flt__track.is-moving { animation-play-state:paused !important; }
-  .flt__ctrl { margin-top:12px; text-align:right; }
-  .flt__pause { appearance:none; background:none; border:2px solid #161616; border-radius:999px; min-height:44px; padding:0 22px; cursor:pointer;
-    font-family:'Oswald', sans-serif; font-weight:600; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:#161616; }
-  .flt__pause:hover { background:#161616; color:#fff; }
+  .flt__ctrl { margin-top:6px; text-align:right; }
+  /* quiet pause control: a small icon, not a button that shouts */
+  .flt__pause { appearance:none; background:none; border:1.5px solid #8a7f73; border-radius:50%; width:32px; height:32px; padding:0; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; color:#5f564c; opacity:.85; transition:opacity .2s ease, color .2s ease, border-color .2s ease; }
+  .flt__pause svg { width:12px; height:12px; fill:currentColor; }
+  .flt__pause:hover { opacity:1; color:#161616; border-color:#161616; }
+  .flt__line--one { cursor:pointer; }
   .flt__pause:focus-visible { outline:3px solid #161616; outline-offset:3px; }
-  @media (max-width:767px) { .flt__ctrl { text-align:center; } }
+  @media (max-width:767px) { .flt__ctrl { padding-right:18px; } }
 
   /* the three new items: just the dish (no cups), even spacing */
   .fls__dish { height:clamp(220px, 24vw, 330px); width:min(100%, 520px); margin:clamp(14px, 2vw, 24px) auto clamp(12px, 1.6vw, 20px); }
@@ -780,9 +783,13 @@
   .flb__tab:hover { color:#161616; }
   .flb__tab[aria-selected="true"] { color:#161616; border-bottom-color:#cf1818; }
   .flb__tab:focus-visible { outline:3px solid #161616; outline-offset:4px; }
+  .flb__tab:focus:not(:focus-visible), .flt__pause:focus:not(:focus-visible) { outline:none !important; box-shadow:none !important; }
   .flb__dish { aspect-ratio:906 / 608; }
   .flb__d { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transform:scale(.96); transition:opacity .55s ease, transform .7s cubic-bezier(.22,1,.36,1); }
   .flb__d.is-on { opacity:1; transform:none; }
+  .flb__set { opacity:0; transition:opacity .5s ease; pointer-events:none; }
+  .flb__set.is-on { opacity:1; }
+  @media (prefers-reduced-motion: reduce) { .flb__set { transition:none; } }
   @media (prefers-reduced-motion: reduce) { .flb__d { transition:none; } }
   .flb { padding-bottom:clamp(40px, 5vw, 70px); }
   .flb__cta { margin-top:34px; display:flex; justify-content:center; align-items:center; gap:22px; flex-wrap:wrap; }
@@ -794,7 +801,7 @@
     <div class="fl-wrap">
       <h2 class="mb-title fll__title" data-in>56 <em>locations</em><br>open to serve&nbsp;you</h2>
       <p data-in style="--d:.08">Across Michigan, Ohio, Indiana and Tennessee, with more on the way.</p>
-      <div data-in style="--d:.14"><a class="mb-btn" href="locations.html"><img src="images/location-icon.png" alt="">Find a Pita Way</a></div>
+      <div data-in style="--d:.14"><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/location-icon.png" alt="">Find a Pita Way</a></div>
     </div>
   </section>
 </div>
@@ -915,7 +922,7 @@
         </div>
       </div>
     </div>
-    <div class="fl-wrap flt__ctrl"><button class="flt__pause" type="button" aria-pressed="false">Pause</button></div>
+    <div class="fl-wrap flt__ctrl"><button class="flt__pause" type="button" aria-label="Pause the toppings belt"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button></div>
   </section>
 
   <section class="flb" aria-label="Build your own">
@@ -929,16 +936,28 @@
       <div class="fl-stage fl-anim flb__stage" style="--hw:38%; --hy:52%; --mhw:62%; --mhy:47%; --mr:1.12; --mcw:21%">
         <div class="fl-hero flb__dish" aria-live="polite">
           <img class="mb-food flb__d is-on" data-dish="bowl" src="mb/newbowl.webp" width="906" height="608" alt="Pita Way Bowl with chicken shawarma over yellow rice" decoding="async" fetchpriority="low">
-          <img class="mb-food flb__d" data-dish="sandweech" src="mb/sandweech.webp" width="935" height="528" alt="Open-face Pita Way Sandweech with shawarma, toppings and garlic sauce" decoding="async" fetchpriority="low">
+          <img class="mb-food flb__d" data-dish="sandweech" src="mb/sandweech.webp" width="935" height="528" alt="Open-face Pita Way Sandweech with chicken, hummus, lettuce, tomatoes, pickles and white sauce" decoding="async" fetchpriority="low">
         </div>
-        <figure class="fl-cup" style="--x:9%; --y:24%; --mx:13%; --my:8%; --dx:-340; --dy:-60; --r:-26; --i:0"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
-        <figure class="fl-cup" style="--x:25%; --y:12%; --mx:38%; --my:8%; --dx:-200; --dy:-200; --r:20; --i:1"><img class="mb-food" src="mb/turnips.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Pickled Turnips</figcaption></figure>
-        <figure class="fl-cup" style="--x:75%; --y:12%; --mx:62%; --my:8%; --dx:200; --dy:-200; --r:-20; --i:2"><img class="mb-food" src="mb/tourshi.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Tourshi</figcaption></figure>
-        <figure class="fl-cup" style="--x:91%; --y:24%; --mx:87%; --my:8%; --dx:340; --dy:-60; --r:26; --i:3"><img class="mb-food" src="mb/pickles.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Pickles</figcaption></figure>
-        <figure class="fl-cup" style="--x:9%; --y:72%; --mx:13%; --my:86%; --dx:-340; --dy:60; --r:22; --i:4"><img class="mb-food" src="mb/garlic.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Garlic</figcaption></figure>
-        <figure class="fl-cup" style="--x:25%; --y:86%; --mx:38%; --my:86%; --dx:-200; --dy:200; --r:-18; --i:5"><img class="mb-food" src="mb/hummus.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Hummus</figcaption></figure>
-        <figure class="fl-cup" style="--x:75%; --y:86%; --mx:62%; --my:86%; --dx:200; --dy:200; --r:18; --i:6"><img class="mb-food" src="mb/feta.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Feta</figcaption></figure>
-        <figure class="fl-cup" style="--x:91%; --y:72%; --mx:87%; --my:86%; --dx:340; --dy:60; --r:-24; --i:7"><img class="mb-food" src="mb/chipotle.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Chipotle Fire</figcaption></figure>
+        <div class="flb__set is-on" data-dish="bowl">
+          <figure class="fl-cup" style="--x:9%; --y:24%; --mx:13%; --my:8%; --dx:-340; --dy:-60; --r:-26; --i:0"><img class="mb-food" src="mb/rice-tray.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Yellow Rice</figcaption></figure>
+          <figure class="fl-cup" style="--x:25%; --y:12%; --mx:38%; --my:8%; --dx:-200; --dy:-200; --r:20; --i:1"><img class="mb-food" src="mb/white-chicken.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">White Meat Chicken</figcaption></figure>
+          <figure class="fl-cup" style="--x:75%; --y:12%; --mx:62%; --my:8%; --dx:200; --dy:-200; --r:-20; --i:2"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
+          <figure class="fl-cup" style="--x:91%; --y:24%; --mx:87%; --my:8%; --dx:340; --dy:-60; --r:26; --i:3"><img class="mb-food" src="mb/onions.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Onions</figcaption></figure>
+          <figure class="fl-cup" style="--x:9%; --y:72%; --mx:13%; --my:86%; --dx:-340; --dy:60; --r:22; --i:4"><img class="mb-food" src="mb/cucumbers.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Cucumbers</figcaption></figure>
+          <figure class="fl-cup" style="--x:25%; --y:86%; --mx:38%; --my:86%; --dx:-200; --dy:200; --r:-18; --i:5"><img class="mb-food" src="mb/parsley.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Parsley</figcaption></figure>
+          <figure class="fl-cup" style="--x:75%; --y:86%; --mx:62%; --my:86%; --dx:200; --dy:200; --r:18; --i:6"><img class="mb-food" src="mb/feta.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Feta</figcaption></figure>
+          <figure class="fl-cup" style="--x:91%; --y:72%; --mx:87%; --my:86%; --dx:340; --dy:60; --r:-24; --i:7"><img class="mb-food" src="mb/white-sauce.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">White Sauce</figcaption></figure>
+        </div>
+        <div class="flb__set" data-dish="sandweech" aria-hidden="true">
+          <figure class="fl-cup" style="--x:9%; --y:24%; --mx:13%; --my:8%; --dx:-340; --dy:-60; --r:-26; --i:0"><img class="mb-food" src="mb/pita-bread.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Pita Bread</figcaption></figure>
+          <figure class="fl-cup" style="--x:25%; --y:12%; --mx:38%; --my:8%; --dx:-200; --dy:-200; --r:20; --i:1"><img class="mb-food" src="mb/dark-chicken.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Chicken</figcaption></figure>
+          <figure class="fl-cup" style="--x:75%; --y:12%; --mx:62%; --my:8%; --dx:200; --dy:-200; --r:-20; --i:2"><img class="mb-food" src="mb/lettuce.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Lettuce</figcaption></figure>
+          <figure class="fl-cup" style="--x:91%; --y:24%; --mx:87%; --my:8%; --dx:340; --dy:-60; --r:26; --i:3"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
+          <figure class="fl-cup" style="--x:9%; --y:72%; --mx:13%; --my:86%; --dx:-340; --dy:60; --r:22; --i:4"><img class="mb-food" src="mb/hummus.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Hummus</figcaption></figure>
+          <figure class="fl-cup" style="--x:25%; --y:86%; --mx:38%; --my:86%; --dx:-200; --dy:200; --r:-18; --i:5"><img class="mb-food" src="mb/pickles.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Pickles</figcaption></figure>
+          <figure class="fl-cup" style="--x:75%; --y:86%; --mx:62%; --my:86%; --dx:200; --dy:200; --r:18; --i:6"><img class="mb-food" src="mb/mild-peppers.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Mild Peppers</figcaption></figure>
+          <figure class="fl-cup" style="--x:91%; --y:72%; --mx:87%; --my:86%; --dx:340; --dy:60; --r:-24; --i:7"><img class="mb-food" src="mb/white-sauce.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">White Sauce</figcaption></figure>
+        </div>
       </div>
       <div class="flb__cta" data-in><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Build yours</a><a class="mb-link" href="menu.html">See the full menu</a></div>
     </div>
@@ -950,7 +969,8 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('mb-still');
   var cur = 'bowl', timer = null, seen = false, picked = false;
   function show(d) { cur = d; tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-dish') === d ? 'true' : 'false'); });
-    imgs.forEach(function (i) { i.classList.toggle('is-on', i.getAttribute('data-dish') === d); }); }
+    imgs.forEach(function (i) { i.classList.toggle('is-on', i.getAttribute('data-dish') === d); });
+    [].forEach.call(sec.querySelectorAll('.flb__set'), function (s) { var on = s.getAttribute('data-dish') === d; s.classList.toggle('is-on', on); if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); }); }
   function stop() { clearInterval(timer); timer = null; }
   function start() { if (still || picked || timer) return; timer = setInterval(function () { show(cur === 'bowl' ? 'sandweech' : 'bowl'); }, 3800); }
   tabs.forEach(function (t) { t.addEventListener('click', function () { picked = true; stop(); show(t.getAttribute('data-dish')); }); });
@@ -1010,7 +1030,9 @@
   var b = document.querySelector('.flt__pause'), line = document.querySelector('.flt__line--one'); if (!b || !line) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('mb-still');
   if (still) { b.parentNode.style.display = 'none'; return; }
-  b.addEventListener('click', function () { var p = line.classList.toggle('is-paused'); b.setAttribute('aria-pressed', p ? 'true' : 'false'); b.textContent = p ? 'Play' : 'Pause'; });
+  var PA = b.innerHTML, PL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.6.6 0 0 0 .9.5l9.2-5.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z"/></svg>';
+  function toggle() { var p = line.classList.toggle('is-paused'); b.innerHTML = p ? PL : PA; b.setAttribute('aria-label', p ? 'Play the toppings belt' : 'Pause the toppings belt'); }
+  b.addEventListener('click', toggle); line.addEventListener('click', toggle); // tapping the belt itself also stops it
 })();
 </script>
 
@@ -1572,7 +1594,7 @@
 	  <div class="container">
 		<div class="row">
 		  <div class="col-lg-12 text-center">
-			<p class="company-name">© 2025 Pita Way. All Rights Reserved. Operated by Pita Way <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a> | <a href="accessibility.html">Accessibility</a> | <a href="accessibility.html">Accessibility</a></p>
+			<p class="company-name">© 2025 Pita Way. All Rights Reserved. Operated by Pita Way <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a> | <a href="accessibility.html">Accessibility</a></p>
 		  </div>
 		</div>
 	  </div>
