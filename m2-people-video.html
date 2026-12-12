@@ -758,6 +758,20 @@
   @media (max-width:380px) { .qt-box .g-recaptcha { transform:scale(.86); transform-origin:center top; } }
   @media (max-width:340px) { .qt-box .g-recaptcha { transform:scale(.78); } }
   @media (max-width:991px) { .qt-box .row:has(.qtp) { grid-template-columns:minmax(0, 1fr); row-gap:34px; } .qtp__print { max-width:min(92%, 520px); } }
+  /* ---------- spacing audit (Dec 12): one rhythm between sections. --s = gap between sections;
+     a section only pads its top, so two paddings never stack ---------- */
+  :root { --s:clamp(56px, 6.4vw, 96px); }
+  .flc { padding-top:var(--s) !important; padding-bottom:0 !important; }
+  .byo { padding-top:var(--s) !important; padding-bottom:0 !important; }
+  .flt--one { padding-top:var(--s) !important; padding-bottom:0 !important; }
+  .stuff-box { padding-top:var(--s) !important; }
+  .fla { padding-top:var(--s) !important; padding-bottom:0 !important; }
+  .fll2--fam { margin-top:0 !important; padding-top:var(--s) !important; }
+  @media (min-width:992px) { .fll2--fam { padding-top:calc(var(--s) + 40px) !important; } }  /* the crew photo rises above the pill */
+  .protein-promo { padding-top:var(--s) !important; padding-bottom:0 !important; }
+  .kfc, section.kfc { padding-top:var(--s) !important; padding-bottom:0 !important; margin-top:0 !important; margin-bottom:0 !important; }
+  .cmc { padding-top:var(--s) !important; padding-bottom:0 !important; }
+  .pp-before-save .pph { padding-top:var(--s) !important; padding-bottom:var(--s) !important; }
   /* calmer marble behind the nav links */
   /* one conveyor belt of everything */
   .flt--one { padding:clamp(50px, 6vw, 90px) 0 10px; text-align:center; }
@@ -2161,7 +2175,7 @@ body { background:#fbf5ea; }
 
 </style>
 <script src="js/a11y.js?v=20261212" defer></script>
-<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b on" href="m2-people-video.html">1</a></nav>
+<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b on" href="m2-people-video.html">1</a><a class="rb-b" href="m2b-people-video.html">2</a></nav>
 </body>
 </html>
 
