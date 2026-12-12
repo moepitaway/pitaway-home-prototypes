@@ -1010,10 +1010,10 @@
     .byo2__table { aspect-ratio:auto; padding:0; display:grid; grid-template-columns:40% 18% 42%; grid-template-areas:"bowl bowl ts" "tb sw sw"; align-items:start; row-gap:0; }
     .byo2__d { position:static; width:auto !important; }
     .byo2__d--bowl { grid-area:bowl; }
-    .byo2__d--sw { grid-area:sw; margin-top:-13vw; position:relative; z-index:2; }  /* overlaps the bowl's corner on purpose, like desktop */
+    .byo2__d--sw { grid-area:sw; margin-top:-19vw; position:relative; z-index:2; }  /* overlaps the bowl's corner on purpose, like desktop */
     .byo2__tag { position:static; }
     .byo2__tag--bowl { grid-area:tb; text-align:left; padding:8px 0 0 calc((100vw - 320px) * .14 + 10px); align-self:start; }  /* nudged in from the edge; more on wider phones */
-    .byo2__tag--sw { grid-area:ts; text-align:right; padding:0 calc((100vw - 320px) * .14 + 8px) calc(13vw + 6px) 0; align-self:end; }
+    .byo2__tag--sw { grid-area:ts; text-align:right; padding:0 calc((100vw - 320px) * .14 + 8px) 0 0; align-self:start; margin-top:2vw; }  /* top of the row, clear of the sandweech below */
     .byo2__tag .byo__name { font-size:clamp(20px, 6.4vw, 27px); white-space:normal; line-height:.92; }
     .byo2__tag .byo__name em { display:block; line-height:.78; }
     .byo2__tag span { margin-top:-5px; }
