@@ -430,7 +430,7 @@
   .mb-js .flt__track.is-moving { animation:fltL var(--dur, 60s) linear infinite; animation-play-state:paused; }
   .mb-js .flt__line--rev .flt__track.is-moving { animation-name:fltR; }
   .mb-js .flt__line.is-on .flt__track.is-moving { animation-play-state:running; }
-  .flt__belt:hover .flt__track { animation-play-state:paused !important; }
+  /* the belt keeps moving on hover (Moe, Dec 12); it pauses only from its pause icon or a tap */
   @keyframes fltL { from { transform:translateX(0); } to { transform:translateX(-50%); } }
   @keyframes fltR { from { transform:translateX(-50%); } to { transform:translateX(0); } }
   /* lines slide in from opposite sides the first time they show */
@@ -687,6 +687,7 @@
   .ppf__team { width:88%; }
   .ppf__kid { position:absolute; right:0; bottom:0; width:30%; z-index:2; --d:.2; }
 
+  .pp-before-save .pph { padding:clamp(40px, 5vw, 70px) 0 clamp(50px, 6vw, 90px); }
   /* one conveyor belt of everything */
   .flt--one { padding:clamp(50px, 6vw, 90px) 0 10px; text-align:center; }
   .flt__title { font-size:clamp(46px, 6.4vw, 96px); }
@@ -863,21 +864,6 @@
       </div>
     </div>
   </section>
-
-  <!-- People 1: the crew who makes it -->
-  <section class="pph" aria-label="Made by hand">
-    <div class="fl-wrap">
-      <h2 class="mb-title pph__title" data-in>Made by <em>hand</em></h2>
-      <span class="mb-plaque mb-plaque--wide" data-in style="--d:.08">Fresh on the line, every order</span>
-      <div class="pph__fan">
-        <div class="pp-slot pph__a" data-in><figure class="pp" style="--r:-4deg"><img src="mb/people/crew-chop-520.webp" srcset="mb/people/crew-chop-520.webp 520w, mb/people/crew-chop-900.webp 900w" sizes="(max-width:767px) 40vw, 300px" width="520" height="650" alt="Pita Way crew member slicing chicken shawarma" loading="lazy" decoding="async"></figure></div>
-        <div class="pp-slot pph__b" data-in><figure class="pp" style="--r:1.5deg"><img src="mb/people/crew-toss-560.webp" srcset="mb/people/crew-toss-560.webp 560w, mb/people/crew-toss-1000.webp 1000w" sizes="(max-width:767px) 46vw, 340px" width="560" height="700" alt="Pita Way crew member smiling while tossing fries in a bowl" loading="lazy" decoding="async"></figure></div>
-        <div class="pp-slot pph__c" data-in><figure class="pp" style="--r:4deg"><img src="mb/people/crew-wrap-520.webp" srcset="mb/people/crew-wrap-520.webp 520w, mb/people/crew-wrap-900.webp 900w" sizes="(max-width:767px) 40vw, 300px" width="520" height="650" alt="Pita Way crew member wrapping a Sandweech" loading="lazy" decoding="async"></figure></div>
-      </div>
-      <p class="pp-text pph__text" data-in>Our crew cuts, tosses and wraps every order fresh, right in front of you.</p>
-    </div>
-  </section>
-
 
   <!-- One conveyor belt: every protein, topping, sauce and spice -->
   <section class="flt flt--one" aria-label="Proteins, toppings, sauces and spices">
@@ -1215,8 +1201,9 @@
 </div>
 <script>
 (function () { // this block sits below Our Menu, after the shared scripts ran, so it wires its own entrances
-  var els = [].slice.call(document.querySelectorAll('.mb-after [data-in]'));
-  [].forEach.call(document.querySelectorAll('.mb-after .pp-slot'), function (el) {
+  var blocks = [].slice.call(document.querySelectorAll('.mb-after:not([data-wired])')); blocks.forEach(function (b) { b.setAttribute('data-wired', ''); });
+  var els = [], slots = []; blocks.forEach(function (b) { els = els.concat([].slice.call(b.querySelectorAll('[data-in]'))); slots = slots.concat([].slice.call(b.querySelectorAll('.pp-slot'))); });
+  slots.forEach(function (el) {
     var img = el.querySelector('img'); var ready = function () { el.classList.add('is-ready'); };
     if (!img || (img.complete && img.naturalWidth)) ready(); else { img.addEventListener('load', ready, { once: true }); img.addEventListener('error', ready, { once: true }); }
   });
@@ -1405,7 +1392,35 @@
 </section>
 <!-- End Catering Made Easy -->
 
-	<!-- Start Save More Banner -->
+	<!--BEFORE-SAVE--><div class="mb mb-after pp-before-save">
+  <!-- People 1: the crew who makes it -->
+  <section class="pph" aria-label="Made by hand">
+    <div class="fl-wrap">
+      <h2 class="mb-title pph__title" data-in>Made by <em>hand</em></h2>
+      <span class="mb-plaque mb-plaque--wide" data-in style="--d:.08">Fresh on the line, every order</span>
+      <div class="pph__fan">
+        <div class="pp-slot pph__a" data-in><figure class="pp" style="--r:-4deg"><img src="mb/people/crew-chop-520.webp" srcset="mb/people/crew-chop-520.webp 520w, mb/people/crew-chop-900.webp 900w" sizes="(max-width:767px) 40vw, 300px" width="520" height="650" alt="Pita Way crew member slicing chicken shawarma" loading="lazy" decoding="async"></figure></div>
+        <div class="pp-slot pph__b" data-in><figure class="pp" style="--r:1.5deg"><img src="mb/people/crew-toss-560.webp" srcset="mb/people/crew-toss-560.webp 560w, mb/people/crew-toss-1000.webp 1000w" sizes="(max-width:767px) 46vw, 340px" width="560" height="700" alt="Pita Way crew member smiling while tossing fries in a bowl" loading="lazy" decoding="async"></figure></div>
+        <div class="pp-slot pph__c" data-in><figure class="pp" style="--r:4deg"><img src="mb/people/crew-wrap-520.webp" srcset="mb/people/crew-wrap-520.webp 520w, mb/people/crew-wrap-900.webp 900w" sizes="(max-width:767px) 40vw, 300px" width="520" height="650" alt="Pita Way crew member wrapping a Sandweech" loading="lazy" decoding="async"></figure></div>
+      </div>
+      <p class="pp-text pph__text" data-in>Our crew cuts, tosses and wraps every order fresh, right in front of you.</p>
+    </div>
+  </section>
+</div>
+<script>
+(function () { // this block sits below Our Menu, after the shared scripts ran, so it wires its own entrances
+  var blocks = [].slice.call(document.querySelectorAll('.mb-after:not([data-wired])')); blocks.forEach(function (b) { b.setAttribute('data-wired', ''); });
+  var els = [], slots = []; blocks.forEach(function (b) { els = els.concat([].slice.call(b.querySelectorAll('[data-in]'))); slots = slots.concat([].slice.call(b.querySelectorAll('.pp-slot'))); });
+  slots.forEach(function (el) {
+    var img = el.querySelector('img'); var ready = function () { el.classList.add('is-ready'); };
+    if (!img || (img.complete && img.naturalWidth)) ready(); else { img.addEventListener('load', ready, { once: true }); img.addEventListener('error', ready, { once: true }); }
+  });
+  if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script><!--/BEFORE-SAVE-->
+<!-- Start Save More Banner -->
 <div class="qt-box qt-background" style="background: url('backgrounds/subbackground.webp') no-repeat center center; background-size: cover;">
     <div class="container">
       <div class="row">
