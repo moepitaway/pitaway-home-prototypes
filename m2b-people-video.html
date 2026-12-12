@@ -886,21 +886,19 @@
   .fllb { padding:clamp(40px, 4.4vw, 64px) 0 0; text-align:center; }
   .fllb__row { display:flex; justify-content:center; align-items:baseline; gap:14px 30px; flex-wrap:wrap; }
   .fllb__title { font-size:clamp(40px, 4.6vw, 70px); }
-  .fllb .mb-link { font-size:clamp(16px, 1.4vw, 19px); display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+  .fllb .mb-link { font-size:clamp(16px, 1.4vw, 19px); display:inline-flex; justify-content:center; align-items:center; gap:8px; white-space:nowrap; }
   .fllb .mb-link img { width:14px; height:auto; }
   .fllb p { font-family:'Rubik', sans-serif; font-size:clamp(17px, 1.45vw, 20px); line-height:1.5; color:#2a241e; margin:14px auto 0; max-width:640px; }
   @media (min-width:992px) { .fllb__title { white-space:nowrap; } }
-  @media (max-width:991px) { .fllb__row { flex-direction:column; align-items:center; } .fllb .mb-link { order:3; margin-top:4px; } }
+  .fllb__find { margin-top:16px; }
   .fli { padding-top:clamp(36px, 4vw, 56px) !important; }  /* New on the menu follows right after */
 </style>
   <!-- Locations (2B): one line, underlined link -->
   <section class="fllb" aria-label="Find a Pita Way">
     <div class="fl-wrap">
-      <div class="fllb__row">
-        <h2 class="mb-title fllb__title" data-in>56 <em>locations</em> <span style="white-space:nowrap">open to serve you</span></h2>
-        <a class="mb-link" href="https://onlineorders.pitaway.com" data-in style="--d:.08"><img src="images/location-icon.png" alt="">Find a Pita Way</a>
-      </div>
-      <p data-in style="--d:.12">Across Michigan, Ohio, Indiana and Tennessee, with more on the way.</p>
+      <h2 class="mb-title fllb__title" data-in>56 <em>locations</em> <span style="white-space:nowrap">open to serve you</span></h2>
+      <p data-in style="--d:.08">Across Michigan, Ohio, Indiana and Tennessee, with more on the way.</p>
+      <a class="mb-link fllb__find" href="https://onlineorders.pitaway.com" data-in style="--d:.12"><img src="images/location-icon.png" alt="">Find a Pita Way</a>
     </div>
   </section>
 
