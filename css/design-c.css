@@ -1,0 +1,284 @@
+/* Browser canvas (pull-down overscroll above the nav on phones) stays white; page body keeps the cream */
+html { background:#fff; }
+
+/* Design C: the shared look for every page (rolled out Dec 2026).
+   Cream canvas, Code Bold uppercase titles with a red Semringah accent word (<em>),
+   white rounded cards with a warm soft shadow, pill buttons, inset rounded feature cards. */
+:root { --c-cream:#fbf5ea; --c-ink:#161616; --c-red:#cf1818; --c-red-dark:#a00f0f; --c-yellow:#ffde17; --c-muted:#5e564b; --c-line:#eadfcd;
+  --c-shadow:0 14px 34px rgba(80,50,10,.08); --c-shadow-lg:0 30px 60px rgba(60,40,10,.18); }
+body { background:var(--c-cream); }
+.footer-area { margin-top:0; }
+
+/* ---------- titles ---------- */
+.c-title, .heading-title h2, .lto-promo__title {
+  font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; font-size:clamp(34px,4.4vw,54px) !important;
+  line-height:1 !important; letter-spacing:-.01em !important; text-transform:uppercase !important; color:var(--c-ink) !important; margin:0 0 14px !important; }
+.c-title em, .heading-title h2 em, .lto-promo__title em {
+  font-family:'Semringah',cursive; font-style:normal; text-transform:none; color:var(--c-red); font-size:1.12em; letter-spacing:0; }
+.heading-title p, .lto-promo__lead { color:var(--c-muted) !important; }
+
+/* ---------- pill buttons ---------- */
+.c-btn, .menu-view-btn, .lto-promo__btn, .wings-btn, .combo-crust__btn {
+  font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em !important; text-transform:uppercase; border-radius:999px !important; }
+
+/* ---------- Save More / Order More: inset red card (same as the homepage) ---------- */
+.qt-box.qt-background { margin:0 24px 70px; border-radius:34px; overflow:hidden; padding:64px 0 56px; position:relative; box-shadow:0 30px 60px rgba(120,10,10,.22); }
+.qt-box.qt-background::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(160,15,15,.55), rgba(120,8,8,.75)); pointer-events:none; }
+.qt-box.qt-background > .container { position:relative; z-index:1; }
+.qt-box .lead strong { font-family:'Semringah',cursive !important; font-weight:400 !important; text-transform:none !important; font-size:clamp(34px,4.4vw,56px) !important; text-shadow:none !important; letter-spacing:0 !important; }
+.qt-box .lead strong .highlight { color:var(--c-yellow) !important; }
+.qt-box p { text-shadow:none !important; }
+.qt-box .btn-custom { border-radius:999px !important; font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em; }
+.qt-box .btn-custom-secondary { background:transparent !important; border:2px solid rgba(255,255,255,.85) !important; color:#fff !important; }
+.qt-box .btn-custom-secondary:hover { background:#fff !important; color:var(--c-ink) !important; }
+@media (max-width:640px){ .qt-box.qt-background { margin:0 16px 48px; border-radius:24px; padding:44px 0 36px; } }
+
+/* ---------- Kids Eat Free card (same as the homepage) ---------- */
+.kfc { background:transparent; padding:70px 24px; }
+.kfc__card { max-width:1132px; margin:0 auto; display:grid; grid-template-columns:1.1fr 1fr; border-radius:32px; overflow:hidden; background:var(--c-ink); color:#fff; box-shadow:var(--c-shadow-lg); }
+.kfc__photo { position:relative; min-height:420px; }
+.kfc__photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.kfc__copy { padding:48px 48px 44px; display:flex; flex-direction:column; justify-content:center; }
+.kfc__eyebrow { font-family:'Code Bold','Rubik',sans-serif; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--c-yellow); margin-bottom:8px; }
+.kfc__title { font-family:'Semringah',cursive; font-size:clamp(48px,5.4vw,76px); line-height:.95; color:#fff; margin:0 0 14px; }
+.kfc__title span { color:var(--c-yellow); }
+.kfc__lead { font-size:16px; line-height:1.6; color:rgba(255,255,255,.86); margin:0 0 18px; }
+.kfc__lead b { color:#fff; }
+.kfc details { margin:0 0 26px; border-top:1px solid rgba(255,255,255,.14); border-bottom:1px solid rgba(255,255,255,.14); }
+.kfc summary { cursor:pointer; list-style:none; padding:14px 0; font-family:'Code Bold','Rubik',sans-serif; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:#fff; display:flex; justify-content:space-between; align-items:center; }
+.kfc summary::-webkit-details-marker { display:none; }
+.kfc summary::after { content:"+"; font-size:20px; color:var(--c-yellow); transition:transform .25s ease; }
+.kfc details[open] summary::after { transform:rotate(45deg); }
+.kfc ul { margin:0 0 16px; padding-left:18px; font-size:13.5px; line-height:1.55; color:rgba(255,255,255,.78); }
+.kfc li { margin-bottom:6px; }
+.kfc li strong { color:#fff; }
+.kfc__btn { align-self:flex-start; display:inline-flex; align-items:center; gap:10px; padding:14px 30px; border-radius:999px; background:var(--c-yellow); color:var(--c-ink); font-family:'Code Bold','Rubik',sans-serif; font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; transition:transform .25s ease; }
+.kfc__btn:hover { transform:translateY(-2px); color:var(--c-ink); text-decoration:none; }
+@media (max-width:900px){ .kfc__card { grid-template-columns:1fr; } .kfc__photo { min-height:280px; } .kfc__copy { padding:34px 30px 32px; } }
+@media (max-width:640px){ .kfc { padding:44px 16px; } .kfc__card { border-radius:24px; } .kfc__photo { min-height:210px; } .kfc__copy { padding:30px 20px 26px; } .kfc__lead { font-size:14.5px; } .kfc__btn { align-self:stretch; justify-content:center; } }
+
+/* =================== MENU PAGE =================== */
+.enhanced-stuff-box { background:transparent !important; }
+.enhanced-menu-item { background:#fff !important; border:0 !important; border-radius:26px !important; box-shadow:var(--c-shadow) !important; }
+.enhanced-menu-item:hover { box-shadow:0 22px 44px rgba(80,50,10,.14) !important; }
+.menu-view-btn { background:var(--c-red) !important; padding:11px 22px !important; font-size:12.5px !important; }
+.menu-view-btn:hover { background:var(--c-ink) !important; }
+
+/* New on the Menu */
+.lto-promo { background:transparent !important; padding:64px 0 56px !important; }
+.lto-promo__eyebrow { display:none !important; }
+.lto-card { background:#fff !important; border-radius:24px !important; box-shadow:var(--c-shadow) !important; }
+.lto-card__tag { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; letter-spacing:.14em !important; color:#fff !important; }
+.lto-card__name { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; text-transform:uppercase; letter-spacing:.01em; }
+.lto-promo__btn { padding:15px 32px !important; font-size:13.5px; }
+.lto-promo__btn:hover { background:var(--c-ink) !important; }
+
+/* Wings: inset black card on cream */
+.wings-band { background:transparent !important; padding:10px 24px 70px !important; overflow:visible !important; }
+.wings-band .wings-grid { background:linear-gradient(135deg,#1d1d1d 0%,#0c0c0c 100%); border-radius:32px; max-width:1132px; padding:44px 52px; box-shadow:var(--c-shadow-lg); }
+.wings-title { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; letter-spacing:0 !important; font-size:clamp(32px,3.8vw,48px) !important; }
+.wings-eyebrow { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; color:#fff !important; }
+.wings-sizes li { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; letter-spacing:.06em; font-size:12.5px !important; }
+.wings-btn { padding:15px 30px !important; font-size:13.5px; }
+@media (max-width:860px){ .wings-band .wings-grid { padding:34px 26px; } }
+@media (max-width:640px){ .wings-band { padding:0 16px 48px !important; } .wings-band .wings-grid { border-radius:24px; padding:28px 18px 30px; } }
+
+/* Super Crust + Now Serving */
+.combo-band { background:transparent !important; padding:10px 0 20px !important; }
+.combo-crust__img { border-radius:26px !important; box-shadow:var(--c-shadow-lg) !important; }
+.combo-crust__title, .combo-drinks__eyebrow { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; text-transform:uppercase; color:var(--c-ink) !important; letter-spacing:-.01em !important; font-size:clamp(28px,3vw,40px) !important; line-height:1 !important; }
+.combo-drinks__eyebrow em, .combo-crust__title em { font-family:'Semringah',cursive; font-style:normal; text-transform:none; color:var(--c-red); font-size:1.12em; }
+.combo-crust__text, .combo-drinks__lead { color:var(--c-muted) !important; }
+.combo-crust__btn { padding:15px 30px !important; font-size:13.5px; box-shadow:none !important; }
+.combo-crust__btn:hover { background:var(--c-ink) !important; }
+.drink__name { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; text-transform:uppercase; letter-spacing:.04em !important; }
+/* tags sit above the photo, never on the food */
+.lto-card { padding-top:50px !important; }
+.lto-card__tag { top:16px !important; left:16px !important; }
+@media (max-width:480px){ .lto-card { padding-top:40px !important; } .lto-card__tag { top:12px !important; left:12px !important; } }
+
+/* Menu detail screens (Sandweech, Bowl, Legacy, Salads, Sides, Kids, Mini Combo, Desserts) */
+.menu-detail-page { background:var(--c-cream) !important; }
+.menu-detail-header { background:linear-gradient(135deg,#1d1d1d 0%,#0c0c0c 100%) !important; border-radius:32px !important; box-shadow:var(--c-shadow-lg); }
+.menu-detail-header::before { display:none; }
+.menu-detail-header h1 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.01em !important; font-size:clamp(36px,5vw,60px) !important; line-height:1 !important; }
+.menu-detail-header p { color:rgba(255,255,255,.8) !important; font-size:1.1rem !important; }
+.back-to-menu { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; letter-spacing:.06em; border-radius:999px !important; padding:12px 24px !important; }
+.back-to-menu:hover { background:var(--c-ink) !important; color:#fff !important; }
+.customization-section, .showcase-item { border-radius:26px !important; box-shadow:var(--c-shadow) !important; }
+.customization-title { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; color:var(--c-ink) !important; border-bottom:1px solid var(--c-line) !important; padding-bottom:14px !important; letter-spacing:.01em; font-size:clamp(22px,2.4vw,30px) !important; }
+.showcase-title { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; text-transform:uppercase; color:var(--c-ink) !important; }
+.option-item { background:var(--c-cream) !important; border-left:0 !important; border-radius:16px !important; }
+.option-item:hover { transform:translateY(-2px) !important; box-shadow:var(--c-shadow) !important; }
+
+/* other red pattern bands (e.g. "Got a large group?") get the same inset red card */
+div.qt-background:not(.qt-box) { margin:30px 24px 70px; border-radius:34px; overflow:hidden; padding:64px 0 56px; position:relative; box-shadow:0 30px 60px rgba(120,10,10,.22); }
+div.qt-background:not(.qt-box)::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(160,15,15,.55), rgba(120,8,8,.75)); pointer-events:none; }
+div.qt-background:not(.qt-box) > .container { position:relative; z-index:1; }
+div.qt-background .lead strong { font-family:'Semringah',cursive !important; font-weight:400 !important; text-transform:none !important; font-size:clamp(34px,4.4vw,56px) !important; text-shadow:none !important; letter-spacing:0 !important; }
+div.qt-background .lead strong .highlight { color:var(--c-yellow) !important; }
+div.qt-background p { text-shadow:none !important; color:#fff; }
+div.qt-background .btn { border-radius:999px !important; font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em; background:var(--c-ink) !important; border:0 !important; color:#fff !important; padding:14px 30px !important; }
+div.qt-background .btn:hover { background:#fff !important; color:var(--c-ink) !important; }
+@media (max-width:640px){ div.qt-background:not(.qt-box) { margin:20px 16px 48px; border-radius:24px; padding:44px 0 36px; } }
+
+/* =================== CATERING PAGE =================== */
+.catering-specialist-section { background:transparent !important; }
+.specialist-card, .inquiry-form-wrapper { border-radius:26px !important; box-shadow:var(--c-shadow) !important; }
+.specialist-title { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; letter-spacing:.14em; }
+.specialist-name, .inquiry-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; color:var(--c-ink) !important; }
+.category-navigation { border-bottom:1px solid var(--c-line) !important; box-shadow:0 6px 18px rgba(80,50,10,.06) !important; }
+.catering-nav-link { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; letter-spacing:.06em; text-transform:uppercase; }
+.menu-section { background:transparent !important; margin-bottom:0 !important; padding:60px 0 20px !important; }
+.menu-section-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; font-size:clamp(32px,4vw,50px) !important; line-height:1 !important; color:var(--c-ink) !important; padding-bottom:0 !important; margin-bottom:12px !important; }
+.menu-section-title:after { display:none !important; }
+.menu-section-subtitle { color:var(--c-muted) !important; }
+.menu-item { border-radius:26px !important; box-shadow:var(--c-shadow) !important; border:0 !important; overflow:hidden; }
+.menu-item-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; color:var(--c-ink) !important; letter-spacing:.01em; }
+.menu-item-serves { background:var(--c-cream) !important; }
+.group-size-selector { background:transparent !important; }
+.group-size-selector h2 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; font-size:clamp(30px,3.6vw,46px) !important; text-transform:uppercase; color:var(--c-ink) !important; }
+.group-size-card { border-radius:22px !important; box-shadow:var(--c-shadow) !important; }
+.group-size-title { font-family:'Code Bold','Rubik',sans-serif; font-weight:400 !important; color:var(--c-ink) !important; }
+/* Catering item cards — one fluid grid per section, equal-height cards (2026-12-10)
+   3 per row desktop, 2 per row tablet/large phone, 1 per row (max 460px) on phones.
+   Cards are size containers so type/padding scale with the card, and price rows line up. */
+.menu-section .c-cards { --cols:3; --gap:clamp(14px,2.6vw,30px); display:flex; flex-wrap:wrap; justify-content:center; gap:var(--gap); margin:0 !important; }
+@media (max-width:991px){ .menu-section .c-cards { --cols:2; } }
+@media (max-width:559px){ .menu-section .c-cards { --cols:1; } }
+.menu-section .c-cards > .menu-item-col { flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)) !important; max-width:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)) !important; min-width:0; padding:0 !important; display:flex; }
+@media (max-width:559px){ .menu-section .c-cards > .menu-item-col { max-width:460px !important; } }
+.c-cards .menu-item { container-type:inline-size; display:flex; flex-direction:column; width:100%; margin-bottom:0 !important; }
+.c-cards .menu-item-image { padding-top:0 !important; aspect-ratio:4 / 3; flex:0 0 auto; }
+@media (max-width:559px){ .c-cards .menu-item-image { aspect-ratio:16 / 11; } }
+/* "Build Your Own" badge sits above the photo, never on it */
+.c-cards .featured-item .menu-item-image img { top:clamp(34px,11cqi,46px); height:calc(100% - clamp(34px,11cqi,46px)); }
+.c-cards .menu-item-content { height:auto !important; flex:1 1 auto; padding:clamp(14px,6.5cqi,22px); padding-top:clamp(10px,4cqi,18px); }
+.c-cards .menu-item-title { font-size:clamp(16px,6.6cqi,21px) !important; line-height:1.15; margin-bottom:clamp(8px,3.4cqi,14px); }
+.c-cards .menu-item-description { font-size:clamp(13px,4.7cqi,14.5px); line-height:1.65; min-height:0; margin-bottom:clamp(12px,5cqi,20px); }
+.c-cards .menu-item-sizes { font-size:clamp(12px,4.2cqi,13px); }
+.c-cards .menu-item-description { flex-grow:0 !important; }
+.c-cards .menu-item-footer { margin-top:auto; gap:8px; flex-wrap:wrap; }
+.c-cards .menu-item-footer .menu-item-price { margin-left:auto; }
+.c-cards .menu-item-serves { font-size:clamp(11px,3.9cqi,12px); white-space:nowrap; }
+.c-cards .menu-item-price { font-size:clamp(16px,6cqi,19px); }
+
+/* =================== SPECIALS PAGE =================== */
+.specials-section, .rewards-intro { background:transparent !important; }
+.section-title h2, .rewards-hero h2 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; font-size:clamp(32px,4.2vw,52px) !important; line-height:1.02 !important; text-transform:uppercase; color:var(--c-ink) !important; letter-spacing:-.01em !important; }
+.section-title h2 em, .rewards-hero h2 em { font-family:'Semringah',cursive; font-style:normal; text-transform:none; color:var(--c-red); font-size:1.12em; }
+.section-title h2:after, .section-title h2::after { display:none !important; }
+.section-title p, .rewards-hero p { color:var(--c-muted) !important; }
+.special-card { border-radius:26px !important; box-shadow:var(--c-shadow) !important; overflow:hidden; }
+.special-card::before { display:none !important; }
+.special-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; color:var(--c-ink) !important; letter-spacing:.01em; }
+.special-price { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; color:var(--c-red) !important; }
+.special-conditions { background:var(--c-cream) !important; border-left:0 !important; border-radius:16px !important; }
+.special-conditions h5 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.12em; }
+.order-special-btn, .rewards-cta, .specials-cater-now-btn { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em !important; border-radius:999px !important; }
+.order-special-btn:hover, .rewards-cta:hover { background:var(--c-red) !important; color:#fff !important; }
+/* featured deal: inset dark card */
+.featured-deal { background:transparent !important; padding:56px 24px 10px !important; }
+.featured-deal > .container { background:linear-gradient(135deg,#1d1d1d 0%,#0c0c0c 100%); border-radius:32px; padding:44px 48px; box-shadow:var(--c-shadow-lg); max-width:1132px; }
+.featured-deal::before, .featured-deal::after { display:none !important; }
+.deal-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; color:var(--c-yellow) !important; letter-spacing:.01em !important; }
+.deal-price { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; color:#fff !important; }
+.deal-description { color:rgba(255,255,255,.82) !important; }
+.featured-deal .specials-cater-now-btn { background:var(--c-red) !important; color:#fff !important; }
+@media (max-width:640px){ .featured-deal { padding:40px 16px 6px !important; } .featured-deal > .container { border-radius:24px; padding:30px 20px; } }
+
+/* =================== ABOUT PAGE =================== */
+.story-section, .stats-section, .founder-section, .timeline-section { background:transparent !important; }
+.story-header h2, .timeline-header h2 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; font-size:clamp(32px,4.2vw,52px) !important; line-height:1.02 !important; text-transform:uppercase; color:var(--c-ink) !important; letter-spacing:-.01em !important; }
+.story-header h2 em, .timeline-header h2 em { font-family:'Semringah',cursive; font-style:normal; text-transform:none; color:var(--c-red); font-size:1.12em; }
+.story-header h2:after, .timeline-header h2:after { display:none !important; }
+.story-header p, .timeline-header p { color:var(--c-muted) !important; }
+.story-text h3, .founder-title, .founder-content h2, .founder-content h3 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; color:var(--c-ink) !important; }
+.story-image img, .founder-image img { border-radius:26px !important; box-shadow:var(--c-shadow-lg) !important; }
+/* stats: a calm row in one white card, not giant numbers */
+.stats-grid { background:#fff; border-radius:26px; box-shadow:var(--c-shadow); padding:26px 20px; max-width:900px !important; }
+.stat-number { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; font-size:clamp(30px,3.4vw,40px) !important; color:var(--c-red) !important; margin-bottom:6px !important; }
+.stat-label { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; font-size:12.5px !important; letter-spacing:.12em !important; color:var(--c-muted) !important; }
+.founder-quote { border-left:0 !important; border-radius:20px !important; background:#fff !important; box-shadow:var(--c-shadow) !important; }
+.timeline::before { background:var(--c-line) !important; }
+.timeline-content { border-radius:22px !important; box-shadow:var(--c-shadow) !important; }
+.timeline-year { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em; }
+.timeline-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; color:var(--c-ink) !important; }
+.cta-button { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em !important; border-radius:999px !important; }
+
+/* =================== FORMS (Careers, Contact, Gift Cards) =================== */
+.career-path-section, .careers-form-section, .career-info-section, .contact-form-section, .contact-info-section { background:transparent !important; }
+.form-container, .gch { border-radius:26px !important; box-shadow:var(--c-shadow) !important; border:0 !important; }
+.form-container h2, .career-path-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; color:var(--c-ink) !important; letter-spacing:-.01em !important; line-height:1.02 !important; }
+.form-container h2 { font-size:clamp(28px,3.2vw,40px) !important; }
+.career-path-title { font-size:clamp(32px,4vw,50px) !important; }
+.form-container h2 em, .career-path-title em { font-family:'Semringah',cursive; font-style:normal; text-transform:none; color:var(--c-red); font-size:1.12em; }
+.form-container h2:after, .form-container h2::after { display:none !important; }
+.form-container input:not([type=checkbox]):not([type=radio]):not([type=file]), .form-container select, .form-container textarea { border-radius:14px !important; }
+.form-container button[type=submit], .gch button[type=submit] { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em !important; border-radius:999px !important; }
+.form-container button[type=submit]:hover, .gch button[type=submit]:hover { background:var(--c-red) !important; }
+.nav-btn { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em; text-transform:uppercase; }
+.career-info-card, .contact-info-card { border-radius:26px !important; box-shadow:var(--c-shadow) !important; border:0 !important; }
+.career-info-title, .contact-info-card h3 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; color:var(--c-ink) !important; }
+.career-path-container img { border-radius:26px; }
+/* Careers closing band: inset dark card */
+.why-join-section { background:transparent !important; padding:20px 24px 70px !important; }
+.why-join-section > .container { background:linear-gradient(135deg,#1d1d1d 0%,#0c0c0c 100%); border-radius:32px; padding:56px 40px; box-shadow:var(--c-shadow-lg); max-width:1132px; }
+.why-join-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; font-size:clamp(30px,3.8vw,46px) !important; }
+@media (max-width:640px){ .why-join-section { padding:10px 16px 48px !important; } .why-join-section > .container { border-radius:24px; padding:40px 20px; } }
+.form-container { background:#fff !important; }
+
+/* =================== LOCATIONS + GIFT CARDS =================== */
+.locations-section, .locations-directory, .quick-actions-section { background:transparent !important; }
+.section-intro h2, .locations-directory__title, .quick-actions-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; font-size:clamp(32px,4.2vw,52px) !important; line-height:1.02 !important; text-transform:uppercase; color:var(--c-ink) !important; letter-spacing:-.01em !important; }
+.section-intro h2 em, .locations-directory__title em, .quick-actions-title em { font-family:'Semringah',cursive; font-style:normal; text-transform:none; color:var(--c-red); font-size:1.12em; }
+.section-intro h2:after, .section-intro h2::after, .section-header h2:after, .section-header h2::after { display:none !important; }
+.state-header { background:transparent !important; color:var(--c-ink) !important; box-shadow:none !important; border-radius:0 !important; border-bottom:1px solid var(--c-line) !important; font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.02em; font-size:clamp(22px,2.4vw,30px) !important; padding:10px 0 14px !important; }
+.state-header i, .state-header .fas { color:var(--c-red) !important; }
+.location-card { border-radius:22px !important; box-shadow:var(--c-shadow) !important; border:0 !important; }
+.location-name { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.02em; }
+.location-btn { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em !important; border-radius:999px !important; }
+.location-btn:hover { background:var(--c-red) !important; color:#fff !important; }
+.gift-card-lookup-banner { border-radius:18px !important; box-shadow:var(--c-shadow) !important; border:0 !important; }
+.search-bar, .search-input { border-radius:999px !important; }
+.locations-directory__state { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; border-bottom-color:var(--c-line) !important; }
+.action-btn { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em; border-radius:999px !important; }
+/* dark bands become inset dark cards */
+.coming-soon-section, .how-it-works-section { background:transparent !important; padding:20px 24px 60px !important; }
+.coming-soon-section > .container, .how-it-works-section > .container { background:linear-gradient(135deg,#1d1d1d 0%,#0c0c0c 100%); border-radius:32px; padding:52px 40px; box-shadow:var(--c-shadow-lg); max-width:1132px; color:#fff; }
+.coming-soon-section h3, .how-it-works-section h2 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; color:var(--c-yellow) !important; font-size:clamp(28px,3.4vw,42px) !important; }
+.notify-btn { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em !important; border-radius:999px !important; }
+.step-item { border-radius:20px !important; }
+.step-content h4, .step-content h3 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; }
+@media (max-width:640px){ .coming-soon-section, .how-it-works-section { padding:10px 16px 44px !important; } .coming-soon-section > .container, .how-it-works-section > .container { border-radius:24px; padding:38px 18px; } }
+.state-header, .state-header h2, .state-header h3, .state-header span { color:var(--c-ink) !important; text-shadow:none !important; }
+.state-header i, .state-header .fas { color:var(--c-red) !important; }
+
+/* =================== BLOGS =================== */
+.blog-post-card, .news-card, .news-item { border-radius:26px !important; box-shadow:var(--c-shadow) !important; border:0 !important; overflow:hidden; }
+.blog-post-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; color:var(--c-ink) !important; text-transform:uppercase; letter-spacing:.01em; line-height:1.15 !important; }
+.blog-post-details { background:var(--c-cream) !important; border-radius:16px !important; border:0 !important; }
+.blog-post-card .btn-outline-primary { border:2px solid var(--c-red) !important; color:var(--c-red) !important; background:transparent !important; border-radius:999px !important; font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; letter-spacing:.06em; }
+.blog-post-card .btn-outline-primary:hover { background:var(--c-red) !important; color:#fff !important; }
+.news-title { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; color:var(--c-ink) !important; }
+
+/* =================== LOCATION PAGES =================== */
+.loc-breadcrumb, .loc-about, .loc-menu-highlights, .loc-blog, .loc-reviews, .loc-light-ctas, .loc-nearby, .loc-faq, .loc-hours-map { background:transparent !important; }
+.loc-highlight, .loc-blog__card, .loc-review, .loc-light-ctas__card, .loc-nearby__card { background:#fff !important; border-radius:22px !important; box-shadow:var(--c-shadow) !important; border:0 !important; }
+.loc-review__text { font-family:'Rubik',sans-serif !important; text-transform:none !important; font-size:14px !important; line-height:1.55 !important; color:#333 !important; }
+.loc-menu-callout, .loc-nap { border-radius:32px; margin-left:24px; margin-right:24px; box-shadow:0 30px 60px rgba(120,10,10,.18); }
+@media (max-width:640px){ .loc-menu-callout, .loc-nap { border-radius:24px; margin-left:16px; margin-right:16px; } }
+
+/* =================== PRIVACY / TERMS =================== */
+.privacy-section { background:transparent !important; }
+.privacy-content, .privacy-container { border-radius:26px !important; box-shadow:var(--c-shadow) !important; border:0 !important; }
+.privacy-content h2, .privacy-content h3 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; color:var(--c-ink) !important; }
+.blog-post-title a { color:var(--c-ink) !important; font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; font-size:1.35rem !important; }
+.blog-post-title a:hover { color:var(--c-red) !important; }
+/* location pages: body copy in Rubik like the rest of the site */
+.loc-section-head__lead, .loc-about__lead, .loc-highlight p, .loc-menu-callout p, .loc-blog__card p, .loc-light-ctas__card p { font-family:'Rubik',sans-serif !important; text-transform:none !important; letter-spacing:normal !important; }
+.loc-highlight p, .loc-blog__card p, .loc-light-ctas__card p { font-size:14.5px !important; line-height:1.55 !important; color:#555 !important; }
+.loc-section-head h2, .loc-about h2 { font-family:'Code Bold','Rubik',sans-serif !important; font-weight:400 !important; text-transform:uppercase; letter-spacing:-.01em !important; color:var(--c-ink) !important; }
+.loc-highlight__media, .loc-blog__media { background:var(--c-cream) !important; }
+.loc-highlight h3, .loc-blog__card h3, .loc-nearby__card h3, .loc-light-ctas__card h3 { color:var(--c-ink) !important; }
+@media (max-width:991px){ .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
