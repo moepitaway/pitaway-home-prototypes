@@ -585,6 +585,14 @@
   }
   @media (max-width:400px) { .fl-cup figcaption { font-size:11.5px !important; } }
   @media (max-width:767px) { .fl-cup figcaption { white-space:normal !important; width:auto !important; max-width:calc(100% + 16px); text-align:center; line-height:1.15 !important; } }
+
+  /* ---------- locations: one line, one button, between catering and what is new ---------- */
+  .fll { padding:56px 0 40px; text-align:center; }
+  .fll__title { font-size:clamp(46px, 6.4vw, 96px); }
+  .fll__title em { color:var(--red); }
+  .fll p { font-family:'Rubik', sans-serif; font-size:clamp(18px, 1.55vw, 21px); line-height:1.55; color:#2a241e; margin:18px auto 26px; max-width:520px; }
+  .fll .mb-btn img { width:16px; filter:brightness(0) invert(1); }
+  @media (max-width:767px) { .fll { padding:40px 0 26px; } .fll p { font-size:17.5px; } }
 </style>
 
 <!-- Start Video Header -->
@@ -661,6 +669,15 @@
         <p>Let Vanessa help you plan the perfect menu for your next event.</p>
         <div class="flc__row"><a class="mb-btn" href="catering.html">Get a quote</a><a class="mb-link" href="#catering-specialist">Meet Vanessa</a></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Locations -->
+  <section class="fll" aria-label="Find a Pita Way">
+    <div class="fl-wrap">
+      <h2 class="mb-title fll__title" data-in><em>56</em> locations<br>open to serve&nbsp;you</h2>
+      <p data-in style="--d:.08">Across Michigan and Ohio, with more on the way.</p>
+      <div data-in style="--d:.14"><a class="mb-btn" href="locations.html"><img src="images/location-icon.png" alt="">Find a Pita Way</a></div>
     </div>
   </section>
 
