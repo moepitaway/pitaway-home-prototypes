@@ -379,10 +379,11 @@
   .mb-food { filter:drop-shadow(0 7px 8px rgba(90,60,25,.14)); }
 
   /* ---------- buttons: clearer, not louder ---------- */
-  .mb-btn { font-size:17px; padding:15px 32px; letter-spacing:.07em; }
+  .mb-btn { font-size:17px; padding:15px 32px; letter-spacing:.07em; box-shadow:0 2px 0 #9a0d0d, 0 8px 16px rgba(40,12,8,.16) !important; }
+  .mb-btn:hover { box-shadow:0 2px 0 #7d0a0a, 0 10px 18px rgba(40,12,8,.18) !important; }
   .video-overlay .btn-outline-new-white, .video-overlay .btn-outline-new-white:focus { display:inline-flex !important; align-items:center; gap:10px; background:#cf1818 !important; border:0 !important; color:#fff !important;
     font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:18px !important; letter-spacing:.07em !important; text-transform:uppercase; padding:16px 36px !important; border-radius:999px !important;
-    box-shadow:0 12px 28px rgba(0,0,0,.30) !important; transition:background .25s ease, transform .25s ease; }
+    box-shadow:0 2px 0 #9a0d0d, 0 10px 22px rgba(0,0,0,.30) !important; transition:background .25s ease, transform .25s ease; }
   .video-overlay .btn-outline-new-white:hover { background:#a50f0f !important; transform:translateY(-2px); }
   .video-overlay .btn-outline-new-white img { width:24px; height:auto; margin:0 !important; }
   .stuff-box .menu-order-btn { font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:15px !important; letter-spacing:.07em !important; padding:12px 26px !important; gap:9px; }
@@ -475,6 +476,12 @@
   .cmc__title em { font-family:'Anton', 'Oswald', sans-serif !important; font-size:1em !important; text-transform:uppercase !important; }
   .cmc__spread { filter:drop-shadow(0 12px 14px rgba(90,60,25,.16)) !important; }
 
+  /* ---------- labels under food: plain text, one size everywhere (no box) ---------- */
+  .fl-cup figcaption, .fl-cup figcaption.mb-plaque, .fla__item .mb-plaque { background:none !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important;
+    font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(12px, 1.05vw, 15px) !important; letter-spacing:.08em; line-height:1.15; text-transform:uppercase; color:#161616; white-space:nowrap; }
+  .fla__item .mb-plaque { font-size:clamp(15px, 1.4vw, 19px) !important; letter-spacing:.06em; }
+  .fl-cup figcaption { margin-top:12px; }
+
   /* ---------- tablet ---------- */
   @media (max-width:991px) {
     .flc__in { grid-template-columns:1fr; gap:34px; text-align:center; }
@@ -489,7 +496,7 @@
     .fl-stage { aspect-ratio:1 / var(--mr, 1.3); }
     .fl-hero { width:var(--mhw, 62%) !important; top:var(--mhy, 50%); }
     .fl-cup { left:var(--mx, var(--x)); top:var(--my, var(--y)); width:var(--mcw, 23%); }
-    .fl-cup figcaption { font-size:10px; padding:.45em .5em .4em; white-space:normal; line-height:1.15; }
+    .fl-cup figcaption { position:relative; left:50%; transform:translateX(-50%); display:block; width:max-content; font-size:10.5px !important; letter-spacing:.02em; margin-top:8px; }
     .fl-stage--5 { margin-bottom:24px; }
     .flt { padding-top:14px; }
     .fls { padding-top:56px; }
@@ -498,6 +505,7 @@
     .mb-btn { font-size:16px; padding:14px 28px; }
     .video-overlay .btn-outline-new-white { font-size:17px !important; padding:15px 32px !important; }
   }
+  @media (max-width:360px) { .fl-cup figcaption { width:auto; max-width:calc(100% + 22px); white-space:normal !important; text-align:center; } }
   /* still layouts: reduced motion, data saver, 2G */
   @media (prefers-reduced-motion: reduce) {
     .mb-js .fl-anim .fl-cup, .mb-js .fl-anim .fl-hero { opacity:1 !important; animation:none !important; }
@@ -529,92 +537,47 @@
    </div>
    <!-- End Video Header -->
 <style>
-  /* the white fade only starts at the very bottom, well under the Order Now button */
-  .video-header { -webkit-mask-image:linear-gradient(to bottom, #000 82%, rgba(0,0,0,0) 100%); mask-image:linear-gradient(to bottom, #000 82%, rgba(0,0,0,0) 100%); }
+  /* clean hand-off: the marble rises over the bottom of the video as a rounded panel (no blurry fade) */
+  .video-header { -webkit-mask-image:none; mask-image:none; }
+  .flb-rise { position:relative; z-index:2; margin-top:-64px; padding-top:30px; background:none; }
+  /* only the top of the panel is drawn; it fades into the page's own marble so there is no seam */
+  .flb-rise::before { content:""; position:absolute; left:0; right:0; top:0; height:260px; z-index:-1; border-radius:42px 42px 0 0;
+    background:#faf7f1 url('mb/marble.webp') repeat; background-size:1500px auto; box-shadow:0 -16px 34px rgba(0,0,0,.22);
+    -webkit-mask-image:linear-gradient(#000 0, #000 45%, transparent 100%); mask-image:linear-gradient(#000 0, #000 45%, transparent 100%); }
+  @media (max-width:991px) { .flb-rise::before { background-size:1000px auto; } }
+  @media (max-width:767px) { .flb-rise { margin-top:-40px; padding-top:12px; } .flb-rise::before { border-radius:28px 28px 0 0; } }
 </style>
 <style>
   .flb { padding:40px 0 10px; text-align:center; }
   .flb__title { font-size:clamp(46px, 7vw, 104px); }
   .flb .mb-plaque--wide { margin-top:18px; }
   .flb__stage { margin-top:26px; }
+  .flb__cta { margin-top:34px; display:flex; justify-content:center; align-items:center; gap:22px; flex-wrap:wrap; }
   @media (max-width:767px) { .flb__stage { margin-top:46px; margin-bottom:26px; } .flb { padding-top:30px; } .flh .flb__stage { margin-top:52px; } }
 </style>
-<div class="mb">
+<div class="mb flb-rise">
   <section class="flb" aria-label="Build your own">
     <div class="fl-wrap">
       <h2 class="mb-title flb__title" data-in>Build your own</h2>
       <span class="mb-plaque mb-plaque--wide" data-in style="--d:.08">Base &bull; Protein &bull; Toppings &bull; Sauce</span>
       <div class="fl-stage fl-anim flb__stage" style="--hw:38%; --hy:52%; --mhw:62%; --mhy:47%; --mr:1.12; --mcw:21%">
         <img class="mb-food fl-hero" src="mb/newbowl.webp" width="910" height="612" alt="Pita Way Bowl with chicken shawarma over yellow rice" decoding="async" loading="lazy">
-        <figure class="fl-cup" style="--x:9%; --y:24%; --mx:13%; --my:9%; --dx:-340; --dy:-60; --r:-26; --i:0"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
-        <figure class="fl-cup" style="--x:25%; --y:12%; --mx:38%; --my:6%; --dx:-200; --dy:-200; --r:20; --i:1"><img class="mb-food" src="mb/turnips.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Pickled Turnips</figcaption></figure>
-        <figure class="fl-cup" style="--x:75%; --y:12%; --mx:62%; --my:6%; --dx:200; --dy:-200; --r:-20; --i:2"><img class="mb-food" src="mb/tourshi.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Tourshi</figcaption></figure>
-        <figure class="fl-cup" style="--x:91%; --y:24%; --mx:87%; --my:9%; --dx:340; --dy:-60; --r:26; --i:3"><img class="mb-food" src="mb/pickles.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Pickles</figcaption></figure>
-        <figure class="fl-cup" style="--x:9%; --y:72%; --mx:13%; --my:85%; --dx:-340; --dy:60; --r:22; --i:4"><img class="mb-food" src="mb/garlic.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Garlic</figcaption></figure>
-        <figure class="fl-cup" style="--x:25%; --y:86%; --mx:38%; --my:88%; --dx:-200; --dy:200; --r:-18; --i:5"><img class="mb-food" src="mb/hummus.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Hummus</figcaption></figure>
-        <figure class="fl-cup" style="--x:75%; --y:86%; --mx:62%; --my:88%; --dx:200; --dy:200; --r:18; --i:6"><img class="mb-food" src="mb/feta.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Feta</figcaption></figure>
-        <figure class="fl-cup" style="--x:91%; --y:72%; --mx:87%; --my:85%; --dx:340; --dy:60; --r:-24; --i:7"><img class="mb-food" src="mb/chipotle.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Chipotle Fire</figcaption></figure>
+        <figure class="fl-cup" style="--x:9%; --y:24%; --mx:13%; --my:8%; --dx:-340; --dy:-60; --r:-26; --i:0"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
+        <figure class="fl-cup" style="--x:25%; --y:12%; --mx:38%; --my:8%; --dx:-200; --dy:-200; --r:20; --i:1"><img class="mb-food" src="mb/turnips.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Pickled Turnips</figcaption></figure>
+        <figure class="fl-cup" style="--x:75%; --y:12%; --mx:62%; --my:8%; --dx:200; --dy:-200; --r:-20; --i:2"><img class="mb-food" src="mb/tourshi.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Tourshi</figcaption></figure>
+        <figure class="fl-cup" style="--x:91%; --y:24%; --mx:87%; --my:8%; --dx:340; --dy:-60; --r:26; --i:3"><img class="mb-food" src="mb/pickles.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Pickles</figcaption></figure>
+        <figure class="fl-cup" style="--x:9%; --y:72%; --mx:13%; --my:86%; --dx:-340; --dy:60; --r:22; --i:4"><img class="mb-food" src="mb/garlic.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Garlic</figcaption></figure>
+        <figure class="fl-cup" style="--x:25%; --y:86%; --mx:38%; --my:86%; --dx:-200; --dy:200; --r:-18; --i:5"><img class="mb-food" src="mb/hummus.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Hummus</figcaption></figure>
+        <figure class="fl-cup" style="--x:75%; --y:86%; --mx:62%; --my:86%; --dx:200; --dy:200; --r:18; --i:6"><img class="mb-food" src="mb/feta.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Feta</figcaption></figure>
+        <figure class="fl-cup" style="--x:91%; --y:72%; --mx:87%; --my:86%; --dx:340; --dy:60; --r:-24; --i:7"><img class="mb-food" src="mb/chipotle.webp" width="340" height="340" alt="" decoding="async" loading="lazy"><figcaption class="mb-plaque mb-plaque--sm">Chipotle Fire</figcaption></figure>
       </div>
+      <div class="flb__cta" data-in><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Build yours</a><a class="mb-link" href="menu.html">See the full menu</a></div>
     </div>
   </section>
 </div>
 
 
 <div class="mb">
-
-  <!-- every topping, protein, sauce and spice, on slow moving lines -->
-  <section class="flt" aria-label="Proteins, toppings and sauces">
-    <div class="flt__line flt__line--p" data-dur="40">
-      <span class="mb-plaque mb-plaque--wide flt__label">Proteins</span>
-      <div class="flt__belt"><div class="flt__track">
-        <figure class="flt__item"><img class="mb-food" src="mb/dark-chicken.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Dark Meat Chicken</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/white-chicken.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">White Meat Chicken</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/gyro.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Gyro</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/falafel.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Falafel</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/crispy-chicken.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Crispy Chicken</figcaption></figure>
-      </div></div>
-    </div>
-    <div class="flt__line flt__line--t flt__line--rev" data-dur="70">
-      <span class="mb-plaque mb-plaque--wide flt__label">Toppings</span>
-      <div class="flt__belt"><div class="flt__track">
-        <figure class="flt__item"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/lettuce.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Lettuce</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/turnips.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Pickled Turnips</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/cucumbers.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Cucumbers</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/tourshi.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Tourshi</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/parsley.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Parsley</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/pickles.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Pickles</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/tabbouli.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Tabbouli</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/mild-peppers.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Mild Peppers</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/jalapenos.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Jalape&ntilde;os</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/feta.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Feta</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/cheddar.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Cheddar</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/chickpeas.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Chickpeas</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/almonds.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Almonds</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/raisins.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Raisins</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/pita-bread.webp" width="400" height="169" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Pita Bread</figcaption></figure>
-      </div></div>
-    </div>
-    <div class="flt__line flt__line--s" data-dur="55">
-      <span class="mb-plaque mb-plaque--wide flt__label">Sauces &amp; spice</span>
-      <div class="flt__belt"><div class="flt__track">
-        <figure class="flt__item"><img class="mb-food" src="mb/garlic.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Garlic</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/white-sauce.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Pita Way White Sauce</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/sumac.webp" width="400" height="270" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Sumac</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/chipotle.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Chipotle Fire</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/hummus.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Hummus</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/cayenne.webp" width="400" height="235" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Cayenne Pepper</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/dill-sauce.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Dill Sauce</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/spicy-hummus.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Spicy Hummus</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/fattoush-dressing.webp" width="340" height="340" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Fattoush Dressing</figcaption></figure>
-        <figure class="flt__item"><img class="mb-food" src="mb/ghost.webp" width="400" height="393" alt="" loading="lazy" decoding="async"><figcaption class="mb-plaque mb-plaque--sm">Ghost Pepper</figcaption></figure>
-      </div></div>
-    </div>
-    <div class="flt__cta" data-in>
-      <a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Build yours</a>
-      <a class="mb-link" href="menu.html">See the full menu</a>
-    </div>
-  </section>
 
   
   <!-- Catering -->
@@ -1695,7 +1658,7 @@ body { background:#fbf5ea; }
 .catering-banner.cb-phone .catering-banner-btn { padding:13px 30px; font-size:15px; }
 
 </style>
-<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}body{padding-bottom:58px}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b on" href="m1-flat-lay-video.html">1</a><a class="rb-b" href="m1-flat-lay-no-video.html">2</a><a class="rb-b" href="m1-flat-lay-video-window.html">3</a><a class="rb-b" href="m1-flat-lay-photo-table.html">4</a></nav>
+<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}body{padding-bottom:58px}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b on" href="m1-flat-lay-video.html">1</a><a class="rb-b" href="m2-slate.html">2</a><a class="rb-b" href="m3-wrap-paper.html">3</a><a class="rb-b" href="m4-type.html">4</a></nav>
 </body>
 </html>
 
