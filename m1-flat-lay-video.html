@@ -466,6 +466,7 @@
   .stuff-box { padding-top:30px !important; }
   .stuff-box .heading-title h2 { font-family:'Anton', 'Oswald', sans-serif !important; font-weight:400 !important; font-size:clamp(52px, 8.4vw, 128px) !important; line-height:.93 !important; letter-spacing:.004em !important; text-transform:uppercase; color:#161616 !important; }
   .stuff-box .heading-title h2::after, .stuff-box .heading-title h2::before { display:none !important; }
+  .stuff-box .heading-title h2 { margin-bottom:0 !important; padding-bottom:0 !important; }
   .stuff-box .heading-title p { display:inline-block; margin-top:20px; background:#f8f2e6; border-radius:9px; padding:.62em 1.3em .56em; font-family:'Oswald', sans-serif !important; font-weight:600; font-size:14px !important; letter-spacing:.16em; text-transform:uppercase; color:#161616 !important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 1px 2px rgba(70,45,15,.16), 0 8px 18px rgba(70,45,15,.10); }
   .stuff-box .our-team, .stuff-box .our-team:hover { background:transparent !important; box-shadow:none !important; }
@@ -481,6 +482,12 @@
     font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(12px, 1.05vw, 15px) !important; letter-spacing:.08em; line-height:1.15; text-transform:uppercase; color:#161616; white-space:nowrap; }
   .fla__item .mb-plaque { font-size:clamp(15px, 1.4vw, 19px) !important; letter-spacing:.06em; }
   .fl-cup figcaption { margin-top:12px; }
+
+  /* ---------- subtitles and tags: plain lettering, no box ---------- */
+  .mb .mb-plaque--wide, .mb .mb-plaque--wide.fls__tag { background:none !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important;
+    font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(13px, 1.1vw, 16px) !important; letter-spacing:.24em !important; text-transform:uppercase; color:#cf1818 !important; white-space:normal; }
+  .stuff-box .heading-title p { background:none !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important; margin-top:18px !important;
+    font-family:'Oswald', sans-serif !important; font-weight:500 !important; font-size:clamp(15px, 1.45vw, 21px) !important; letter-spacing:.14em !important; text-transform:uppercase; color:#5f564c !important; max-width:none !important; margin-top:10px !important; }
 
   /* ---------- tablet ---------- */
   @media (max-width:991px) {
@@ -501,7 +508,7 @@
     .flt { padding-top:14px; }
     .fls { padding-top:56px; }
     .mb-plaque--wide { letter-spacing:.22em; font-size:12px; }
-    .stuff-box .heading-title p { letter-spacing:.04em; font-size:12px !important; max-width:300px; line-height:1.4; }
+    .stuff-box .heading-title p { letter-spacing:.08em !important; line-height:1.5; max-width:320px !important; margin-left:auto !important; margin-right:auto !important; }
     .mb-btn { font-size:16px; padding:14px 28px; }
     .video-overlay .btn-outline-new-white { font-size:17px !important; padding:15px 32px !important; }
   }
