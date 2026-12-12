@@ -746,8 +746,18 @@
   .fll2--fam .fll2__frame img { object-position:center 30%; }
   .fll2--fam .fll2__sticker { right:max(-10%, calc(50% - 270px)); }
   @media (max-width:640px) { .fll2--fam .fll2__frame { width:min(94%, 360px); } .fll2--fam .fll2__photo { height:min(62vw, 250px); } .fll2--fam .fll2__sticker { right:max(1%, calc(50% - 200px)); } }
-  /* Pull up a chair closes the page, under Save More */
-  .pp-after-save .ppg { padding:10px 0 clamp(60px, 7vw, 100px); }
+  /* Pull up a chair inside the red Save More card: photo + title on the left, sign-up on the right */
+  .qt-box .row:has(.qtp) { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(30px, 4vw, 64px); align-items:center; margin:0; }
+  .qt-box .row:has(.qtp) > [class*="col-"] { width:auto; max-width:none; flex:none; margin:0 !important; padding:0 !important; }
+  .qtp { text-align:center; }
+  .qtp__title { color:#fff !important; font-size:clamp(40px, 4.6vw, 70px); }
+  .qtp__title em { color:#ffde17 !important; font-family:'Semringah', cursive; font-style:normal; text-transform:none; font-size:1.12em; }
+  .qtp__print { margin:clamp(18px, 2.4vw, 28px) auto 0; max-width:540px; }
+  .qtp__print .pp { box-shadow:0 2px 4px rgba(0,0,0,.18), 0 22px 44px rgba(60,0,0,.35); }
+  .qtp__text { color:#fff !important; font-family:'Rubik', sans-serif; font-size:clamp(16px, 1.4vw, 19px); line-height:1.5; margin:18px auto 0; max-width:420px; }
+  @media (max-width:380px) { .qt-box .g-recaptcha { transform:scale(.86); transform-origin:center top; } }
+  @media (max-width:340px) { .qt-box .g-recaptcha { transform:scale(.78); } }
+  @media (max-width:991px) { .qt-box .row:has(.qtp) { grid-template-columns:minmax(0, 1fr); row-gap:34px; } .qtp__print { max-width:min(92%, 520px); } }
   /* calmer marble behind the nav links */
   /* one conveyor belt of everything */
   .flt--one { padding:clamp(50px, 6vw, 90px) 0 10px; text-align:center; }
@@ -965,8 +975,8 @@
     .byo2__d--bowl { grid-area:bowl; }
     .byo2__d--sw { grid-area:sw; margin-top:-4%; }
     .byo2__tag { position:static; }
-    .byo2__tag--bowl { grid-area:tb; text-align:left; padding:8px 0 0 4%; align-self:start; }
-    .byo2__tag--sw { grid-area:ts; text-align:right; padding:0 2% 6px 0; align-self:end; }
+    .byo2__tag--bowl { grid-area:tb; text-align:left; padding:8px 0 0 calc((100vw - 320px) * .14 + 10px); align-self:start; }  /* nudged in from the edge; more on wider phones */
+    .byo2__tag--sw { grid-area:ts; text-align:right; padding:0 calc((100vw - 320px) * .14 + 8px) 6px 0; align-self:end; }
     .byo2__tag .byo__name { font-size:clamp(20px, 6.4vw, 27px); white-space:normal; line-height:.92; }
     .byo2__tag .byo__name em { display:block; line-height:.78; }
     .byo2__tag span { margin-top:-5px; }
@@ -1488,6 +1498,24 @@
 <div class="qt-box qt-background" style="background: url('backgrounds/subbackground.webp') no-repeat center center; background-size: cover;">
     <div class="container">
       <div class="row">
+<!--IN-SAVE--><div class="mb-after qtp">
+  <h2 class="mb-title qtp__title" data-in>Pull up a <em>chair</em></h2>
+  <div class="pp-slot qtp__print" data-in style="--d:.1"><figure class="pp" style="--r:-2deg"><img src="mb/people/guests-900.webp" srcset="mb/people/guests-900.webp 900w, mb/people/guests-1600.webp 1600w" sizes="(max-width:991px) 88vw, 520px" width="900" height="600" alt="Two friends laughing over Pita Way bowls and fries" loading="lazy" decoding="async"></figure></div>
+  <p class="qtp__text" data-in style="--d:.16">Big bowls, pita and fries in the middle. Bring your people.</p>
+</div>
+<script>
+(function () { // this block sits below Our Menu, after the shared scripts ran, so it wires its own entrances
+  var blocks = [].slice.call(document.querySelectorAll('.mb-after:not([data-wired])')); blocks.forEach(function (b) { b.setAttribute('data-wired', ''); });
+  var els = [], slots = []; blocks.forEach(function (b) { els = els.concat([].slice.call(b.querySelectorAll('[data-in]'))); slots = slots.concat([].slice.call(b.querySelectorAll('.pp-slot'))); });
+  slots.forEach(function (el) {
+    var img = el.querySelector('img'); var ready = function () { el.classList.add('is-ready'); };
+    if (!img || (img.complete && img.naturalWidth)) ready(); else { img.addEventListener('load', ready, { once: true }); img.addEventListener('error', ready, { once: true }); }
+  });
+  if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script><!--/IN-SAVE-->
         <div class="col-md-10 ml-auto mr-auto text-center">
           <p class="lead">
             <strong><span class="highlight">SAVE MORE</span> ON THE FOOD YOU LOVE.</strong>
@@ -1577,29 +1605,6 @@
     </div>
   </div>
   <!-- End Save More Banner -->
-<!--AFTER-SAVE--><div class="mb mb-after pp-after-save">
-  <!-- People 3: the meal, shared -->
-  <section class="ppg" aria-label="Pull up a chair">
-    <div class="fl-wrap">
-      <h2 class="mb-title ppg__title" data-in>Pull up a <em>chair</em></h2>
-      <div class="pp-slot ppg__print" data-in style="--d:.1"><figure class="pp" style="--r:-1.2deg"><img src="mb/people/guests-900.webp" srcset="mb/people/guests-900.webp 900w, mb/people/guests-1600.webp 1600w" sizes="(max-width:991px) 92vw, 920px" width="900" height="600" alt="Two friends laughing over Pita Way bowls and fries" loading="lazy" decoding="async"></figure></div>
-      <p class="pp-text ppg__text" data-in>Big bowls, warm pita and fries in the middle. Bring your people.</p>
-    </div>
-  </section>
-</div>
-<script>
-(function () { // this block sits below Our Menu, after the shared scripts ran, so it wires its own entrances
-  var blocks = [].slice.call(document.querySelectorAll('.mb-after:not([data-wired])')); blocks.forEach(function (b) { b.setAttribute('data-wired', ''); });
-  var els = [], slots = []; blocks.forEach(function (b) { els = els.concat([].slice.call(b.querySelectorAll('[data-in]'))); slots = slots.concat([].slice.call(b.querySelectorAll('.pp-slot'))); });
-  slots.forEach(function (el) {
-    var img = el.querySelector('img'); var ready = function () { el.classList.add('is-ready'); };
-    if (!img || (img.complete && img.naturalWidth)) ready(); else { img.addEventListener('load', ready, { once: true }); img.addEventListener('error', ready, { once: true }); }
-  });
-  if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
-  els.forEach(function (e) { io.observe(e); });
-})();
-</script><!--/AFTER-SAVE-->
 	
 	<!-- Start Footer -->
 <footer class="footer-area">
