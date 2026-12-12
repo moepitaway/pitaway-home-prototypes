@@ -527,8 +527,9 @@
     .flc__photo { width:min(100%, 560px); margin:0 auto; }
     .flc p { margin-left:auto; margin-right:auto; }
     .flc__row { justify-content:center; }
-    .fla__grid { grid-template-columns:repeat(2, 1fr); gap:34px 18px; }
+    .fla__grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:34px 18px; }
   }
+  @media (max-width:420px) { .fla__item .mb-plaque { white-space:normal !important; text-align:center; } .fla__grid { gap:30px 12px; } }
   /* ---------- phone: same spreads, re-arranged around the dish (positions per cup: --mx / --my) ---------- */
   @media (max-width:767px) {
     .fl-wrap { padding:0 14px; }
@@ -1706,7 +1707,7 @@ body { background:#fbf5ea; }
 .catering-banner.cb-phone .catering-banner-btn { padding:13px 30px; font-size:15px; }
 
 </style>
-<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}body{padding-bottom:58px}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b on" href="m1-flat-lay-video.html">1</a></nav>
+<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}body{padding-bottom:58px}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b on" href="m1-flat-lay-video.html">1</a><a class="rb-b" href="m2-people-video.html">2</a></nav>
 </body>
 </html>
 
