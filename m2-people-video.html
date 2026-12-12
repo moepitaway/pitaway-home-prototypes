@@ -688,6 +688,57 @@
   .ppf__kid { position:absolute; right:0; bottom:0; width:30%; z-index:2; --d:.2; }
 
   .pp-before-save .pph { padding:clamp(40px, 5vw, 70px) 0 clamp(50px, 6vw, 90px); }
+  /* ---------- nav: the same marble as the page, Oswald links, red Order Now (not flat white) ---------- */
+  .top-navbar .navbar { background:#f6f1e7 url('mb/marble.webp') repeat !important; background-size:1500px auto !important; background-position:center top !important;
+    box-shadow:0 1px 0 rgba(120,90,50,.14), 0 18px 34px -20px rgba(60,40,15,.45) !important; border-radius:0 0 34px 34px !important; }
+  .top-navbar .navbar-nav .nav-item:not(.order-now-btn) .nav-link { font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:15.5px !important; letter-spacing:.09em !important;
+    text-transform:uppercase; color:#161616 !important; padding:8px 2px !important; margin:0 11px; background:linear-gradient(#cf1818, #cf1818) no-repeat left bottom / 0 2px; transition:color .2s ease, background-size .25s ease; }
+  .top-navbar .navbar-nav .nav-item:not(.order-now-btn) .nav-link:hover, .top-navbar .navbar-nav .nav-item.active .nav-link { color:#cf1818 !important; background-size:100% 2px; }
+  .top-navbar .order-now-btn { background:none !important; box-shadow:none !important; }
+  .top-navbar .order-now-btn .nav-link { display:inline-flex !important; align-items:center; gap:9px; background:#cf1818 !important; color:#fff !important; border-radius:999px !important;
+    font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:15.5px !important; letter-spacing:.08em !important; text-transform:uppercase; padding:11px 24px !important; box-shadow:none !important; }
+  .top-navbar .order-now-btn .nav-link:hover { background:#a50f0f !important; }
+  .top-navbar .order-now-btn .nav-link img { width:20px; height:auto; margin:0 !important; }
+  .top-navbar .find-location-btn .find-text, .top-navbar .find-location-btn .pita-text { font-family:'Oswald', sans-serif !important; font-weight:600 !important; letter-spacing:.08em; }
+  .top-navbar .find-location-btn .pita-text { color:#cf1818 !important; }
+  @media (max-width:991px) { .top-navbar .navbar { border-radius:0 0 26px 26px !important; background-size:1000px auto !important; } }
+  /* ---------- 56 locations: the page breaks into a red band; a cream pill sits across the edge ---------- */
+  .fll2 { position:relative; padding:clamp(56px, 6vw, 90px) clamp(16px, 3vw, 40px) clamp(56px, 6vw, 84px); }
+  .fll2::before { content:""; position:absolute; left:0; right:0; top:50%; bottom:0; background:#cf1818 url('mb/marble.webp') repeat; background-size:1500px auto; background-blend-mode:multiply; }
+  .fll2__pill { position:relative; z-index:1; max-width:1180px; margin:0 auto; min-height:clamp(250px, 22vw, 300px); padding:0 clamp(34px, 4.4vw, 70px);
+    display:grid; grid-template-columns:1.05fr .95fr 1.1fr; grid-template-areas:"head photo body"; align-items:center; gap:clamp(18px, 2.4vw, 36px);
+    background:#fbf6ec; border:6px solid #fff; border-radius:999px; box-shadow:0 26px 50px -26px rgba(90,10,10,.55); }
+  .fll2__head { grid-area:head; text-align:left; }
+  .fll2__title { font-size:clamp(40px, 4.3vw, 64px); line-height:.95; white-space:nowrap; }
+  .fll2__sub { display:block; margin-top:12px; font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(15px, 1.4vw, 20px); letter-spacing:.16em; text-transform:uppercase; color:#cf1818; }
+  .fll2__photo { grid-area:photo; position:relative; align-self:stretch; }
+  .fll2__frame { position:absolute; left:50%; bottom:0; width:min(100%, 320px); height:calc(100% + 46px); transform:translateX(-50%); overflow:hidden;
+    border:7px solid #fff; border-bottom:0; border-radius:30px 30px 0 0; background:#e9e2d6; box-shadow:0 -10px 30px -16px rgba(60,40,15,.35); }
+  .fll2__frame img { display:block; width:100%; height:100%; object-fit:cover; object-position:22% top; }
+  .fll2__sticker { position:absolute; right:max(-8%, calc(50% - 220px)); bottom:18%; width:clamp(104px, 9vw, 128px); aspect-ratio:1; border-radius:50%; background:#161616; color:#ffde17;
+    display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Semringah', cursive; font-size:clamp(21px, 1.9vw, 27px); line-height:1; transform:rotate(-10deg); z-index:2;
+    box-shadow:0 0 0 4px #fbf6ec; }
+  .fll2__body { grid-area:body; text-align:left; }
+  .fll2__body p { font-family:'Rubik', sans-serif; font-size:clamp(17px, 1.45vw, 20px); line-height:1.5; color:#2a241e; margin:0 0 20px; max-width:360px; }
+  .fll2__row { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .fll2 .mb-btn img { width:16px; filter:brightness(0) invert(1); }
+  @media (max-width:991px) {
+    .fll2__pill { grid-template-columns:1fr 1fr; grid-template-areas:"head photo" "body photo"; border-radius:60px; padding:36px 40px 0; gap:10px 30px; min-height:0; }
+    .fll2__head { align-self:end; } .fll2__body { align-self:start; padding-bottom:36px; }
+    .fll2__frame { height:calc(100% + 30px); }
+  }
+  @media (max-width:640px) {
+    .fll2::before { top:42%; }
+    .fll2__pill { grid-template-columns:1fr; grid-template-areas:"head" "body" "photo"; text-align:center; border-radius:34px; padding:30px 20px 0; gap:14px; }
+    .fll2__head, .fll2__body { text-align:center; } .fll2__body { padding-bottom:6px; } .fll2__body p { margin:0 auto 18px; font-size:17px; }
+    .fll2__row { justify-content:center; }
+    .fll2__photo { height:min(68vw, 260px); margin-top:14px; }
+    .fll2__frame { width:min(78%, 280px); height:100%; }
+    .fll2__sticker { right:max(2%, calc(50% - 190px)); bottom:22%; width:94px; font-size:20px; }
+    .fll2__title { white-space:normal; }
+  }
+  /* calmer marble behind the nav links */
+  .top-navbar .navbar { background-image:linear-gradient(rgba(250,246,238,.6), rgba(250,246,238,.6)), url('mb/marble.webp') !important; }
   /* one conveyor belt of everything */
   .flt--one { padding:clamp(50px, 6vw, 90px) 0 10px; text-align:center; }
   .flt__title { font-size:clamp(46px, 6.4vw, 96px); }
@@ -797,14 +848,24 @@
   @media (max-width:767px) { .flb__stage { margin-top:46px; margin-bottom:26px; } .flb { padding-top:30px; } .flh .flb__stage { margin-top:52px; } }
 </style>
 <div class="mb flb-rise">
-  <!-- Locations -->
-  <section class="fll" aria-label="Find a Pita Way">
-    <div class="fl-wrap">
-      <h2 class="mb-title fll__title" data-in>56 <em>locations</em><br>open to serve&nbsp;you</h2>
-      <p data-in style="--d:.08">Across Michigan, Ohio, Indiana and Tennessee, with more on the way.</p>
-      <div data-in style="--d:.14"><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/location-icon.png" alt="">Find a Pita Way</a></div>
+  <!-- Locations: red band with a cream pill across it -->
+  <section class="fll2" aria-label="Find a Pita Way">
+    <div class="fll2__pill">
+      <div class="fll2__head" data-in>
+        <h2 class="mb-title fll2__title">56 <em>locations</em></h2>
+        <span class="fll2__sub">Open to serve you</span>
+      </div>
+      <div class="fll2__photo" data-in style="--d:.1">
+        <div class="fll2__frame"><img src="mb/people/store-420.webp" srcset="mb/people/store-420.webp 420w, mb/people/store-760.webp 760w" sizes="(max-width:767px) 70vw, 340px" width="420" height="420" alt="The Pita Way storefront with a Pita Way family out front" loading="lazy" decoding="async"></div>
+        <span class="fll2__sticker" aria-hidden="true">Now in<br>4 states</span>
+      </div>
+      <div class="fll2__body" data-in style="--d:.18">
+        <p>Across Michigan, Ohio, Indiana and Tennessee, with more on the way.</p>
+        <div class="fll2__row"><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/location-icon.png" alt="">Find a Pita Way</a><a class="mb-link" href="locations.html">See all locations</a></div>
+      </div>
     </div>
   </section>
+
 </div>
 
 
@@ -864,6 +925,60 @@
       </div>
     </div>
   </section>
+<style>
+  .byo { padding:clamp(56px, 6vw, 96px) 0 clamp(20px, 3vw, 40px); text-align:center; }
+  .byo__title { font-size:clamp(46px, 6.4vw, 96px); }
+  .byo__sub { margin-top:16px; }
+  .byo__name { font-family:'Anton', 'Oswald', sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(26px, 3.2vw, 46px); line-height:1; color:#161616; margin:0; }
+  .byo__name em { font-family:'Semringah', cursive; font-style:normal; text-transform:none; color:#cf1818; font-size:1.12em; }
+  .byo__what { font-family:'Rubik', sans-serif; font-size:clamp(16px, 1.35vw, 19px); line-height:1.5; color:#2a241e; margin:10px auto 0; max-width:400px; }
+  .byo__what .s { display:none; }
+  .byo__cta { margin-top:clamp(24px, 3vw, 38px); display:flex; justify-content:center; align-items:center; gap:22px; flex-wrap:wrap; }
+  .byo-cup { margin:0; text-align:center; }
+  .byo-cup img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
+  .byo-cup figcaption { margin-top:8px; font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(12px, 1.05vw, 15px); letter-spacing:.06em; text-transform:uppercase; color:#161616; line-height:1.15; }
+  @media (max-width:600px) {
+    .byo__what { font-size:14.5px; } .byo__what .l { display:none; } .byo__what .s { display:inline; }
+    .byo .mb-btn { font-size:14px; padding:12px 18px; gap:8px; }
+    .byo .mb-btn img { width:18px; }
+  }
+  .byo .mb-btn .s { display:none; }
+  @media (max-width:600px) { .byo .mb-btn .l { display:none; } .byo .mb-btn .s { display:inline; } .byo__name { white-space:nowrap; font-size:clamp(20px, 6.6vw, 28px); } }
+  @media (max-width:360px) { .byo .mb-btn { font-size:13px; padding:11px 16px; } .byo__title { font-size:40px; } .byo__sub { letter-spacing:.08em !important; font-size:13.5px !important; } }
+</style><style>
+  .byo2__table { position:relative; max-width:1060px; margin:clamp(20px, 3vw, 40px) auto 0; aspect-ratio:1060 / 560; }
+  .byo2__d { position:absolute; margin:0; }
+  .byo2__d img { display:block; width:100%; height:auto; filter:drop-shadow(0 14px 18px rgba(90,60,25,.18)); }
+  .byo2__d--bowl { left:2%; top:4%; width:52%; z-index:1; }
+  .byo2__d--sw { right:1%; top:30%; width:54%; z-index:2; }
+  .byo2__tag { position:absolute; z-index:3; text-align:left; }
+  .byo2__tag--bowl { left:4%; bottom:4%; }
+  .byo2__tag--sw { right:4%; top:2%; text-align:right; }
+  .byo2__tag .byo__name { font-size:clamp(24px, 3vw, 44px); }
+  .byo2__tag span { display:block; margin-top:6px; font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(11px, 1.1vw, 15px); letter-spacing:.14em; text-transform:uppercase; color:#cf1818; }
+  .byo2__line { font-family:'Rubik', sans-serif; font-size:clamp(16px, 1.4vw, 19px); line-height:1.5; color:#2a241e; max-width:560px; margin:clamp(18px, 2.4vw, 30px) auto 0; }
+  @media (max-width:600px) {
+    .byo2__table { aspect-ratio:auto; padding-top:61%; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .byo2__d--bowl { width:62%; top:0; left:0; } .byo2__d--sw { width:64%; top:22%; right:0; }
+    .byo2__tag { position:static; flex:1; } .byo2__tag--bowl { order:1; text-align:left; } .byo2__tag--sw { order:2; text-align:right; }
+    .byo2__line { font-size:15.5px; }
+  }
+</style>
+  <section class="byo byo2" aria-label="Build your own">
+    <div class="fl-wrap">
+      <h2 class="mb-title byo__title" data-in>Build your <em>own</em></h2>
+      <span class="mb-plaque mb-plaque--wide byo__sub" data-in style="--d:.08">Base &bull; Protein &bull; Toppings &bull; Sauce</span>
+      <div class="byo2__table" data-in style="--d:.1">
+        <figure class="byo2__d byo2__d--bowl"><img class="mb-food" src="mb/newbowl.webp" width="906" height="608" alt="Pita Way Bowl with white meat chicken, yellow rice, tomatoes, onions, cucumbers, parsley, feta and white sauce" loading="lazy" decoding="async"></figure>
+        <figure class="byo2__d byo2__d--sw"><img class="mb-food" src="mb/sandweech.webp" width="935" height="528" alt="Open-face Pita Way Sandweech with chicken, hummus, lettuce, tomatoes, pickles, mild peppers and white sauce" loading="lazy" decoding="async"></figure>
+        <div class="byo2__tag byo2__tag--sw"><h3 class="byo__name">The <em>Sandweech</em></h3><span>On warm pita</span></div>
+        <div class="byo2__tag byo2__tag--bowl"><h3 class="byo__name">The <em>Bowl</em></h3><span>Over yellow rice</span></div>
+      </div>
+      <p class="byo2__line" data-in>Pick a bowl or a sandweech, then your protein, toppings and sauce. Built in front of you.</p>
+      <div class="byo__cta" data-in><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Build yours</a><a class="mb-link" href="menu.html">See the full menu</a></div>
+    </div>
+  </section>
+
 
   <!-- One conveyor belt: every protein, topping, sauce and spice -->
   <section class="flt flt--one" aria-label="Proteins, toppings, sauces and spices">
@@ -911,60 +1026,6 @@
     <div class="fl-wrap flt__ctrl"><button class="flt__pause" type="button" aria-label="Pause the toppings belt"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button></div>
   </section>
 
-  <section class="flb" aria-label="Build your own">
-    <div class="fl-wrap">
-      <h2 class="mb-title flb__title" data-in>Build your <em>own</em></h2>
-      <span class="mb-plaque mb-plaque--wide" data-in style="--d:.08">Base &bull; Protein &bull; Toppings &bull; Sauce</span>
-      <div class="flb__pick" role="tablist" aria-label="Build a Bowl or a Sandweech" data-in style="--d:.12">
-        <button class="flb__tab" type="button" role="tab" aria-selected="true" data-dish="bowl">Bowl</button>
-        <button class="flb__tab" type="button" role="tab" aria-selected="false" data-dish="sandweech">Sandweech</button>
-      </div>
-      <div class="fl-stage fl-anim flb__stage" style="--hw:38%; --hy:52%; --mhw:62%; --mhy:47%; --mr:1.12; --mcw:21%">
-        <div class="fl-hero flb__dish" aria-live="polite">
-          <img class="mb-food flb__d is-on" data-dish="bowl" src="mb/newbowl.webp" width="906" height="608" alt="Pita Way Bowl with chicken shawarma over yellow rice" decoding="async" fetchpriority="low">
-          <img class="mb-food flb__d" data-dish="sandweech" src="mb/sandweech.webp" width="935" height="528" alt="Open-face Pita Way Sandweech with chicken, hummus, lettuce, tomatoes, pickles and white sauce" decoding="async" fetchpriority="low">
-        </div>
-        <div class="flb__set is-on" data-dish="bowl">
-          <figure class="fl-cup" style="--x:9%; --y:24%; --mx:13%; --my:8%; --dx:-340; --dy:-60; --r:-26; --i:0"><img class="mb-food" src="mb/rice-tray.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Yellow Rice</figcaption></figure>
-          <figure class="fl-cup" style="--x:25%; --y:12%; --mx:38%; --my:8%; --dx:-200; --dy:-200; --r:20; --i:1"><img class="mb-food" src="mb/white-chicken.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">White Meat Chicken</figcaption></figure>
-          <figure class="fl-cup" style="--x:75%; --y:12%; --mx:62%; --my:8%; --dx:200; --dy:-200; --r:-20; --i:2"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
-          <figure class="fl-cup" style="--x:91%; --y:24%; --mx:87%; --my:8%; --dx:340; --dy:-60; --r:26; --i:3"><img class="mb-food" src="mb/onions.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Onions</figcaption></figure>
-          <figure class="fl-cup" style="--x:9%; --y:72%; --mx:13%; --my:86%; --dx:-340; --dy:60; --r:22; --i:4"><img class="mb-food" src="mb/cucumbers.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Cucumbers</figcaption></figure>
-          <figure class="fl-cup" style="--x:25%; --y:86%; --mx:38%; --my:86%; --dx:-200; --dy:200; --r:-18; --i:5"><img class="mb-food" src="mb/parsley.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Parsley</figcaption></figure>
-          <figure class="fl-cup" style="--x:75%; --y:86%; --mx:62%; --my:86%; --dx:200; --dy:200; --r:18; --i:6"><img class="mb-food" src="mb/feta.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Feta</figcaption></figure>
-          <figure class="fl-cup" style="--x:91%; --y:72%; --mx:87%; --my:86%; --dx:340; --dy:60; --r:-24; --i:7"><img class="mb-food" src="mb/white-sauce.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">White Sauce</figcaption></figure>
-        </div>
-        <div class="flb__set" data-dish="sandweech" aria-hidden="true">
-          <figure class="fl-cup" style="--x:9%; --y:24%; --mx:13%; --my:8%; --dx:-340; --dy:-60; --r:-26; --i:0"><img class="mb-food" src="mb/pita-bread.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Pita Bread</figcaption></figure>
-          <figure class="fl-cup" style="--x:25%; --y:12%; --mx:38%; --my:8%; --dx:-200; --dy:-200; --r:20; --i:1"><img class="mb-food" src="mb/dark-chicken.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Chicken</figcaption></figure>
-          <figure class="fl-cup" style="--x:75%; --y:12%; --mx:62%; --my:8%; --dx:200; --dy:-200; --r:-20; --i:2"><img class="mb-food" src="mb/lettuce.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Lettuce</figcaption></figure>
-          <figure class="fl-cup" style="--x:91%; --y:24%; --mx:87%; --my:8%; --dx:340; --dy:-60; --r:26; --i:3"><img class="mb-food" src="mb/tomato.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Tomatoes</figcaption></figure>
-          <figure class="fl-cup" style="--x:9%; --y:72%; --mx:13%; --my:86%; --dx:-340; --dy:60; --r:22; --i:4"><img class="mb-food" src="mb/hummus.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Hummus</figcaption></figure>
-          <figure class="fl-cup" style="--x:25%; --y:86%; --mx:38%; --my:86%; --dx:-200; --dy:200; --r:-18; --i:5"><img class="mb-food" src="mb/pickles.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Pickles</figcaption></figure>
-          <figure class="fl-cup" style="--x:75%; --y:86%; --mx:62%; --my:86%; --dx:200; --dy:200; --r:18; --i:6"><img class="mb-food" src="mb/mild-peppers.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">Mild Peppers</figcaption></figure>
-          <figure class="fl-cup" style="--x:91%; --y:72%; --mx:87%; --my:86%; --dx:340; --dy:60; --r:-24; --i:7"><img class="mb-food" src="mb/white-sauce.webp" width="340" height="340" alt="" decoding="async" fetchpriority="low"><figcaption class="mb-plaque mb-plaque--sm">White Sauce</figcaption></figure>
-        </div>
-      </div>
-      <div class="flb__cta" data-in><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Build yours</a><a class="mb-link" href="menu.html">See the full menu</a></div>
-    </div>
-  </section>
-<script>
-(function () { // Bowl | Sandweech: swaps on its own every few seconds while on screen, until someone picks one
-  var sec = document.querySelector('.flb'); if (!sec) return;
-  var tabs = [].slice.call(sec.querySelectorAll('.flb__tab')), imgs = [].slice.call(sec.querySelectorAll('.flb__d'));
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('mb-still');
-  var cur = 'bowl', timer = null, seen = false, picked = false;
-  function show(d) { cur = d; tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-dish') === d ? 'true' : 'false'); });
-    imgs.forEach(function (i) { i.classList.toggle('is-on', i.getAttribute('data-dish') === d); });
-    [].forEach.call(sec.querySelectorAll('.flb__set'), function (s) { var on = s.getAttribute('data-dish') === d; s.classList.toggle('is-on', on); if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); }); }
-  function stop() { clearInterval(timer); timer = null; }
-  function start() { if (still || picked || timer) return; timer = setInterval(function () { show(cur === 'bowl' ? 'sandweech' : 'bowl'); }, 3800); }
-  tabs.forEach(function (t) { t.addEventListener('click', function () { picked = true; stop(); show(t.getAttribute('data-dish')); }); });
-  sec.addEventListener('keydown', function (e) { if (e.target.classList.contains('flb__tab') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-    var n = tabs[(tabs.indexOf(e.target) + 1) % 2]; n.focus(); n.click(); e.preventDefault(); } });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) start(); else stop(); }); }, { threshold: .35 }).observe(sec.querySelector('.flb__stage'));
-})();
-</script>
 </div>
 
 
