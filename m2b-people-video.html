@@ -1010,7 +1010,7 @@
     .byo2__table { aspect-ratio:auto; padding:0; display:grid; grid-template-columns:40% 18% 42%; grid-template-areas:"bowl bowl ts" "tb sw sw"; align-items:start; row-gap:0; }
     .byo2__d { position:static; width:auto !important; }
     .byo2__d--bowl { grid-area:bowl; }
-    .byo2__d--sw { grid-area:sw; margin-top:-19vw; position:relative; z-index:2; }  /* overlaps the bowl's corner on purpose, like desktop */
+    .byo2__d--sw { grid-area:sw; margin-top:3vw; position:relative; top:auto; right:auto; left:auto; z-index:2; }  /* phones: a small gap, the dishes never touch (desktop offsets cleared) */  /* overlaps the bowl's corner on purpose, like desktop */
     .byo2__tag { position:static; }
     .byo2__tag--bowl { grid-area:tb; text-align:left; padding:8px 0 0 calc((100vw - 320px) * .14 + 10px); align-self:start; }  /* nudged in from the edge; more on wider phones */
     .byo2__tag--sw { grid-area:ts; text-align:right; padding:0 calc((100vw - 320px) * .14 + 8px) 0 0; align-self:start; margin-top:2vw; }  /* top of the row, clear of the sandweech below */
@@ -2198,7 +2198,7 @@ body { background:#fbf5ea; }
 
 </style>
 <script src="js/a11y.js?v=20261212" defer></script>
-<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b" href="m2-people-video.html">1</a><a class="rb-b on" href="m2b-people-video.html">2</a></nav>
+<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b on" href="m2b-people-video.html">1</a></nav>
 </body>
 </html>
 
