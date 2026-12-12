@@ -282,3 +282,39 @@ div.qt-background .btn:hover { background:#fff !important; color:var(--c-ink) !i
 .loc-highlight__media, .loc-blog__media { background:var(--c-cream) !important; }
 .loc-highlight h3, .loc-blog__card h3, .loc-nearby__card h3, .loc-light-ctas__card h3 { color:var(--c-ink) !important; }
 @media (max-width:991px){ .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+
+/* ============================================================
+   Accessibility (2026-12-12, see accessibility.html). WCAG 2.2 AA.
+   ============================================================ */
+.visually-hidden { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important; }
+/* readable greys (4.5:1 or better on white and cream) */
+.text-muted { color:#565e64 !important; }
+.btn-outline-secondary { color:#565e64 !important; border-color:#565e64 !important; }
+.btn-outline-secondary:hover, .btn-outline-secondary:focus { color:#fff !important; background:#565e64 !important; }
+/* tap targets at least 24px (WCAG 2.5.8); the menu button 44px */
+.navbar-toggler { min-height:44px; min-width:44px; }
+.footer-area .footer-nav a, .footer-nav li a { display:inline-block; padding:6px 2px; min-height:24px; }
+/* footer: bigger text; its gray runs to the very bottom of the page */
+.footer-area { background-color:#242223 !important; background-size:cover !important; background-position:center top !important; }
+.footer-area .footer-nav li a, .footer-area .footer-nav a { font-size:18px !important; letter-spacing:.05em !important; }
+.footer-area .company-name, .footer-area .company-name a { font-size:16px !important; line-height:1.7 !important; }
+.footer-area .company-name a { display:inline-block; padding:2px 0; }
+@media (max-width:991px) { .footer-area .company-name, .footer-area .company-name a { font-size:15.5px !important; } }
+@media (min-width:992px) {
+  .footer-area .desktop-footer { align-items:center; }
+  .footer-area .desktop-footer > div:nth-child(1) { flex:0 0 20%; max-width:20%; }
+  .footer-area .desktop-footer > div:nth-child(2) { flex:0 0 46%; max-width:46%; }
+  .footer-area .desktop-footer > div:nth-child(3), .footer-area .desktop-footer > div:nth-child(4) { flex:0 0 17%; max-width:17%; }
+  .footer-area .desktop-footer .footer-nav { display:grid !important; grid-template-columns:repeat(3, auto); justify-content:center; gap:6px 28px; margin:0; padding:0; }
+  .footer-area .desktop-footer .footer-nav li { margin:0 !important; padding:0 !important; text-align:center; }
+  .footer-area .desktop-footer .footer-nav a { font-size:clamp(16px, 1.25vw, 18px) !important; white-space:nowrap; }
+}
+@media (min-width:1280px) { .footer-area .desktop-footer .footer-nav { grid-template-columns:repeat(6, auto); gap:6px clamp(16px, 1.6vw, 26px); } }
+/* keyboard focus is always visible */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline:3px solid #161616 !important; outline-offset:3px !important; box-shadow:0 0 0 6px #fff !important; }
+.footer-area a:focus-visible { outline-color:#fff !important; box-shadow:0 0 0 6px #161616 !important; }
+
+/* breadcrumb and small inline links: 24px tap targets */
+.loc-breadcrumb a { display:inline-block; padding:5px 2px; }
+.loc-nearby__phone a, .loc-nap__value[href], .loc-nearby__card h3 a, .loc-nearby__card a[href^="tel:"] { display:inline-block; padding:4px 0; min-height:24px; }
+a[href^="tel:"], h3 > a[href*="/locations/"] { display:inline-block; padding:3px 0; min-height:24px; }

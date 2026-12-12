@@ -12,7 +12,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">   
    
     <!-- Mobile Metas -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
  
     <!-- Enhanced SEO Meta Tags -->
@@ -61,7 +61,7 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="css/bootstrap.min.css">    
 	<!-- Site CSS -->
-    <link rel="stylesheet" href="css/style.css?v=20261003a">
+    <link rel="stylesheet" href="css/style.css?v=20261212a">
     <link rel="stylesheet" href="css/animate.css">
     <link rel="stylesheet" href="css/font-awesome.min.css">
     <link rel="stylesheet" href="css/baguetteBox.min.css">
@@ -70,14 +70,14 @@
     <link rel="stylesheet" href="css/responsive.css?v=20261003a">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/custom.css?v=20261003a">
-    <link rel="stylesheet" href="css/design-c.css?v=20261210b">
+    <link rel="stylesheet" href="css/design-c.css?v=20261212a">
 
 	<link rel="canonical" href="https://pitaway.com">
 
 <link rel="sitemap" type="application/xml" href="https://pitaway.com/sitemap.xml">
 
 
-<link rel="preload" href="css/style.css?v=20261003a" as="style">
+<link rel="preload" href="css/style.css?v=20261212a" as="style">
 <link rel="preload" href="images/logo.png?v=20261003a" as="image">
 <style>
 	/* Video Header Typography Fix with Fallbacks */
@@ -636,6 +636,10 @@
     .footer-area .desktop-footer .footer-nav a { font-size:clamp(16px, 1.25vw, 18px) !important; white-space:nowrap; }
   }
   @media (min-width:1280px) { .footer-area .desktop-footer .footer-nav { grid-template-columns:repeat(6, auto); gap:12px clamp(16px, 1.6vw, 26px); } }
+
+  /* the hero video's pause button sits above the marble panel that rises over the video */
+  .video-header .a11y-vbtn { bottom:86px; right:18px; }
+  @media (max-width:767px) { .video-header .a11y-vbtn { bottom:58px; right:12px; } }
 </style>
 
 <style>
@@ -762,7 +766,7 @@
   <section class="fll" aria-label="Find a Pita Way">
     <div class="fl-wrap">
       <h2 class="mb-title fll__title" data-in>56 <em>locations</em><br>open to serve&nbsp;you</h2>
-      <p data-in style="--d:.08">Across Michigan and Ohio, with more on the way.</p>
+      <p data-in style="--d:.08">Across Michigan, Ohio, Indiana and Tennessee, with more on the way.</p>
       <div data-in style="--d:.14"><a class="mb-btn" href="locations.html"><img src="images/location-icon.png" alt="">Find a Pita Way</a></div>
     </div>
   </section>
@@ -1011,7 +1015,7 @@
 				<div class="col-md-4 col-sm-6">
 					<div class="our-team">
 						<div class="pic">
-							<img loading="lazy" src="mb/sandweech.webp">
+							<img loading="lazy" src="mb/sandweech.webp" alt="Open-face Pita Way Sandweech with shawarma and toppings">
 						</div>
 						<div class="team-content">
 							<h3 class="title">SANDWEECH</h3>
@@ -1026,7 +1030,7 @@
 				<div class="col-md-4 col-sm-6">
 					<div class="our-team">
 						<div class="pic">
-							<img loading="lazy" src="mb/newbowl.webp">
+							<img loading="lazy" src="mb/newbowl.webp" alt="Pita Way Bowl with chicken shawarma over rice">
 						</div>
 						<div class="team-content">
 							<h3 class="title">BOWL</h3>
@@ -1041,7 +1045,7 @@
 				<div class="col-md-4 col-sm-6">
 					<div class="our-team">
 						<div class="pic">
-							<img loading="lazy" src="mb/minicombo.webp">
+							<img loading="lazy" src="mb/minicombo.webp" alt="Mini Combo meal with sides">
 						</div>
 						<div class="team-content">
 							<h3 class="title">MINI COMBO</h3>
@@ -1056,7 +1060,7 @@
 				<div class="col-md-4 col-sm-6 menu-spread-left">
 					<div class="our-team">
 						<div class="pic">
-							<img loading="lazy" src="mb/familyfeast.webp">
+							<img loading="lazy" src="mb/familyfeast.webp" alt="Family Feast trays with rice, proteins and salads">
 						</div>
 						<div class="team-content">
 							<h3 class="title">FAMILY FEAST</h3>
@@ -1071,7 +1075,7 @@
 				<div class="col-md-4 col-sm-6 menu-spread-right">
 					<div class="our-team">
 						<div class="pic">
-							<img loading="lazy" src="mb/shawarmabar.webp">
+							<img loading="lazy" src="mb/shawarmabar.webp" alt="Shawarma Bar catering spread">
 						</div>
 						<div class="team-content">
 							<h3 class="title">SHAWARMA BAR</h3>
@@ -1267,7 +1271,7 @@
   .cmc__spread { width:100%; max-width:none; height:auto; display:block; margin:0; filter:drop-shadow(0 30px 36px rgba(80,50,10,.18)); }
   .cmc__vanessa { margin-top:26px; display:flex; align-items:center; gap:22px; background:#fff; border-radius:24px; padding:18px 26px 18px 18px; box-shadow:0 14px 34px rgba(80,50,10,.08); max-width:760px; scroll-margin-top:120px; }
   .cmc__vanessa img { width:96px; height:96px; border-radius:50%; object-fit:cover; flex:none; }
-  .cmc__vanessa h4 { font-family:'Code Bold','Rubik',sans-serif; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:#161616; margin:0 0 4px; }
+  .cmc__vanessa h3, .cmc__vanessa h4 { font-family:'Code Bold','Rubik',sans-serif; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:#161616; margin:0 0 4px; }
   .cmc__vanessa p { font-size:14px; line-height:1.55; color:#5e564b; margin:0; }
   @media (max-width:900px){
     .cmc__top { grid-template-columns:1fr; }
@@ -1308,7 +1312,7 @@
     <div class="cmc__vanessa nw-rise" id="catering-specialist">
       <img loading="lazy" src="blogimages/vannesa.png" width="500" height="500" alt="Vanessa, Pita Way Catering Specialist">
       <div>
-        <h4>Meet Vanessa, our Catering Specialist</h4>
+        <h3>Meet Vanessa, our Catering Specialist</h3>
         <p>She'll work with you to craft the perfect Mediterranean menu for your guests and make the whole thing seamless.</p>
       </div>
     </div>
@@ -1358,7 +1362,7 @@
                           <label class="entry__label" style="display:none;"></label>
                         </div>
                         <div class="entry__field">
-                          <input class="form_input input" type="text" id="EMAIL" name="EMAIL" autocomplete="off" placeholder="Enter your email address..." data-required="true" required />
+                          <input class="form_input input" type="text" id="EMAIL" name="EMAIL" aria-label="Email address" autocomplete="off" placeholder="Enter your email address..." data-required="true" required />
                         </div>
                         <label class="entry__error entry__error--primary" style="display:none;"></label>
                         <label class="entry__specification" style="display:none;"></label>
@@ -1505,7 +1509,7 @@
 	  <div class="container">
 		<div class="row">
 		  <div class="col-lg-12 text-center">
-			<p class="company-name">© 2025 Pita Way. All Rights Reserved. Operated by Pita Way <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a> | <a href="accessibility.html">Accessibility</a></p>
+			<p class="company-name">© 2025 Pita Way. All Rights Reserved. Operated by Pita Way <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a> | <a href="accessibility.html">Accessibility</a> | <a href="accessibility.html">Accessibility</a></p>
 		  </div>
 		</div>
 	  </div>
@@ -1964,6 +1968,7 @@ body { background:#fbf5ea; }
 .catering-banner.cb-phone .catering-banner-btn { padding:13px 30px; font-size:15px; }
 
 </style>
+<script src="js/a11y.js?v=20261212" defer></script>
 <style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b on" href="m2-people-video.html">1</a></nav>
 </body>
 </html>
