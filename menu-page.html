@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+
+	
+
+	    <!-- Google tag (gtag.js) -->
+
+	    
+		<meta charset="utf-8">
+	
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+		<!-- Resolve all relative asset paths from site root so /menu/<slug> URLs load CSS/JS/images correctly -->
+		<meta name="robots" content="noindex,nofollow">
+
+		<!-- Mobile Metas -->
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+	
+		<!-- Enhanced SEO Meta Tags -->
+		<title>Pita Way Menu | Fresh Mediterranean Food, Bowls & Sandwiches</title>  
+		<meta name="keywords" content="pita way menu, mediterranean food menu, halal sandwiches, fresh bowls, sandweech, mediterranean catering, healthy fast food menu, customizable bowls, middle eastern food, fresh pita bread, halal chicken, falafel, kids eat free, mediterranean restaurant menu">
+		<meta name="description" content="Explore Pita Way's fresh Mediterranean menu! Customizable bowls, sandweeches, salads & more. All halal, made fresh daily. Kids eat free! Order online now.">
+		<meta name="author" content="Pita Way">
+		<meta name="robots" content="index, follow">
+		<meta name="language" content="English">
+		<meta name="geo.region" content="US-MI">
+		<meta name="geo.placename" content="Michigan">
+	
+		<!-- Open Graph Meta Tags -->
+		<meta property="og:site_name" content="Pita Way">
+		<meta property="og:title" content="Pita Way Menu | Fresh Mediterranean Food, Bowls & Sandwiches">
+		<meta property="og:description" content="Explore Pita Way's fresh Mediterranean menu! Customizable bowls, sandweeches, salads & more. All halal, made fresh daily. Kids eat free!">
+		<meta property="og:type" content="website">
+		<meta property="og:url" content="https://pitaway.com/menu">
+		<meta property="og:image" content="https://pitaway.com/menu-images/newbowl.png">
+		<meta property="og:locale" content="en_US">
+	
+		<!-- Twitter Card Meta Tags -->
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:site" content="@pitaway">
+		<meta name="twitter:title" content="Pita Way Menu | Fresh Mediterranean Food, Bowls & Sandwiches">
+		<meta name="twitter:description" content="Explore Pita Way's fresh Mediterranean menu! Customizable bowls, sandweeches, salads & more. All halal, made fresh daily.">
+		<meta name="twitter:image" content="https://pitaway.com/menu-images/newbowl.png">
+	
+		<!-- Canonical URL -->
+		<link rel="canonical" href="https://pitaway.com/menu/">
+	
+		<!-- Site Icons -->
+		<!-- Favicon Implementation -->
+		<link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+		<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="48x48" href="favicon/48x48.png">
+		<link rel="icon" type="image/png" sizes="192x192" href="favicon/android-chrome-192x192.png">
+		<link rel="icon" type="image/png" sizes="512x512" href="favicon/android-chrome-512x512.png">
+		<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>	
+		<!-- Bootstrap CSS -->
+		<link rel="stylesheet" href="css/bootstrap.min.css">    
+		<!-- Site CSS -->
+		<link rel="stylesheet" href="css/style.css?v=20261212a">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/baguetteBox.min.css">		<!-- Responsive CSS -->
+		<link rel="stylesheet" href="css/responsive.css?v=20260727a">
+		<!-- Custom CSS -->
+		<link rel="stylesheet" href="css/custom.css?v=20260727a">
+    <link rel="stylesheet" href="css/design-c.css?v=20261212a">
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	
+		<!-- Sitemap Reference -->
+		<link rel="sitemap" type="application/xml" href="https://pitaway.com/sitemap.xml">
+	
+		<!-- Preload Critical Resources -->
+		<link rel="preload" href="css/style.css?v=20261212a" as="style">
+	
+		<!-- CSS styles for menu page specific elements -->
+		<style>
+
+			
+		/* Kids Eat Free V2 styles moved to style.css */
+
+/* Add this CSS to your stylesheet */
+.title-with-tm {
+    position: relative;
+    display: inline-block;
+}
+
+.title-with-tm .tm-symbol {
+    position: absolute;
+    top: -5px;
+    right: -15px;
+    font-size: 0.5em;
+    font-weight: normal;
+}
+
+/* Alternative approach using native superscript */
+.title sup {
+    font-size: 0.5em;
+    vertical-align: super;
+    font-weight: normal;
+}
+
+/* ===== START MENU CARD REDESIGN — fluid at every width (2026-12-10) =====
+   3 cards per row on desktop, 2 per row from ~860px down to the smallest phone.
+   Each card is a size container, so photo, title, tagline and button scale with the
+   card itself instead of jumping at breakpoints. */
+.enhanced-menu-grid {
+    --cols: 3;
+    --gap: clamp(12px, 2.6vw, 34px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+    margin-top: clamp(22px, 4vw, 40px);
+}
+@media (max-width: 859px) { .enhanced-menu-grid { --cols: 2; } }
+.enhanced-menu-grid > .enhanced-menu-item {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    max-width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    min-width: 0;
+}
+.enhanced-menu-item {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    border: none !important;
+    background: #ffffff;
+    border-radius: clamp(16px, 2.4vw, 22px);
+    padding: clamp(14px, 2.2vw, 28px) clamp(10px, 1.9vw, 24px) clamp(14px, 2.1vw, 26px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+.enhanced-menu-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 46px rgba(0,0,0,0.13);
+    border-color: transparent;
+}
+/* uniform image zone keeps titles aligned across the row */
+.enhanced-menu-item .pic {
+    width: 100%;
+    height: clamp(96px, 84cqi, 280px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 clamp(8px, 6cqi, 20px);
+    overflow: visible;
+}
+.enhanced-menu-item .pic img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    filter: drop-shadow(0 clamp(6px, 4cqi, 12px) clamp(10px, 6cqi, 20px) rgba(0,0,0,0.14));
+}
+.enhanced-menu-item:hover .pic img { transform: scale(1.06); }
+/* bowl reads bigger — let it slightly overflow the zone */
+.enhanced-menu-item--bowl .pic img { max-height: 118%; }
+.enhanced-menu-content {
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding: clamp(2px, 2cqi, 6px) 0 0;
+}
+.enhanced-menu-item .title {
+    font-size: clamp(0.95rem, 10.5cqi, 2.2rem);
+    letter-spacing: clamp(0px, .3cqi, 1px);
+    min-height: 2.3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: clamp(2px, 2cqi, 6px);
+    overflow-wrap: anywhere;
+}
+.enhanced-menu-item .post {
+    display: block;
+    font-size: clamp(0.74rem, 5.4cqi, 1.1rem);
+    margin-bottom: clamp(10px, 6cqi, 18px);
+}
+/* View button — pill, opens the item's detail page */
+.menu-view-btn {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+    margin-top: 4px;
+    padding: clamp(8px, 3.8cqi, 12px) clamp(16px, 9.5cqi, 30px);
+    background: var(--pita-red);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.72rem, 4.4cqi, 0.95rem);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(207,24,24,0.28);
+    transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.menu-view-btn:hover {
+    background: #a50f0f;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(207,24,24,0.36);
+}
+/* keep the TM mark attached to the word now that the title is a flex row */
+.enhanced-menu-item .title .tm-symbol { position: relative; top: -0.7em; right: auto; font-size: 0.4em; margin-left: 2px; align-self: center; }
+/* small cards: button just says VIEW (the whole card is tappable) */
+@container (max-width: 210px) { .mvb-name { display: none; } }
+/* ===== END MENU CARD REDESIGN ===== */
+
+		</style>
+	<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Pita Way site-wide look (from the Dec 2026 homepage, Design 2B).
+   Every redesigned page loads this first, then its own page sheet.
+   Assembled Dec 22 2026 from the homepage sources (marble/base.css, m1 page CSS, m2-people/make.py). Edit here.
+   ========================================================================== */
+/* ===== Marble prototypes: shared base (canvas, type, plaques, buttons) ===== */
+.mb { --ink:#161616; --red:#cf1818; --red-d:#a50f0f; --plaque:#f8f2e6; --nav:108px;
+  position:relative; overflow:hidden; overflow:clip; color:var(--ink);
+  background:#faf7f1 url('mb/marble.webp') repeat; background-size:1500px auto; }
+@media (max-width:991px){ .mb { --nav:76px; background-size:1000px auto; } }
+/* soft hand-off into the white Our Menu section */
+.mb::after { content:""; position:absolute; left:0; right:0; bottom:0; height:120px; background:linear-gradient(rgba(255,255,255,0), #fff); pointer-events:none; z-index:0; }
+.mb > * { position:relative; z-index:1; }
+
+.mb-title { font-family:'Anton', 'Oswald', Impact, sans-serif; font-weight:400; text-transform:uppercase; line-height:.93; letter-spacing:.004em; color:var(--ink); margin:0; }
+.mb-title em { font-style:normal; color:var(--red); }
+.mb-plaque { display:inline-block; background:var(--plaque); color:var(--ink); border-radius:9px; padding:.62em 1.05em .56em;
+  font-family:'Oswald', sans-serif; font-weight:600; font-size:15px; line-height:1.1; text-transform:uppercase; letter-spacing:.015em; white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 1px 2px rgba(70,45,15,.16), 0 8px 18px rgba(70,45,15,.10); }
+.mb-plaque--wide { letter-spacing:.32em; padding-left:1.4em; padding-right:1.1em; font-size:14px; }
+.mb-plaque--sm { font-size:12.5px; padding:.55em .85em .5em; border-radius:7px; }
+.mb-food { display:block; max-width:100%; height:auto; filter:drop-shadow(0 14px 18px rgba(70,45,15,.20)) drop-shadow(0 3px 4px rgba(70,45,15,.12)); }
+.mb-btn { display:inline-flex; align-items:center; gap:10px; padding:15px 30px; border-radius:999px; background:var(--red); color:#fff !important; text-decoration:none !important;
+  font-family:'Oswald', sans-serif; font-weight:600; font-size:16px; letter-spacing:.06em; text-transform:uppercase; box-shadow:none; transition:background .25s ease, transform .25s ease; }
+.mb-btn:hover { background:var(--red-d); transform:translateY(-2px); }
+.mb-btn img { width:22px; height:auto; }
+.mb-btn--ghost { background:transparent; color:var(--ink) !important; box-shadow:inset 0 0 0 2px var(--ink); }
+.mb-btn--ghost:hover { background:var(--ink); color:#fff !important; }
+.mb-link { font-family:'Oswald', sans-serif; font-weight:600; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink) !important; text-decoration:none !important; border-bottom:2px solid var(--red); padding-bottom:3px; }
+.mb a:focus { outline:none; } .mb a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+/* reveal on enter (only once JS is running, so nothing can stay hidden) */
+.mb-js [data-in] { opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--d, 0) * 1s); }
+.mb-js [data-in].is-in { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) { .mb-js [data-in] { opacity:1; transform:none; transition:none; } }
+
+/* one marble table for the whole page */
+body { background:#faf7f1 url('mb/marble.webp') repeat !important; background-size:1500px auto !important; }
+@media (max-width:991px) { body { background-size:1000px auto !important; } }
+.mb { background:none; overflow:visible; }
+.mb::after { display:none; }
+.fl-wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
+.mb-food { filter:drop-shadow(0 7px 8px rgba(90,60,25,.14)); }
+.mb-btn { font-size:17px; padding:15px 32px; letter-spacing:.07em; box-shadow:none !important; }
+.mb-btn:hover { box-shadow:none !important; background:#a50f0f; }
+.mb-link { font-size:17px; }
+.mb-js .mb [data-in] { transform:translateY(20px); transition:opacity .7s ease, transform .9s cubic-bezier(.22,1,.36,1); transition-delay:calc(var(--d, 0) * 1s); }
+.mb-js .mb [data-in].is-in { opacity:1; transform:none; }
+/* one red word per title, in the brand script */
+.mb .mb-title em { font-family:'Semringah', cursive !important; font-style:normal; font-weight:400; text-transform:none; color:#cf1818 !important; font-size:1.12em; letter-spacing:0; line-height:.8; }
+/* tags and subtitles: plain red spaced capitals, no box */
+.mb-tag { display:inline-block; font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(15px, 1.4vw, 19px); letter-spacing:.16em; text-transform:uppercase; color:#cf1818; line-height:1.2; }
+.mb-text { font-family:'Rubik', sans-serif; font-size:clamp(17.5px, 1.5vw, 21px); line-height:1.55; color:#2a241e; }
+/* one tapered red brush stroke under a script word */
+  .swash { position:relative; display:inline-block; }
+  .swash__line { position:absolute; left:-3%; width:106%; bottom:-.2em; height:.22em; fill:#cf1818; overflow:visible; pointer-events:none; }
+  .mb-js .swash__line { clip-path:inset(0 100% 0 0); transition:clip-path .7s cubic-bezier(.65,0,.35,1) .45s; }
+  .mb-js .is-in .swash__line, .mb-still .swash__line { clip-path:inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .mb-js .swash__line { transition:none; clip-path:none; } }
+
+/* ---------- nav ---------- */
+  /* ---------- nav: the same marble as the page, Oswald links, red Order Now (not flat white) ---------- */
+  /* nav: the page's own marble color (sampled: #f8f4ee), slightly see-through with a soft blur, so it always blends with whatever is behind it */
+  .top-navbar .navbar { background:rgba(248,244,238,.97) !important; -webkit-backdrop-filter:blur(16px) saturate(1.15); backdrop-filter:blur(16px) saturate(1.15);
+    box-shadow:0 1px 0 rgba(120,90,50,.10), 0 16px 30px -22px rgba(60,40,15,.40) !important; border-radius:0 0 34px 34px !important; }
+  .top-navbar .navbar-nav .nav-item:not(.order-now-btn) .nav-link { font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:15.5px !important; letter-spacing:.09em !important;
+    text-transform:uppercase; color:#161616 !important; padding:8px 2px !important; margin:0 11px; background:linear-gradient(#cf1818, #cf1818) no-repeat left bottom / 0 2px; transition:color .2s ease, background-size .25s ease; }
+  .top-navbar .navbar-nav .nav-item:not(.order-now-btn) .nav-link:hover, .top-navbar .navbar-nav .nav-item.active .nav-link { color:#cf1818 !important; background-size:100% 2px; }
+  .top-navbar .order-now-btn { background:none !important; box-shadow:none !important; }
+  .top-navbar .order-now-btn .nav-link { display:inline-flex !important; align-items:center; gap:9px; background:#cf1818 !important; color:#fff !important; border-radius:999px !important;
+    font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:15.5px !important; letter-spacing:.08em !important; text-transform:uppercase; padding:11px 24px !important; box-shadow:none !important; }
+  .top-navbar .order-now-btn .nav-link:hover { background:#a50f0f !important; }
+  .top-navbar .order-now-btn .nav-link img { width:20px; height:auto; margin:0 !important; }
+  .top-navbar .find-location-btn .find-text, .top-navbar .find-location-btn .pita-text { font-family:'Oswald', sans-serif !important; font-weight:600 !important; letter-spacing:.08em; }
+  .top-navbar .find-location-btn .pita-text { color:#cf1818 !important; }
+  @media (max-width:991px) { .top-navbar .navbar { border-radius:0 0 26px 26px !important; } }
+  .top-navbar .find-location-btn .find-words { display:inline-flex; align-items:center; gap:.3em; padding-bottom:6px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath fill='%23cf1818' d='M2 15.5 C 50 10.5, 140 6.6, 297 5.4 C 299.5 5.3 299.6 7 297.4 7.3 C 160 10.4, 72 15.8, 7 21.2 C 3.2 21.6 0.2 17 2 15.5 Z'/%3E%3C/svg%3E") no-repeat left bottom / 100% 6px; }
+  .top-navbar .find-location-btn .find-words > span { margin:0 !important; }
+
+/* ---------- Order More / Save More banner title: bold Anton words, the highlight in yellow script ---------- */
+  /* Save More title matches "Pull up a chair": bold Anton words, the highlight in yellow script */
+  body .qt-box.qt-background p.lead strong { font-family:'Anton', 'Oswald', sans-serif !important; font-weight:400 !important; text-transform:uppercase !important; letter-spacing:.004em !important;
+    font-size:clamp(40px, 4.6vw, 70px) !important; line-height:.95 !important; color:#fff !important; }
+  body .qt-box.qt-background p.lead strong .highlight { font-family:'Semringah', cursive !important; text-transform:none !important; font-size:1.12em; color:#ffde17 !important; letter-spacing:0 !important; }
+
+/* ---------- footer ---------- */
+  /* footer: bigger text, and the footer's gray runs to the very bottom (its pattern image now covers the whole footer) */
+  .footer-area { background-color:#242223 !important; background-size:cover !important; background-position:center top !important; }
+  .footer-area .footer-nav li a, .footer-area .footer-nav a { font-size:18px !important; letter-spacing:.05em !important; }
+  .footer-area .company-name, .footer-area .company-name a { font-size:16px !important; line-height:1.7 !important; }
+  @media (max-width:991px) { .footer-area .footer-nav li a, .footer-area .footer-nav a { font-size:18px !important; } .footer-area .company-name, .footer-area .company-name a { font-size:15.5px !important; } }
+
+  @media (min-width:992px) {
+    .footer-area .desktop-footer { align-items:center; }
+    .footer-area .desktop-footer > div:nth-child(1) { flex:0 0 20%; max-width:20%; }
+    .footer-area .desktop-footer > div:nth-child(2) { flex:0 0 46%; max-width:46%; }
+    .footer-area .desktop-footer > div:nth-child(3), .footer-area .desktop-footer > div:nth-child(4) { flex:0 0 17%; max-width:17%; }
+    .footer-area .desktop-footer .footer-nav { display:grid !important; grid-template-columns:repeat(3, auto); justify-content:center; gap:12px 28px; margin:0; padding:0; }
+    .footer-area .desktop-footer .footer-nav li { margin:0 !important; padding:0 !important; text-align:center; }
+    .footer-area .desktop-footer .footer-nav a { font-size:clamp(16px, 1.25vw, 18px) !important; white-space:nowrap; }
+  }
+  @media (min-width:1280px) { .footer-area .desktop-footer .footer-nav { grid-template-columns:repeat(6, auto); gap:12px clamp(16px, 1.6vw, 26px); } }
+
+
+/* Kids Eat Free sits on the marble */
+.kfc, section.kfc { background:transparent !important; border-top:0 !important; }
+
+/* ========================= Menu page (on top of sitewide.css) ========================= */
+:root { --s:clamp(56px, 6.4vw, 96px); --navh:104px; }
+@media (max-width:991px) { :root { --navh:80px; } }
+.mn { overflow:visible !important; }
+.visually-hidden { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ---------- opening: the title, one line of words, then the food right away ---------- */
+.mnh { padding:calc(var(--navh) + clamp(30px, 4vw, 60px)) 0 0; text-align:center; }
+.mnh__title { font-size:clamp(68px, 10.4vw, 156px); }
+.mnh__lead { max-width:560px; margin:clamp(20px, 2.2vw, 28px) auto 0; }
+
+/* ---------- category bar: sits in the page under the opening, then stays tucked under the nav ---------- */
+.mnbar { position:sticky; top:calc(var(--bar-top, var(--navh)) - 30px); z-index:900; margin-top:clamp(18px, 2vw, 26px); padding-top:30px;
+  transition:background-color .3s ease, box-shadow .3s ease; border-radius:0 0 30px 30px; }
+.mnbar.is-stuck { background:rgba(248,244,238,.97); -webkit-backdrop-filter:blur(16px) saturate(1.15); backdrop-filter:blur(16px) saturate(1.15);
+  box-shadow:0 16px 30px -22px rgba(60,40,15,.40); }
+.mnbar__in { display:flex; justify-content:center; align-items:center; gap:2px clamp(16px, 2.2vw, 34px); max-width:1240px; margin:0 auto; padding:6px 24px 12px;
+  overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.mnbar__in::-webkit-scrollbar { display:none; }
+.mnbar a { flex:0 0 auto; font-family:'Oswald', sans-serif; font-weight:600; font-size:16px; letter-spacing:.09em; text-transform:uppercase; color:#161616 !important; text-decoration:none !important;
+  padding:9px 1px; background:linear-gradient(#cf1818, #cf1818) no-repeat left bottom / 0 2px; transition:color .2s ease, background-size .25s ease; white-space:nowrap; }
+.mnbar a[aria-current="page"] { color:#cf1818 !important; background-size:100% 2px; }
+@media (hover:hover) { .mnbar a:hover { color:#cf1818 !important; background-size:100% 2px; } }
+.mnbar a:focus-visible { outline:3px solid #161616; outline-offset:3px; }
+.mnbar__all { display:none !important; }
+.mn.is-detail .mnbar__all { display:inline-block !important; }
+@media (max-width:991px) {
+  .mnbar { border-radius:0 0 22px 22px; }
+  .mnbar__in { justify-content:flex-start; padding:4px 18px 10px; gap:2px 22px;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 28px), transparent); mask-image:linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 28px), transparent); }
+  .mnbar a { font-size:15px; }
+}
+
+/* ---------- the eight categories: food straight on the marble, two leads, then rows of three ---------- */
+.mnc { padding-top:clamp(26px, 3.2vw, 48px); }
+.mnc__grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:clamp(40px, 4.6vw, 70px) clamp(16px, 2.4vw, 40px); }
+.mnc__item { grid-column:span 2; display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none !important; color:#161616 !important; border-radius:18px; }
+.mnc__item--big { grid-column:span 3; }
+.mnc__pic { width:100%; height:clamp(150px, 15.6vw, 220px); display:flex; align-items:flex-end; justify-content:center; }
+.mnc__item--big .mnc__pic { height:clamp(200px, 22vw, 320px); }
+.mnc__pic img { width:auto; height:auto; max-width:94%; max-height:100%; transition:transform .55s cubic-bezier(.22,1,.36,1); }
+.mnc__item:hover .mnc__pic img { transform:translateY(-8px) rotate(-1.5deg) scale(1.03); }
+.mnc__name { margin-top:clamp(14px, 1.6vw, 22px); font-family:'Anton', 'Oswald', sans-serif; font-weight:400; font-size:clamp(28px, 2.6vw, 40px); line-height:1; letter-spacing:.004em; text-transform:uppercase; }
+.mnc__item--big .mnc__name { font-size:clamp(38px, 3.8vw, 60px); }
+.mnc__name sup { font-family:'Rubik', sans-serif; font-size:.3em; top:-1.5em; margin-left:2px; }
+.mnc__tag { margin-top:8px; font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(14px, 1.2vw, 17px); letter-spacing:.14em; text-transform:uppercase; color:#cf1818; }
+.mnc__go { margin-top:14px; font-family:'Oswald', sans-serif; font-weight:600; font-size:15px; letter-spacing:.08em; text-transform:uppercase; border-bottom:2px solid #cf1818; padding-bottom:2px; }
+.mnc__item:hover .mnc__go { color:#cf1818; }
+.mnc__item:focus-visible { outline:3px solid #cf1818; outline-offset:6px; }
+@media (max-width:640px) {
+  .mnc__grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:34px 14px; padding:0 14px; }
+  .mnc__item, .mnc__item--big { grid-column:span 1; }
+  .mnc__pic, .mnc__item--big .mnc__pic { height:clamp(104px, 30vw, 150px); }
+  .mnc__name, .mnc__item--big .mnc__name { font-size:clamp(22px, 6.4vw, 28px); margin-top:12px; }
+  .mnc__tag { font-size:13px; letter-spacing:.1em; margin-top:6px; }
+  .mnc__go { font-size:13.5px; margin-top:10px; }
+}
+
+/* ---------- just added: six new things, one per spot, no cards ---------- */
+.mnn { padding-top:var(--s); text-align:center; }
+.mnn__title { font-size:clamp(52px, 7vw, 104px); }
+.mnn__grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(44px, 4.6vw, 68px) clamp(20px, 3vw, 48px); margin-top:clamp(30px, 3.6vw, 52px); }
+.mnn__item { display:flex; flex-direction:column; align-items:center; }
+.mnn__name { margin:8px 0 0; font-family:'Anton', 'Oswald', sans-serif; font-weight:400; font-size:clamp(26px, 2.3vw, 36px); line-height:1; text-transform:uppercase; color:#161616; }
+.mnn__dish { width:100%; height:clamp(170px, 16vw, 230px); display:flex; align-items:center; justify-content:center; margin:16px 0 14px; }
+.mnn__dish img { width:auto; height:auto; max-width:88%; max-height:100%; }
+.mnn__desc { font-family:'Rubik', sans-serif; font-size:clamp(16.5px, 1.3vw, 18.5px); line-height:1.5; color:#2a241e; margin:0; max-width:320px; }
+.mnn__cta { margin-top:clamp(36px, 4vw, 54px); }
+@media (max-width:640px) {
+  .mnn__grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:38px 14px; }
+  .mnn__name { font-size:clamp(20px, 5.6vw, 24px); min-height:2em; display:flex; align-items:center; }
+  .mnn__dish { height:clamp(96px, 28vw, 130px); margin:10px 0; }
+  .mnn__desc { font-size:15.5px; }
+  .mnn .mb-tag { font-size:13px; letter-spacing:.12em; }
+}
+
+/* ---------- wings: big plate, the sizes read like a menu board ---------- */
+.mnw { padding-top:var(--s); }
+.mnw__in { display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(30px, 5vw, 80px); align-items:center; }
+.mnw__pic img { width:100%; height:auto; }
+.mnw__title { font-size:clamp(46px, 5vw, 78px); margin:12px 0 18px; }
+.nw { white-space:nowrap; }
+.mnw__sizes { list-style:none; padding:0; margin:26px 0 30px; border-top:1px solid rgba(22,22,22,.16); max-width:480px; }
+.mnw__sizes li { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:13px 0 12px; border-bottom:1px solid rgba(22,22,22,.16); }
+.mnw__sizes span { font-family:'Anton', 'Oswald', sans-serif; font-size:clamp(22px, 2vw, 29px); text-transform:uppercase; line-height:1.1; color:#161616; }
+.mnw__sizes small { font-family:'Oswald', sans-serif; font-weight:600; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:#cf1818; white-space:nowrap; }
+.mnw__row { display:flex; align-items:center; gap:18px 26px; flex-wrap:wrap; }
+@media (max-width:860px) {
+  .mnw__in { grid-template-columns:1fr; text-align:center; gap:18px; }
+  .mnw__pic { width:min(100%, 520px); margin:0 auto; }
+  .mnw__sizes { margin-left:auto; margin-right:auto; text-align:left; }
+  .mnw__row { justify-content:center; }
+}
+
+/* ---------- Super Crust: the real photo as a print on the table ---------- */
+.mns { padding-top:var(--s); }
+.mns__in { display:grid; grid-template-columns:1fr minmax(0, .82fr); gap:clamp(30px, 5vw, 90px); align-items:center; }
+.mns__title { font-size:clamp(52px, 6.4vw, 96px); margin:12px 0 18px; }
+.mns__copy .mb-text { max-width:470px; margin:0 0 28px; }
+.mns__print { max-width:460px; width:100%; justify-self:center; }
+.mns__pp { margin:0; background:#fff; padding:clamp(8px, .9vw, 12px); border-radius:5px; transform:rotate(2.2deg); box-shadow:0 2px 4px rgba(70,45,15,.10), 0 22px 44px rgba(70,45,15,.18); }
+.mns__pp img { display:block; width:100%; height:auto; border-radius:3px; background:#e9e2d6; }
+@media (max-width:860px) {
+  .mns__in { grid-template-columns:1fr; text-align:center; gap:34px; }
+  .mns__copy .mb-text { margin-left:auto; margin-right:auto; }
+  .mns__print { width:min(78%, 380px); }
+}
+
+/* ---------- drinks: three bottles standing on the table, they drop in once ---------- */
+.mnd { padding-top:var(--s); text-align:center; }
+.mnd__title { font-size:clamp(50px, 6.4vw, 96px); }
+.mnd__lead { margin:16px auto 0; max-width:520px; }
+.mnd__row { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(10px, 3vw, 44px); max-width:780px; margin:clamp(26px, 3vw, 40px) auto 0; }
+.mnd__item { margin:0; }
+.mnd__stage { position:relative; height:clamp(170px, 19vw, 250px); display:flex; align-items:flex-end; justify-content:center; }
+.mnd__stage::after { content:""; position:absolute; bottom:-4px; left:50%; width:62%; height:14px; transform:translateX(-50%); background:radial-gradient(ellipse at center, rgba(70,45,15,.22), rgba(70,45,15,0) 70%); }
+.mnd__stage img { position:relative; z-index:1; width:auto; max-width:100%; max-height:100%; filter:drop-shadow(0 10px 12px rgba(70,45,15,.16)); }
+.mb-js .mnd__stage img { opacity:0; transform:translateY(-90px) rotate(-6deg); }
+.mb-js .mnd.is-on .mnd__stage img { animation:mndDrop .95s cubic-bezier(.3,1.45,.55,1) forwards; }
+.mb-js .mnd.is-on .mnd__item:nth-child(2) .mnd__stage img { animation-delay:.16s; }
+.mb-js .mnd.is-on .mnd__item:nth-child(3) .mnd__stage img { animation-delay:.32s; }
+@keyframes mndDrop { 0% { opacity:0; transform:translateY(-90px) rotate(-6deg); } 60% { opacity:1; } 100% { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .mb-js .mnd__stage img { opacity:1; transform:none; animation:none !important; } }
+.mnd figcaption { margin-top:18px; }
+.mnd figcaption b { display:block; font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(16px, 1.5vw, 20px); letter-spacing:.08em; text-transform:uppercase; color:#161616; }
+.mnd figcaption span { display:block; margin-top:4px; font-family:'Rubik', sans-serif; font-size:clamp(14.5px, 1.2vw, 16.5px); color:#4a4239; }
+
+/* ---------- Kids Eat Free and the Order More banner keep their homepage look, on the same spacing ---------- */
+.mn .kfc, .mn section.kfc { padding-top:var(--s) !important; padding-bottom:0 !important; margin:0 !important; }
+.mn #order-banner { margin-top:var(--s) !important; }
+
+/* ========================= detail views (Sandweech, Bowl, ...) ========================= */
+.mn .menu-detail-page { background:transparent !important; padding:clamp(18px, 2.6vw, 36px) 0 0 !important; min-height:0 !important; }
+.mn .menu-detail-page .container { max-width:1240px !important; padding:0 24px !important; }
+.dt__back { display:inline-block; margin:0 0 clamp(20px, 2.6vw, 34px); font-size:15px !important; }
+.dt__back::before { content:"\2190"; margin-right:8px; }
+/* one dish: big on the marble beside its words */
+.dt__hero { display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(24px, 4.4vw, 70px); align-items:center; }
+.dt__dish { display:flex; justify-content:center; }
+.dt__dish img { width:auto; max-width:100%; height:auto; max-height:clamp(260px, 32vw, 460px); }
+.dt__title { font-size:clamp(58px, 7.4vw, 116px); margin:12px 0 18px; }
+.dt__desc { max-width:480px; margin:0; }
+.dt__note { margin:16px 0 0; font-family:'Oswald', sans-serif; font-weight:600; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:#cf1818; }
+.dt__cta { margin-top:28px; }
+@media (max-width:860px) {
+  .dt__hero { grid-template-columns:1fr; text-align:center; gap:8px; }
+  .dt__dish img { max-height:clamp(180px, 52vw, 300px); }
+  .dt__desc { margin:0 auto; }
+}
+/* a list of dishes (Legacy, Sides, Salads, Desserts, Kids) */
+.dt__head { text-align:center; }
+.dt__sub { display:block; margin-top:16px; }
+.dt__list { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:clamp(34px, 3.6vw, 54px) clamp(24px, 4.4vw, 70px); margin-top:clamp(32px, 4vw, 60px); }
+.dt__dish-row { display:grid; grid-template-columns:clamp(120px, 13vw, 200px) minmax(0, 1fr); gap:clamp(16px, 2vw, 30px); align-items:center; }
+.dt__dpic { display:flex; justify-content:center; }
+.dt__dpic img { width:100%; height:auto; max-height:clamp(110px, 12vw, 170px); object-fit:contain; }
+.dt__dname { margin:6px 0 8px; font-family:'Anton', 'Oswald', sans-serif; font-weight:400; font-size:clamp(24px, 2.2vw, 32px); line-height:1.05; text-transform:uppercase; color:#161616; }
+.dt__ddesc { margin:0; font-family:'Rubik', sans-serif; font-size:clamp(16px, 1.25vw, 18px); line-height:1.5; color:#2a241e; }
+.dt__dnote { margin:10px 0 0; font-family:'Oswald', sans-serif; font-weight:600; font-size:14.5px; letter-spacing:.1em; text-transform:uppercase; color:#cf1818; }
+.dt__dish-row .mb-tag { font-size:14px; }
+@media (max-width:760px) {
+  .dt__list { grid-template-columns:1fr; gap:30px; }
+  .dt__dish-row { grid-template-columns:clamp(100px, 30vw, 140px) minmax(0, 1fr); }
+  .dt__ddesc { font-size:16px; }
+}
+/* choose your protein / cheese / toppings / sauces: every option stands on the marble, like the toppings belt */
+.mn .customization-section { background:transparent !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; padding:0 !important; margin:var(--s) 0 0 !important; text-align:center; }
+.dt__stitle { font-size:clamp(40px, 4.8vw, 72px); }
+.mn .option-grid { display:grid !important; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:clamp(26px, 2.8vw, 40px) clamp(12px, 1.6vw, 24px); margin-top:clamp(26px, 3vw, 42px); }
+.mn .option-item { position:relative; display:flex !important; flex-direction:column; align-items:center; text-align:center; background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; min-height:0 !important; transform:none !important; }
+.mn .option-item .option-img { order:1; display:block; width:clamp(88px, 8.4vw, 116px) !important; height:clamp(88px, 8.4vw, 116px) !important; object-fit:contain; margin:0 0 12px; filter:drop-shadow(0 7px 8px rgba(90,60,25,.16)); }
+.mn .option-item .lto-badge { order:2; position:static !important; background:none !important; box-shadow:none !important; padding:0 !important; margin:0 0 4px; border-radius:0 !important;
+  font-family:'Oswald', sans-serif; font-weight:600; font-size:13px !important; letter-spacing:.16em; text-transform:uppercase; color:#cf1818 !important; }
+.mn .option-item .option-name { order:3; font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:clamp(15px, 1.25vw, 17px) !important; letter-spacing:.06em; line-height:1.2; text-transform:uppercase; color:#161616 !important; margin:0 !important; }
+.mn .option-item .option-description, .mn .option-item > p { order:4; font-family:'Rubik', sans-serif !important; font-size:clamp(14px, 1.1vw, 15.5px) !important; line-height:1.4; color:#5a5147 !important; margin:5px 0 0 !important; max-width:220px; }
+.mn .option-more { list-style:none; padding:0; margin:clamp(24px, 2.6vw, 34px) auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px 36px; max-width:900px; font-family:'Rubik', sans-serif; font-size:16px; line-height:1.45; color:#3b342c; }
+.mn .option-more b { font-family:'Oswald', sans-serif; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#161616; margin-right:6px; }
+@media (max-width:640px) {
+  .mn .option-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:26px 10px; }
+  .mn .option-item .option-img { width:clamp(68px, 21vw, 88px) !important; height:clamp(68px, 21vw, 88px) !important; margin-bottom:9px; }
+  .mn .option-item .option-name { font-size:13.5px !important; letter-spacing:.03em; overflow-wrap:anywhere; }
+  .mn .option-item .option-description { font-size:13px !important; }
+  .mn .option-more { flex-direction:column; gap:10px; text-align:center; font-size:15.5px; padding:0 8px; }
+}
+/* closing order button and the Mini Combo catering note */
+.mn .cta-section { background:none !important; box-shadow:none !important; border:0 !important; padding:var(--s) 0 0 !important; margin:0 !important; text-align:center; }
+.mn .more-options-section { background:none !important; box-shadow:none !important; border:0 !important; padding:var(--s) 0 0 !important; margin:0 !important; text-align:center; }
+.mn .more-options-content h3 { font-family:'Anton', 'Oswald', sans-serif !important; font-weight:400 !important; font-size:clamp(34px, 3.6vw, 52px) !important; text-transform:uppercase; color:#161616 !important; margin:0 0 14px !important; }
+.mn .more-options-content p { font-family:'Rubik', sans-serif; font-size:clamp(17px, 1.4vw, 19px); color:#2a241e; max-width:560px; margin:0 auto 22px; }
+.mn .catering-link-btn { display:inline-block; background:none !important; box-shadow:none !important; padding:0 0 3px !important; border-radius:0 !important; border-bottom:2px solid #cf1818 !important;
+  font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:16px !important; letter-spacing:.08em; text-transform:uppercase; color:#161616 !important; }
+.mn .catering-link-btn i { display:none; }
+
+/* the floating Order Now on phones: same red button as the rest of the page */
+.floating-order-btn { font-family:'Oswald', sans-serif !important; font-weight:600 !important; letter-spacing:.08em !important; background:#cf1818 !important; box-shadow:0 10px 24px -10px rgba(120,10,10,.55) !important; animation:none !important; }
+
+@media (min-width:992px) { .floating-order-btn { display:none !important; } }  /* the nav already has Order Now on desktop */
+/* Order More banner buttons in the same lettering as every other button */
+.mn .qt-box .btn-custom { font-family:'Oswald', sans-serif !important; font-weight:600 !important; letter-spacing:.08em !important; font-size:15px !important; }
+
+/* a detail view opens right under the nav (the opening title is hidden there) */
+.mn { display:flow-root; }  /* nothing inside can push the nav down */
+.mn.is-detail { padding-top:calc(var(--navh) - 22px); }
+.mn.is-detail .mnbar { margin-top:0; }
+/* one label per option (the live data gives Dill Sauce two) */
+.mn .option-item .lto-badge ~ .lto-badge { display:none !important; }
+
+/* every row of options is centred, including a short last row (Moe, Dec 22: "toppings nothing is centered right") */
+.mn .option-grid { display:flex !important; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:clamp(28px, 2.8vw, 40px) clamp(12px, 1.6vw, 24px); max-width:1180px; margin-left:auto !important; margin-right:auto !important; }
+.mn .option-grid > .option-item { flex:0 0 clamp(132px, 12.4vw, 158px); width:clamp(132px, 12.4vw, 158px); }
+.mn .option-item .option-name, .mn .option-item .option-description { width:100%; text-align:center !important; margin-left:auto !important; margin-right:auto !important; }
+@media (max-width:640px) {
+  .mn .option-grid { gap:26px 10px; padding:0 4px; }
+  .mn .option-grid > .option-item { flex:0 0 calc((100% - 20px) / 3); width:calc((100% - 20px) / 3); }
+}
+
+/* the floating Order Now steps aside while another Order button is already on screen */
+.floating-order-btn { transition:opacity .25s ease, transform .25s ease; }
+.floating-order-btn.is-away { opacity:0; transform:translateY(12px); pointer-events:none; }
+
+</style>
+</head>
+
+<body>
+	
+
+<!-- Start header -->
+<header class="top-navbar">
+	<nav class="navbar navbar-expand-lg navbar-light bg-light">
+	<div class="container">
+	<a class="navbar-brand" href="/">
+	<img src="images/logo.png?v=20260624" alt="Pita Way Logo" />
+	</a>
+	
+
+
+	<!-- Find a Pita Way Button - Mobile Only -->
+	<div class="find-location-btn d-lg-none">
+	  <a class="nav-link" href="https://onlineorders.pitaway.com">
+		<img loading="lazy" src="images/location-icon.png" alt="Location">
+		<span class="find-words"><span class="find-text">FIND A</span> <span class="pita-text">PITA WAY</span></span>
+	  </a>
+	</div>
+	
+	<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbars-rs-food" aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+	<span class="navbar-toggler-icon"></span>
+	</button>
+	
+	<div class="collapse navbar-collapse" id="navbars-rs-food">
+	<ul class="navbar-nav ml-auto">
+		<li class="nav-item"><a class="nav-link" href="/menu">Menu</a></li>
+		<li class="nav-item"><a class="nav-link" href="/catering">Catering</a></li>
+		<li class="nav-item"><a class="nav-link" href="/locations">Locations</a></li>
+		<li class="nav-item"><a class="nav-link" href="/specials">Specials</a></li>
+		<li class="nav-item"><a class="nav-link" href="/careers">Careers</a></li>
+		<li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+		<li class="nav-item"><a class="nav-link" href="/giftcards">Gift Cards</a></li>
+		<li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+	<li class="order-now-btn">
+	<a class="nav-link" href="https://onlineorders.pitaway.com">
+	<img loading="lazy" src="images/WebiconPNG.png" alt="Order">Order Now</span>
+	</a>
+	</li>
+	</ul>
+	</div>
+	</div>
+	</nav>
+</header>
+<!-- End header -->
+
+<!-- Start Menu (Design 2B look, generated by _build/home-designs/pages/menu/make.py) -->
+<div class="mb mn">
+<header class="mnh" id="menu-top">
+  <div class="fl-wrap">
+    <h1 class="mb-title mnh__title" data-in>Our <em class="swash">menu<svg class="swash__line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 15.5 C 50 10.5, 140 6.6, 297 5.4 C 299.5 5.3 299.6 7 297.4 7.3 C 160 10.4, 72 15.8, 7 21.2 C 3.2 21.6 0.2 17 2 15.5 Z"/></svg></em></h1>
+    <p class="mb-text mnh__lead" data-in style="--d:.1">Made fresh in front of you at every Pita Way. Tap a category to see every protein, topping and sauce.</p>
+  </div>
+</header>
+<nav class="mnbar" aria-label="Menu categories"><div class="mnbar__in"><a class="mnbar__all" href="/menu" data-cat="">Full menu</a><a href="/menu/sandweech" data-cat="sandweech">Sandweech</a><a href="/menu/bowl" data-cat="bowl">Bowl</a><a href="/menu/sides" data-cat="sides">Sides &amp; Chips</a><a href="/menu/legacy" data-cat="legacy">Legacy</a><a href="/menu/salads" data-cat="salads">Salads &amp; Soup</a><a href="/menu/minicombo" data-cat="minicombo">Mini Combo</a><a href="/menu/desserts" data-cat="desserts">Desserts</a><a href="/menu/kids" data-cat="kids">Kids</a></div></nav>
+<div id="menu-overview">
+<section id="main-menu" class="mnc" aria-label="Menu categories">
+  <h2 class="visually-hidden">Categories</h2>
+  <div class="fl-wrap mnc__grid">
+    <a class="mnc__item mnc__item--big" href="/menu/sandweech" data-cat="sandweech" data-in><span class="mnc__pic"><img class="mb-food" src="mb/sandweech.webp" width="935" height="528" alt="" loading="lazy" decoding="async"></span><span class="mnc__name">Sandweech<sup>&trade;</sup></span><span class="mnc__tag">Fresh &amp; filling</span><span class="mnc__go" aria-hidden="true">See options</span></a>
+    <a class="mnc__item mnc__item--big" href="/menu/bowl" data-cat="bowl" data-in><span class="mnc__pic"><img class="mb-food" src="mb/newbowl.webp" width="906" height="608" alt="" loading="lazy" decoding="async"></span><span class="mnc__name">Bowl</span><span class="mnc__tag">All-in-one meal</span><span class="mnc__go" aria-hidden="true">See options</span></a>
+    <a class="mnc__item" href="/menu/sides" data-cat="sides" data-in><span class="mnc__pic"><img class="mb-food" src="menu-images/sidesnfries.png" width="612" height="408" alt="" loading="lazy" decoding="async"></span><span class="mnc__name">Sides &amp; Chips</span><span class="mnc__tag">Perfect complements</span><span class="mnc__go" aria-hidden="true">See options</span></a>
+    <a class="mnc__item" href="/menu/legacy" data-cat="legacy" data-in><span class="mnc__pic"><img class="mb-food" src="menu-images/legacy-tray.png" width="922" height="629" alt="" loading="lazy" decoding="async"></span><span class="mnc__name">Legacy Menu</span><span class="mnc__tag">Classic favorites</span><span class="mnc__go" aria-hidden="true">See options</span></a>
+    <a class="mnc__item" href="/menu/salads" data-cat="salads" data-in><span class="mnc__pic"><img class="mb-food" src="menu-images/salads.webp?v=20261104" width="900" height="673" alt="" loading="lazy" decoding="async"></span><span class="mnc__name">Salads &amp; Soup</span><span class="mnc__tag">Fresh &amp; light</span><span class="mnc__go" aria-hidden="true">See options</span></a>
+    <a class="mnc__item" href="/menu/minicombo" data-cat="minicombo" data-in><span class="mnc__pic"><img class="mb-food" src="mb/minicombo.webp" width="394" height="321" alt="" loading="lazy" decoding="async"></span><span class="mnc__name">Mini Combo</span><span class="mnc__tag">Feeds the family</span><span class="mnc__go" aria-hidden="true">See options</span></a>
+    <a class="mnc__item" href="/menu/desserts" data-cat="desserts" data-in><span class="mnc__pic"><img class="mb-food" src="mb/baklava-cheesecake.webp" width="800" height="632" alt="" loading="lazy" decoding="async"></span><span class="mnc__name">Desserts</span><span class="mnc__tag">Sweet endings</span><span class="mnc__go" aria-hidden="true">See options</span></a>
+    <a class="mnc__item" href="/menu/kids" data-cat="kids" data-in><span class="mnc__pic"><img class="mb-food" src="menu-images/kidscutout.png" width="500" height="500" alt="" loading="lazy" decoding="async"></span><span class="mnc__name">Kids</span><span class="mnc__tag">Little appetites</span><span class="mnc__go" aria-hidden="true">See options</span></a>
+  </div>
+</section>
+
+<section id="new-arrivals" class="mnn" aria-labelledby="mnn-title">
+  <div class="fl-wrap">
+    <h2 class="mb-title mnn__title" id="mnn-title" data-in>Just <em>added</em></h2>
+    <div class="mnn__grid">
+      <article class="mnn__item" data-in><span class="mb-tag">New</span><h3 class="mnn__name">Cheesy Curry Bowl</h3><div class="mnn__dish"><img class="mb-food" src="mb/cheesy-curry-bowl.webp" width="516" height="344" alt="Cheesy Curry Bowl" loading="lazy" decoding="async"></div><p class="mnn__desc">Chicken over rice with Curry Stew, cheddar, almonds &amp; raisins.</p></article>
+      <article class="mnn__item" data-in><span class="mb-tag">New</span><h3 class="mnn__name">Soups</h3><div class="mnn__dish"><img class="mb-food" src="mb/soup.webp" width="355" height="306" alt="Curry Rice Stew soup" loading="lazy" decoding="async"></div><p class="mnn__desc">Curry Rice Stew or Creamy Cauliflower, made fresh in house.</p></article>
+      <article class="mnn__item" data-in><span class="mb-tag">New</span><h3 class="mnn__name">Buffalo Chicken Wrap</h3><div class="mnn__dish"><img class="mb-food" src="mb/buffalo-wrap.webp" width="894" height="496" alt="Buffalo Chicken Wrap" loading="lazy" decoding="async"></div><p class="mnn__desc">Chicken, garlic, <b>buffalo sauce</b>, cheddar, pickles &amp; tourshi.</p></article>
+      <article class="mnn__item" data-in><span class="mb-tag">Limited time</span><h3 class="mnn__name">Dill Fries</h3><div class="mnn__dish"><img class="mb-food" src="mb/dill-fries.webp" width="900" height="882" alt="Dill Fries" loading="lazy" decoding="async"></div><p class="mnn__desc">Fries, creamy dill, pickles &amp; feta. Add our <b>new Dill Sauce</b> to any Sandweech or Bowl.</p></article>
+      <article class="mnn__item" data-in><span class="mb-tag">New</span><h3 class="mnn__name">Baklava Cheesecake</h3><div class="mnn__dish"><img class="mb-food" src="mb/baklava-cheesecake.webp" width="800" height="632" alt="Baklava Cheesecake" loading="lazy" decoding="async"></div><p class="mnn__desc">Creamy cheesecake, flaky phyllo, honey &amp; walnuts.</p></article>
+      <article class="mnn__item" data-in><span class="mb-tag">New</span><h3 class="mnn__name">Caramel Dream Cake</h3><div class="mnn__dish"><img class="mb-food" src="mb/caramel-cake.webp" width="734" height="651" alt="Caramel Dream Cake" loading="lazy" decoding="async"></div><p class="mnn__desc">Soft, buttery cake swirled with salted caramel.</p></article>
+    </div>
+    <div class="mnn__cta" data-in><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a></div>
+  </div>
+</section>
+
+<section id="wings-section" class="mnw" aria-labelledby="mnw-title">
+  <div class="fl-wrap mnw__in">
+    <div class="mnw__pic" data-in><img class="mb-food" src="mb/wings.webp" width="892" height="621" alt="Pita Way wings with fries and a dip" loading="lazy" decoding="async"></div>
+    <div class="mnw__copy" data-in style="--d:.12">
+      <span class="mb-tag">New</span>
+      <h2 class="mb-title mnw__title" id="mnw-title">The wings <span class="nw">are <em>here</em></span></h2>
+      <p class="mb-text">Crispy, saucy and made to share. Grab them on their own or make it a meal with fries and a drink.</p>
+      <ul class="mnw__sizes" aria-label="Wing sizes">
+        <li><span>5 Wings</span></li>
+        <li><span>10 Wings</span></li>
+        <li><span>5 Wings, Fries &amp; Drink</span><small>The meal</small></li>
+      </ul>
+      <div class="mnw__row"><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order wings</a><a class="mb-link" href="/menu/legacy" data-cat="legacy">On the Legacy menu</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="supercrust-section" class="mns" aria-labelledby="mns-title">
+  <div class="fl-wrap mns__in">
+    <div class="mns__copy" data-in>
+      <span class="mb-tag">Upgrade</span>
+      <h2 class="mb-title mns__title" id="mns-title">Super <em>crust</em></h2>
+      <p class="mb-text">Our Sandweech, extra toasty. Sumac-dusted and crisped to perfection. Add Super Crust to any Sandweech for a bold, toasty upgrade.</p>
+      <a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Add Super Crust</a>
+    </div>
+    <div class="mns__print" data-in style="--d:.12"><figure class="mns__pp"><img src="mb/supercrust.webp" width="900" height="1125" alt="A Super Crust Sandweech, sumac-dusted and crisped, cut open" loading="lazy" decoding="async"></figure></div>
+  </div>
+</section>
+
+<section id="drinks-section" class="mnd" aria-labelledby="mnd-title">
+  <div class="fl-wrap">
+    <h2 class="mb-title mnd__title" id="mnd-title" data-in>Ice-cold <em>drinks</em></h2>
+    <p class="mb-text mnd__lead" data-in style="--d:.08">Pair it with a cold one. At all locations; selection may vary.</p>
+    <div class="mnd__row">
+      <figure class="mnd__item"><div class="mnd__stage"><img src="menu-images/celsius.png?v=20260712b" alt="Celsius Tropical Vibe" loading="lazy" decoding="async"></div><figcaption><b>Celsius</b><span>Sparkling, tropical</span></figcaption></figure>
+      <figure class="mnd__item"><div class="mnd__stage"><img src="menu-images/poppi.png?v=20260712b" alt="Poppi Strawberry Lemon" loading="lazy" decoding="async"></div><figcaption><b>Poppi</b><span>Prebiotic, low sugar</span></figcaption></figure>
+      <figure class="mnd__item"><div class="mnd__stage"><img src="menu-images/tea.png?v=20260712b" alt="Pure Leaf Brewed Tea" loading="lazy" decoding="async"></div><figcaption><b>Pure Leaf</b><span>Real brewed, no sugar</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+</div>
+
+
+
+<!-- Start Kids Eat Free Section -->
+<section id="kids-section" class="kfc" aria-label="Kids eat free">
+  <div class="kfc__card">
+    <div class="kfc__photo">
+      <img loading="lazy" src="feedfamily/feedfamily-web.jpg" alt="Family enjoying a meal at Pita Way">
+    </div>
+    <div class="kfc__copy">
+      <span class="kfc__eyebrow">Every visit. Every day.</span>
+      <h2 class="kfc__title">Kids Eat <span>Free</span></h2>
+      <p class="kfc__lead"><b>Kids 12 and under eat free</b> with every adult entree when you dine in. They get a mini rice bowl with their choice of protein.</p>
+      <details>
+        <summary>See the details</summary>
+        <ul>
+          <li><strong>Kids 12 and under eat free</strong> with every adult entree. Children must be present at time of order.</li>
+          <li><strong>An entree is</strong> a Premium Bowl, Sandweech, or Large Salad.</li>
+          <li><strong>Kids get a mini rice bowl</strong> with limited toppings and a protein choice: White meat chicken, Gyro, Dark meat chicken, or Falafel.</li>
+          <li><strong>Limit 1 free kids meal per child</strong>, maximum 2 per adult entree.</li>
+          <li><strong>Dine-in only.</strong> One time per visit, single transaction. Not valid online or through third-party apps.</li>
+        </ul>
+      </details>
+      <a class="kfc__btn" href="locations.html">Find a Pita Way &rarr;</a>
+    </div>
+  </div>
+</section>
+<!-- End Kids Eat Free Section -->
+
+
+
+  
+<!-- Start Order More Banner -->
+<div id="order-banner" class="qt-box qt-background">	<div class="container">
+	<div class="row">
+	<div class="col-md-10 ml-auto mr-auto text-center">
+	<p class="lead">
+	<strong><span class="highlight">ORDER MORE</span> OF THE FOOD <span style="white-space:nowrap">YOU LOVE.</span></strong>
+	</p>
+	<p>Ready to satisfy your cravings? Our fresh, delicious Mediterranean dishes are just a click away. Order online for pickup or delivery!</p>
+	
+	<!-- Button Container for Mobile Layout -->
+	<div class="banner-buttons-container">
+	  <a href="https://onlineorders.pitaway.com" class="btn-custom btn-custom-lg btn-custom-outline-white btn-custom-primary">
+	  <img loading="lazy" src="images/WebiconPNG.png" alt="Order" class="btn-icon">START YOUR ORDER
+	  </a>
+	  <a href="https://drive.google.com/drive/folders/1WF9I5wGB4KY1i8MfdoV-pkhPb1OR_bJ3" class="btn-custom btn-custom-lg btn-custom-outline-white btn-custom-secondary" target="_blank">
+	  HALAL CERTIFICATES
+	  </a>
+	  <a href="https://drive.google.com/drive/folders/1U-Of2ZwET9qN5z7T0Hu09aPtHvJGEpjC" class="btn-custom btn-custom-lg btn-custom-outline-white btn-custom-secondary" target="_blank">
+	  NUTRITION & ALLERGEN INFO
+	  </a>
+	</div>
+	
+	</div>
+	</div>
+	</div>
+   </div>
+   <!-- End Order More Banner -->
+
+<!-- SANDWEECH DETAIL PAGE -->
+<div id="sandweech-detail" class="menu-detail-page">
+	<div class="container">
+		<a class="mb-link dt__back" href="/menu" data-cat="">All of the menu</a>
+		
+		
+
+		<div class="dt__hero"><div class="dt__dish"><img class="mb-food" loading="lazy" src="mb/sandweech.webp" alt="The Sandweech"></div><div class="dt__words"><span class="mb-tag">Traditional rolled up sandweech</span><h1 class="mb-title dt__title">The <em>Sandweech</em></h1><p class="mb-text dt__desc">Traditional rolled up sandwich on pita bread with your choice of protein, fresh toppings, cheese, and signature sauces.</p><p class="dt__note">Fully Customizable</p><div class="dt__cta"><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a></div></div></div>
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Choose your <em>Protein</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/grilled-dark-meat-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Grilled Dark Meat Chicken</div>
+					<div class="option-description">Halal | 220 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/grilled-white-meat-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Grilled White Meat Chicken</div>
+					<div class="option-description">Halal | 230 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/gyro.webp?v=20261104" alt="">
+					<div class="option-name">Gyro</div>
+					<div class="option-description">Halal | 360 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/crispy-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Crispy Chicken</div>
+					<div class="option-description">Halal | 380 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/falafel.webp?v=20261104" alt="">
+					<div class="option-name">Falafel</div>
+					<div class="option-description">Ground chickpeas balled up and deep fried | 70 cal</div>
+				</div>
+			</div><ul class="option-more"><li><b>Vegetarian</b> For the non-meat lovers | Calories may vary</li><li><b>Mixed Proteins</b> Combination of your favorites | Calories vary</li></ul>
+		</div>
+
+
+<div class="customization-section">
+    <h2 class="mb-title dt__stitle">Choose your <em>Cheese</em></h2>
+    <div class="option-grid">
+        <div class="option-item has-img">
+            <img class="option-img" loading="lazy" src="menu-images/options/cheddar-cheese.webp?v=20261104" alt="">
+            <div class="option-name">Cheddar Cheese</div>
+            <div class="option-description">Sharp and creamy | 80 cal</div>
+        </div>
+        <div class="option-item has-img">
+            <img class="option-img" loading="lazy" src="menu-images/options/feta-cheese.webp?v=20261104" alt="">
+            <div class="option-name">Feta Cheese</div>
+            <div class="option-description">Traditional Mediterranean | 40 cal</div>
+        </div>
+        <div class="option-item has-img">
+            <img class="option-img" loading="lazy" src="menu-images/options/extra-cheese.webp?v=20261104" alt="">
+            <div class="option-name">Extra Cheese</div>
+            <div class="option-description">Double up on feta or cheddar | Additional charge</div>
+        </div>
+    </div>
+</div>
+
+
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Fresh <em>Toppings</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/almonds.webp?v=20261104" alt="">
+					<div class="option-name">Almonds</div>
+					<div class="option-description">90 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/raisins.webp?v=20261104" alt="">
+					<div class="option-name">Raisins</div>
+					<div class="option-description">20 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/tabbouli.webp?v=20261104" alt="">
+					<div class="option-name">Tabbouli</div>
+					<div class="option-description">15 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/lettuce.webp?v=20261104" alt="">
+					<div class="option-name">Lettuce</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/yellow-rice.webp?v=20261104" alt="">
+					<div class="option-name">Yellow Rice</div>
+					<div class="option-description">100 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/tomatoes.webp?v=20261104" alt="">
+					<div class="option-name">Tomatoes</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/onions.webp?v=20261104" alt="">
+					<div class="option-name">Onions</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/tourshi-pickled-cabbage.webp?v=20261104" alt="">
+					<div class="option-name">Tourshi (Pickled Cabbage)</div>
+					<div class="option-description">10 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pickles.webp?v=20261104" alt="">
+					<div class="option-name">Pickles</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/cucumbers.webp?v=20261104" alt="">
+					<div class="option-name">Cucumbers</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/mild-peppers.webp?v=20261104" alt="">
+					<div class="option-name">Mild Peppers</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/jalapenos.webp?v=20261104" alt="">
+					<div class="option-name">Jalapenos</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pickled-turnips.webp?v=20261104" alt="">
+					<div class="option-name">Pickled Turnips</div>
+					<div class="option-description">10 cal</div>
+				</div>
+
+
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/parsley.webp?v=20261104" alt="">
+					<div class="option-name">Parsley</div>
+					<div class="option-description">0 cal</div>
+				</div>
+
+
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pita-chips.webp?v=20261104" alt="">
+					<div class="option-name">Pita Chips</div>
+					<div class="option-description">45 cal</div>
+				</div>
+
+
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/chickpeas.webp?v=20261104" alt="">
+					<div class="option-name">ChickPeas</div>
+					<div class="option-description">25 cal</div>
+				</div>
+
+
+
+					<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/french-fries.webp?v=20261104" alt="">
+					<div class="option-name">French Fries</div>
+					<div class="option-description">Additional charge | 120 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/sumac.webp?v=20261104" alt="">
+					<div class="option-name">Sumac</div>
+					<div class="option-description">We recommend it on everything!</div>
+				</div>
+
+
+
+			</div><ul class="option-more"><li><b>Beets</b> 10 cal</li></ul>
+		</div>
+
+
+
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Signature <em>Sauces</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pita-way-white-sauce.webp?v=20261104" alt="">
+					<div class="option-name">Pita Way White Sauce</div>
+					<div class="option-description">Our signature creamy sauce | 90 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/chipotle-fire-sauce.webp?v=20261104" alt="">
+					<div class="option-name">Chipotle Fire Sauce</div>
+					<div class="option-description">Spicy and smoky | 80 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/fattoush-dressing.webp?v=20261104" alt="">
+					<div class="option-name">Fattoush Dressing</div>
+					<div class="option-description">Traditional Mediterranean | 15 cal</div>
+				</div>
+				<div class="option-item has-img lto">
+					<span class="lto-badge">Limited time</span>
+					<img class="option-img" loading="lazy" src="menu-images/options/dill-sauce.webp?v=20261104" alt="">
+					<span class="lto-badge">NEW</span>
+					<div class="option-name">Dill Sauce</div>
+					<div class="option-description">New | Creamy, herby dill sauce</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/garlic.webp?v=20261104" alt="">
+					<div class="option-name">Garlic</div>
+					<div class="option-description">Fresh garlic spread | 110 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/hummus.webp?v=20261104" alt="">
+					<div class="option-name">Hummus</div>
+					<div class="option-description">Classic chickpea spread | 130 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/spicy-hummus.webp?v=20261104" alt="">
+					<div class="option-name">Spicy Hummus</div>
+					<div class="option-description">Spicy chickpea spread | 130 cal</div>
+				</div>
+			</div><ul class="option-more"><li><b>Lemon Herb Tahini Sauce</b> Bright, nutty and herby</li><li><b>Buffalo Sauce</b> Tangy with a kick</li></ul>
+		</div>
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Add an <em>upgrade</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img" style="border: 2px solid #cf1818; background-color: #fff5f5;">
+					<img class="option-img" loading="lazy" src="menu-images/options/super-crust.webp?v=20261104" alt="">
+					<div class="option-name" style="color: #cf1818; font-weight: bold;">Super Crust</div>
+					<div class="option-description">Upgrade your sandwich with an extra toasty, sumac-dusted crust for the ultimate flavor experience!</div>
+					<p style="font-size: 0.85rem; color: #888; margin-top: 10px; font-style: italic;">Additional charges may apply</p>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/add-some-spice.webp?v=20261104" alt="">
+					<div class="option-name">Add Some Spice</div>
+					<div class="option-description">Cayenne Pepper 🔥 or Ghost Pepper 🔥🔥</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/extra-2-oz-sauce.webp?v=20261104" alt="">
+					<div class="option-name">Extra 2 oz Sauce</div>
+					<div class="option-description">Any signature sauce on the side | Additional charge</div>
+				</div>
+			</div><ul class="option-more"><li><b>Make It a Combo</b> Add a side &amp; drink: Hummus, Fries, Fattoush Salad, 1/2 Hummus &amp; 1/2 Tabbouli, Rice, Soup, Fire Fries or Dill Fries</li></ul>
+		</div>
+
+		<div class="cta-section">
+			<a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a>
+		</div>
+	</div>
+</div>
+
+<!-- BOWL DETAIL PAGE -->
+<div id="bowl-detail" class="menu-detail-page">
+	<div class="container">
+		<a class="mb-link dt__back" href="/menu" data-cat="">All of the menu</a>
+		
+		
+
+		<div class="dt__hero"><div class="dt__dish"><img class="mb-food" loading="lazy" src="mb/newbowl.webp" alt="Pita Way Bowl"></div><div class="dt__words"><h1 class="mb-title dt__title">The <em>Bowl</em></h1><p class="mb-text dt__desc">Choose a base, choose a protein and customize to perfection with fresh toppings and signature sauces.</p><p class="dt__note">Fully Customizable</p><div class="dt__cta"><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a></div></div></div>
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Choose your <em>Base</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/base-yellow-rice.webp?v=20261104" alt="">
+					<div class="option-name">Yellow Rice</div>
+					<div class="option-description">Fluffy, seasoned rice | 100 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/base-hummus.webp?v=20261104" alt="">
+					<div class="option-name">Hummus</div>
+					<div class="option-description">Creamy chickpea base | 130 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/base-tabbouli.webp?v=20261104" alt="">
+					<div class="option-name">Tabbouli</div>
+					<div class="option-description">Traditional parsley salad | 15 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/base-hummus-tabbouli.webp?v=20261104" alt="">
+					<div class="option-name">Hummus & Tabbouli</div>
+					<div class="option-description">Half hummus, half tabbouli | 145 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/base-lettuce-base.webp?v=20261104" alt="">
+					<div class="option-name">Lettuce Base</div>
+					<div class="option-description">Fresh lettuce bed | 5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/base-fry-base.webp?v=20261104" alt="">
+					<div class="option-name">Fry Base</div>
+					<div class="option-description">French fries as your base | 450 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/base-fire-fry-base.webp?v=20261104" alt="">
+					<div class="option-name">Fire Fry Base</div>
+					<div class="option-description">Spicy seasoned fries base | Extra charges may apply | 690 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/base-dill-fry-base.webp?v=20261104" alt="">
+					<div class="option-name">Dill Fry Base</div>
+					<div class="option-description">Dill sauce, pickles &amp; feta over fries | Extra charges may apply</div>
+				</div>
+			</div><ul class="option-more"><li><b>Multi-Select Available</b> You can choose up to 2 bases for your bowl!</li></ul>
+		</div>
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Choose your <em>Protein</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/grilled-dark-meat-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Grilled Dark Meat Chicken</div>
+					<div class="option-description">Halal | 220 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/grilled-white-meat-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Grilled White Meat Chicken</div>
+					<div class="option-description">Halal | 230 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/gyro.webp?v=20261104" alt="">
+					<div class="option-name">Gyro</div>
+					<div class="option-description">Halal | 360 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/crispy-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Crispy Chicken</div>
+					<div class="option-description">Halal | 380 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/falafel.webp?v=20261104" alt="">
+					<div class="option-name">Falafel</div>
+					<div class="option-description">Ground chickpeas balled up and deep fried | 70 cal</div>
+				</div>
+			</div><ul class="option-more"><li><b>Vegetarian</b> For the non-meat lovers | Calories may vary</li><li><b>Mixed Proteins</b> Combination of your favorites | Calories vary</li></ul>
+		</div>
+
+<div class="customization-section">
+            <h2 class="mb-title dt__stitle">Choose your <em>Cheese</em></h2>
+            <div class="option-grid">
+                <div class="option-item has-img">
+                    <img class="option-img" loading="lazy" src="menu-images/options/cheddar-cheese.webp?v=20261104" alt="">
+                    <div class="option-name">Cheddar Cheese</div>
+                    <div class="option-description">Sharp and creamy | 80 cal</div>
+                </div>
+                <div class="option-item has-img">
+                    <img class="option-img" loading="lazy" src="menu-images/options/feta-cheese.webp?v=20261104" alt="">
+                    <div class="option-name">Feta Cheese</div>
+                    <div class="option-description">Traditional Mediterranean | 40 cal</div>
+                </div>
+                <div class="option-item has-img">
+                    <img class="option-img" loading="lazy" src="menu-images/options/extra-cheese.webp?v=20261104" alt="">
+                    <div class="option-name">Extra Cheese</div>
+                    <div class="option-description">Double up on feta or cheddar | Additional charge</div>
+                </div>
+            </div>
+        </div>
+
+	<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Fresh <em>Toppings</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/almonds.webp?v=20261104" alt="">
+					<div class="option-name">Almonds</div>
+					<div class="option-description">90 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/raisins.webp?v=20261104" alt="">
+					<div class="option-name">Raisins</div>
+					<div class="option-description">20 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/tabbouli.webp?v=20261104" alt="">
+					<div class="option-name">Tabbouli</div>
+					<div class="option-description">15 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/lettuce.webp?v=20261104" alt="">
+					<div class="option-name">Lettuce</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/yellow-rice.webp?v=20261104" alt="">
+					<div class="option-name">Yellow Rice</div>
+					<div class="option-description">100 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/tomatoes.webp?v=20261104" alt="">
+					<div class="option-name">Tomatoes</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/onions.webp?v=20261104" alt="">
+					<div class="option-name">Onions</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/tourshi-pickled-cabbage.webp?v=20261104" alt="">
+					<div class="option-name">Tourshi (Pickled Cabbage)</div>
+					<div class="option-description">10 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pickles.webp?v=20261104" alt="">
+					<div class="option-name">Pickles</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/cucumbers.webp?v=20261104" alt="">
+					<div class="option-name">Cucumbers</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/mild-peppers.webp?v=20261104" alt="">
+					<div class="option-name">Mild Peppers</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/jalapenos.webp?v=20261104" alt="">
+					<div class="option-name">Jalapenos</div>
+					<div class="option-description">5 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pickled-turnips.webp?v=20261104" alt="">
+					<div class="option-name">Pickled Turnips</div>
+					<div class="option-description">10 cal</div>
+				</div>
+
+
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/parsley.webp?v=20261104" alt="">
+					<div class="option-name">Parsley</div>
+					<div class="option-description">0 cal</div>
+				</div>
+
+
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pita-chips.webp?v=20261104" alt="">
+					<div class="option-name">Pita Chips</div>
+					<div class="option-description">45 cal</div>
+				</div>
+
+
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/chickpeas.webp?v=20261104" alt="">
+					<div class="option-name">ChickPeas</div>
+					<div class="option-description">25 cal</div>
+				</div>
+
+
+
+					<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/french-fries.webp?v=20261104" alt="">
+					<div class="option-name">French Fries</div>
+					<div class="option-description">Additional charge | 120 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/sumac.webp?v=20261104" alt="">
+					<div class="option-name">Sumac</div>
+					<div class="option-description">We recommend it on everything!</div>
+				</div>
+
+
+
+			</div><ul class="option-more"><li><b>Beets</b> 10 cal</li></ul>
+		</div>
+
+	
+
+
+
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Signature <em>Sauces</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pita-way-white-sauce.webp?v=20261104" alt="">
+					<div class="option-name">Pita Way White Sauce</div>
+					<div class="option-description">Our signature creamy sauce | 90 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/chipotle-fire-sauce.webp?v=20261104" alt="">
+					<div class="option-name">Chipotle Fire Sauce</div>
+					<div class="option-description">Spicy and smoky | 80 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/fattoush-dressing.webp?v=20261104" alt="">
+					<div class="option-name">Fattoush Dressing</div>
+					<div class="option-description">Traditional Mediterranean | 15 cal</div>
+				</div>
+				<div class="option-item has-img lto">
+					<span class="lto-badge">Limited time</span>
+					<img class="option-img" loading="lazy" src="menu-images/options/dill-sauce.webp?v=20261104" alt="">
+					<span class="lto-badge">NEW</span>
+					<div class="option-name">Dill Sauce</div>
+					<div class="option-description">New | Creamy, herby dill sauce</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/garlic.webp?v=20261104" alt="">
+					<div class="option-name">Garlic</div>
+					<div class="option-description">Fresh garlic spread | 110 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/hummus.webp?v=20261104" alt="">
+					<div class="option-name">Hummus</div>
+					<div class="option-description">Classic chickpea spread | 130 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/spicy-hummus.webp?v=20261104" alt="">
+					<div class="option-name">Spicy Hummus</div>
+					<div class="option-description">Spicy chickpea spread | 130 cal</div>
+				</div>
+			</div><ul class="option-more"><li><b>Lemon Herb Tahini Sauce</b> Bright, nutty and herby</li><li><b>Buffalo Sauce</b> Tangy with a kick</li></ul>
+		</div>
+
+
+
+
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Add an <em>upgrade</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/add-some-spice.webp?v=20261104" alt="">
+					<div class="option-name">Add Some Spice</div>
+					<div class="option-description">Cayenne Pepper 🔥 or Ghost Pepper 🔥🔥</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/extra-2-oz-sauce.webp?v=20261104" alt="">
+					<div class="option-name">Extra 2 oz Sauce</div>
+					<div class="option-description">Any signature sauce on the side | Additional charge</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/soup-kicker.webp?v=20261104" alt="">
+					<div class="option-name">Soup Kicker</div>
+					<div class="option-description">Top your bowl with Curry Stew or Creamy Cauliflower | Additional charge</div>
+				</div>
+			</div><ul class="option-more"><li><b>Make It a Combo</b> Add a side &amp; drink: Hummus, Fries, Fattoush Salad, 1/2 Hummus &amp; 1/2 Tabbouli, Rice, Soup, Fire Fries or Dill Fries</li></ul>
+		</div>
+
+		<div class="cta-section">
+			<a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a>
+		</div>
+	</div>
+</div>
+
+
+
+<!-- LEGACY MENU DETAIL PAGE -->
+<div id="legacy-detail" class="menu-detail-page">
+    <div class="container">
+        <a class="mb-link dt__back" href="/menu" data-cat="">All of the menu</a>
+       
+        <div class="dt__head"><h1 class="mb-title dt__title">Legacy <em>menu</em></h1><span class="mb-tag dt__sub">Our most popular classics and limited-time favorites</span></div>
+
+        <div class="dt__list"><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/wings.webp?v=20261104" alt="Wings"></div><div class="dt__dtext"><span class="mb-tag">New</span><h3 class="dt__dname">Wings</h3><p class="dt__ddesc">The Wings are Here! Choose your sauce and dip.</p><p class="dt__dnote">5 Wings | 10 Wings | 5 Wings, Fries &amp; Drink</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/buffalo-wrap.webp?v=20261123" alt="Buffalo Chicken Wrap"></div><div class="dt__dtext"><span class="mb-tag">New</span><h3 class="dt__dname">Buffalo Chicken Wrap</h3><p class="dt__ddesc">Dark meat chicken, garlic, buffalo sauce, cheddar, pickles, onions and tourshi. Crazy delicious! Upgrade to Super Crust for an extra toasty, sumac-dusted experience! Additional charges may apply.</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/cheesy-curry-bowl.webp?v=20261119" alt="Cheesy Curry Bowl"></div><div class="dt__dtext"><span class="mb-tag">New</span><h3 class="dt__dname">Cheesy Curry Bowl</h3><p class="dt__ddesc">Dark meat chicken over rice with our Curry Stew, almonds, raisins, cheddar, tourshi, onions and a drizzle of Pita Way White Sauce &amp; Chipotle Fire. Cheesy, a little spicy and really yummy!</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/legacy-tray.png?v=20260712b" alt="Bowl Base Plus Protein"></div><div class="dt__dtext"><h3 class="dt__dname">Bowl Base Plus Protein</h3><p class="dt__ddesc">Simple. Base plus Protein equals Yum</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/legacybowl-h.webp?v=20260715" alt="Legacy Bowl"></div><div class="dt__dtext"><h3 class="dt__dname">Legacy Bowl</h3><p class="dt__ddesc">It's Delicious and New! This might be the perfect bowl (For more toppings, we have a build your own bowl on the premium menu)</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/dearborn.png" alt="The Dearborn"></div><div class="dt__dtext"><h3 class="dt__dname">The Dearborn</h3><p class="dt__ddesc">Garlic and Pickles! The Original Chicken Shawarma. Upgrade to Super Crust for an extra toasty, sumac-dusted experience! Additional charges may apply.</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/detroitlunchbag.webp" alt="Detroit Lunch Bag"></div><div class="dt__dtext"><h3 class="dt__dname">Detroit Lunch Bag</h3><p class="dt__ddesc">Your Choice of Detroit Pita and a side!</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/detroitshawarma.png" alt="Detroit Chicken Shawarma"></div><div class="dt__dtext"><h3 class="dt__dname">Detroit Chicken Shawarma</h3><p class="dt__ddesc">Grilled Chicken, Garlic, Lettuce, Tomato, Pickles and Tourshi! The perfect combination. Upgrade to Super Crust for an extra toasty, sumac-dusted experience! Additional charges may apply.</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/detroitgyroshawarma.webp" alt="Detroit Gyro Shawarma"></div><div class="dt__dtext"><h3 class="dt__dname">Detroit Gyro Shawarma</h3><p class="dt__ddesc">Gyro, Lettuce, Onion, Tomato, Cucumber and of course Pita Way White Sauce!!! Upgrade to Super Crust for an extra toasty, sumac-dusted experience! Additional charges may apply.</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/detroitfalafel.webp" alt="Detroit Falafel"></div><div class="dt__dtext"><h3 class="dt__dname">Detroit Falafel</h3><p class="dt__ddesc">Falafel, Garlic, Lettuce, Pickled Turnips, Tomato, Pickles and Pita Way White Sauce!! The perfect combination. Upgrade to Super Crust for an extra toasty, sumac-dusted experience! Additional charges may apply.</p></div></article></div>
+
+        <div class="cta-section">
+            <a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a>
+        </div>
+    </div>
+</div>
+
+<!-- SALADS & SOUP DETAIL PAGE -->
+<div id="salads-detail" class="menu-detail-page">
+	<div class="container">
+		<a class="mb-link dt__back" href="/menu" data-cat="">All of the menu</a>
+
+		<div class="dt__head"><h1 class="mb-title dt__title">Salads &amp; <em>soup</em></h1><span class="mb-tag dt__sub">Fresh, light and made in house</span></div>
+
+		<div class="dt__list"><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/salads.webp?v=20261104" alt="Fattoush Salad"></div><div class="dt__dtext"><h3 class="dt__dname">Salads</h3><p class="dt__ddesc">Traditional Fattoush or customized your way! Don't forget the protein and sumac!</p><p class="dt__dnote">Fattoush Salad | Custom Salad</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/soup-curry.webp?v=20261210" alt="Curry Rice Stew"></div><div class="dt__dtext"><h3 class="dt__dname">Soups</h3><p class="dt__ddesc">Curry Rice Stew (with or without rice) or Creamy Cauliflower, made fresh in house.</p><p class="dt__dnote">8 oz | 12 oz</p></div></article></div>
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Add a <em>protein</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/grilled-dark-meat-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Grilled Dark Meat Chicken</div>
+					<div class="option-description">Halal | 220 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/grilled-white-meat-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Grilled White Meat Chicken</div>
+					<div class="option-description">Halal | 230 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/gyro.webp?v=20261104" alt="">
+					<div class="option-name">Gyro</div>
+					<div class="option-description">Halal | 360 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/crispy-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Crispy Chicken</div>
+					<div class="option-description">Halal | 380 cal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/falafel.webp?v=20261104" alt="">
+					<div class="option-name">Falafel</div>
+					<div class="option-description">Ground chickpeas balled up and deep fried | 70 cal</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Add an <em>upgrade</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/add-some-spice.webp?v=20261104" alt="">
+					<div class="option-name">Add Some Spice</div>
+					<div class="option-description">Cayenne Pepper 🔥, Ghost Pepper 🔥🔥 or Sumac</div>
+				</div>
+			</div><ul class="option-more"><li><b>Make It a Combo</b> Add a side &amp; drink to any salad</li></ul>
+		</div>
+
+		<div class="cta-section">
+			<a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a>
+		</div>
+	</div>
+</div>
+
+<!-- SIDES DETAIL PAGE -->
+<div id="sides-detail" class="menu-detail-page">
+	<div class="container">
+		<a class="mb-link dt__back" href="/menu" data-cat="">All of the menu</a>
+		
+		<div class="dt__head"><h1 class="mb-title dt__title">Sides &amp; <em>chips</em></h1><span class="mb-tag dt__sub">Perfect complements to your meal</span></div>
+		<div class="dt__list"><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/dill-fries.png?v=20260712b" alt="Dill Fries"></div><div class="dt__dtext"><span class="mb-tag">Limited time</span><h3 class="dt__dname">Dill Fries</h3><p class="dt__ddesc">Limited Time | Fries, creamy dill, pickles &amp; feta</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/sideofhummus.webp" alt="Side of Hummus"></div><div class="dt__dtext"><h3 class="dt__dname">Hummus</h3><p class="dt__ddesc">Homemade Hummus with Pita Bread or Chips | 130 cal</p><p class="dt__dnote">Small Size | Large Size | Family Size</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/sideofgarlicsauce.webp" alt="Side of Garlic Sauce"></div><div class="dt__dtext"><h3 class="dt__dname">Garlic Sauce</h3><p class="dt__ddesc">Homemade Garlic Sauce with Pita Bread or Chips</p><p class="dt__dnote">Small Size | Large Size</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/halfhummushalftabbouli.webp" alt="Side of 1/2 Hummus & 1/2 Tabbouli"></div><div class="dt__dtext"><h3 class="dt__dname">Side of 1/2 Hummus & 1/2 Tabbouli</h3><p class="dt__ddesc">Perfect combination of Hummus and Tabbouli with Pita Bread or Chips | 145 cal</p><p class="dt__dnote">Small Size | Large Size | Family Size</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/sideoftabbouli.webp" alt="Side of Tabbouli"></div><div class="dt__dtext"><h3 class="dt__dname">Tabbouli</h3><p class="dt__ddesc">Fresh Tabbouli, made in House all day long! | 15 cal</p><p class="dt__dnote">Small | Large Size | Family Size</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/sideoffries.webp" alt="Side of Fries"></div><div class="dt__dtext"><h3 class="dt__dname">Fries</h3><p class="dt__ddesc">Our Fries are legendary, don't forget the Chipotle Sauce! | 120 cal</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/sideoffirefries.webp" alt="Side of Fire Fries"></div><div class="dt__dtext"><h3 class="dt__dname">Fire Fries ™️</h3><p class="dt__ddesc">These Fries are 🔥 🔥 🔥! Delicious and Addicting! | 120 cal</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/chickentendersandfries.webp" alt="Chicken Tenders & Fries"></div><div class="dt__dtext"><h3 class="dt__dname">Chicken Tenders & Fries</h3><p class="dt__ddesc">Chicken Tenders, Fries and your choice of Sauce! | 500 cal</p><p class="dt__dnote">2 Piece | 4 Piece</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/falafelappetizer.webp" alt="Falafel Appetizer"></div><div class="dt__dtext"><h3 class="dt__dname">Falafel Appetizer</h3><p class="dt__ddesc">Our Falafel App comes with, 6 Falafels, Sauce, pickled veggies and Bread | 420 cal</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/Tourshi.webp" alt="Tourshi (Pickled Cabbage)"></div><div class="dt__dtext"><h3 class="dt__dname">Tourshi (Pickled Cabbage)</h3><p class="dt__ddesc">Our Famous Homemade Pickled Cabbage! There is nothing like it | 10 cal</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/veggies.webp" alt="Side Veggies"></div><div class="dt__dtext"><h3 class="dt__dname">Side Veggies</h3><p class="dt__ddesc">Fresh vegetables to complement your meal | 25 cal</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/babysalad.webp" alt="Baby Salad"></div><div class="dt__dtext"><h3 class="dt__dname">Baby Salad</h3><p class="dt__ddesc">A smaller portion of our fresh house salad | 15 cal</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="sideimages/sideofrice.webp" alt="Side of Rice"></div><div class="dt__dtext"><h3 class="dt__dname">Side of Rice</h3><p class="dt__ddesc">Our Yellow Rice made Fresh through out the Day! | 100 cal</p></div></article></div>
+
+		<div class="cta-section">
+			<a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a>
+		</div>
+	</div>
+</div>
+
+
+
+
+<!-- KIDS DETAIL PAGE -->
+<div id="kids-detail" class="menu-detail-page">
+	<div class="container">
+		<a class="mb-link dt__back" href="/menu" data-cat="">All of the menu</a>
+		
+		<div class="dt__head"><h1 class="mb-title dt__title">Kids <em>menu</em></h1><span class="mb-tag dt__sub">Perfect portions for little appetites</span></div>
+
+		<div class="dt__list"><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/kidscutout.png" alt="Kids Bowl"></div><div class="dt__dtext"><h3 class="dt__dname">Kids Bowl</h3><p class="dt__ddesc">Always has a rice base. Customize the protein, sauce and toppings!</p><p class="dt__dnote">Fully Customizable</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/quesopita.webp?v=20261104" alt="Cheese Quesopita"></div><div class="dt__dtext"><h3 class="dt__dname">Cheese Quesopita</h3><p class="dt__ddesc">Melty cheese, toasted in pita bread.</p></div></article></div>
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Choose your <em>Protein</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/white-meat-chicken.webp?v=20261104" alt="">
+					<div class="option-name">White Meat Chicken</div>
+					<div class="option-description">Halal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/dark-meat-chicken.webp?v=20261104" alt="">
+					<div class="option-name">Dark Meat Chicken</div>
+					<div class="option-description">Halal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/gyro.webp?v=20261104" alt="">
+					<div class="option-name">Gyro</div>
+					<div class="option-description">Halal</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/falafel.webp?v=20261104" alt="">
+					<div class="option-name">Falafel</div>
+					<div class="option-description">Vegetarian option</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Pick your <em>toppings</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/feta.webp?v=20261104" alt="">
+					<div class="option-name">Feta</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/cheddar-cheese.webp?v=20261104" alt="">
+					<div class="option-name">Cheddar Cheese</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/tabbouli.webp?v=20261104" alt="">
+					<div class="option-name">Tabbouli</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/lettuce.webp?v=20261104" alt="">
+					<div class="option-name">Lettuce</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/yellow-rice.webp?v=20261104" alt="">
+					<div class="option-name">Yellow Rice</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/tomatoes.webp?v=20261104" alt="">
+					<div class="option-name">Tomatoes</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/onions.webp?v=20261104" alt="">
+					<div class="option-name">Onions</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/tourshi-pickled-cabbage.webp?v=20261104" alt="">
+					<div class="option-name">Tourshi (Pickled Cabbage)</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pickles.webp?v=20261104" alt="">
+					<div class="option-name">Pickles</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/cucumbers.webp?v=20261104" alt="">
+					<div class="option-name">Cucumbers</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/mild-peppers.webp?v=20261104" alt="">
+					<div class="option-name">Mild Peppers</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/jalapenos.webp?v=20261104" alt="">
+					<div class="option-name">Jalapenos</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/parsley.webp?v=20261104" alt="">
+					<div class="option-name">Parsley</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pita-chips.webp?v=20261104" alt="">
+					<div class="option-name">Pita Chips</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/chickpeas.webp?v=20261104" alt="">
+					<div class="option-name">ChickPeas</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="customization-section">
+			<h2 class="mb-title dt__stitle">Pick your <em>sauces</em></h2>
+			<div class="option-grid">
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/hummus.webp?v=20261104" alt="">
+					<div class="option-name">Hummus</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/garlic.webp?v=20261104" alt="">
+					<div class="option-name">Garlic</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/pita-way-white-sauce.webp?v=20261104" alt="">
+					<div class="option-name">Pita Way White Sauce</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/chipotle-fire-sauce.webp?v=20261104" alt="">
+					<div class="option-name">Chipotle Fire Sauce</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/fattoush-dressing.webp?v=20261104" alt="">
+					<div class="option-name">Fattoush Dressing</div>
+				</div>
+				<div class="option-item has-img">
+					<img class="option-img" loading="lazy" src="menu-images/options/dill-sauce.webp?v=20261104" alt="">
+					<div class="option-name">Dill Sauce</div>
+				</div>
+				<div class="option-item">
+					<div class="option-name">Lemon Herb Tahini Sauce</div>
+				</div>
+				<div class="option-item">
+					<div class="option-name">Buffalo Sauce</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="cta-section">
+			<a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a>
+		</div>
+	</div>
+</div>
+
+<!-- MINI COMBO DETAIL PAGE -->
+<div id="minicombo-detail" class="menu-detail-page">
+	<div class="container">
+		<a class="mb-link dt__back" href="/menu" data-cat="">All of the menu</a>
+		
+		
+
+		<div class="dt__hero"><div class="dt__dish"><img class="mb-food" loading="lazy" src="mb/minicombo.webp" alt="Mini Combo"></div><div class="dt__words"><h1 class="mb-title dt__title">Mini <em>combo</em></h1><p class="mb-text dt__desc">5 servings of Meat or Falafel served over Rice, with Fattoush Salad, Pita Bread, Pickled Veggies, Pita Way White Sauce, Garlic, Hummus and Fattoush Dressing.</p><p class="dt__note">Serves up to 4 people</p><div class="dt__cta"><a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a></div></div></div>
+
+<!-- More Options Section - Add this before the CTA section in Mini Combo detail page -->
+<div class="more-options-section">
+    <div class="more-options-content">
+        <h3>Looking for Larger Groups?</h3>
+        <p>Need to feed more people? Check out our full catering menu with family packs, party platters, and bulk options perfect for any gathering.</p>
+        <a href="catering.html" class="catering-link-btn">
+            <i class="fa fa-utensils"></i>
+            VIEW CATERING OPTIONS
+        </a>
+    </div>
+</div>
+
+		<div class="cta-section">
+			<a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a>
+		</div>
+	</div>
+</div>
+
+<!-- DESSERTS DETAIL PAGE (LTO) -->
+<div id="desserts-detail" class="menu-detail-page">
+	<div class="container">
+		<a class="mb-link dt__back" href="/menu" data-cat="">All of the menu</a>
+
+		<div class="dt__head"><h1 class="mb-title dt__title">Sweet <em>endings</em></h1><span class="mb-tag dt__sub">Sweet endings, for a limited time</span></div>
+		<div class="dt__list"><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/baklava-cheesecake.png?v=20260712b" alt="Baklava Cheesecake"></div><div class="dt__dtext"><span class="mb-tag">Limited time</span><h3 class="dt__dname">Baklava Cheesecake</h3><p class="dt__ddesc">Limited Time Offer | Creamy cheesecake layered with flaky phyllo, honey &amp; toasted walnuts</p></div></article><article class="dt__dish-row" data-in><div class="dt__dpic"><img class="mb-food" loading="lazy" src="menu-images/caramel-dream-cake.png?v=20260712b" alt="Caramel Dream Cake"></div><div class="dt__dtext"><span class="mb-tag">Limited time</span><h3 class="dt__dname">Caramel Dream Cake</h3><p class="dt__ddesc">Limited Time Offer | Soft, buttery cake swirled with rich salted caramel</p></div></article></div>
+
+		<div class="cta-section">
+			<a class="mb-btn" href="https://onlineorders.pitaway.com"><img src="images/WebiconPNG.png" alt="">Order now</a>
+		</div>
+	</div>
+</div>
+
+
+
+
+</div><!-- /.mb -->
+<!-- Floating Order Button -->
+<a href="https://onlineorders.pitaway.com" class="floating-order-btn">
+  <img loading="lazy" src="images/WebiconPNG.png" alt="Order"> ORDER NOW
+</a>
+
+<!-- Start Footer -->
+<footer class="footer-area">
+  <div class="container">
+    <!-- Desktop Footer -->
+    <div class="row desktop-footer">
+      <!-- Logo Column -->
+      <div class="col-lg-3 col-md-12 text-center text-lg-start">
+        <img src="images/logo.png?v=20260624" alt="Pita Way Logo" class="footer-logo">
+      </div>
+      
+      <!-- Navigation Links Column -->
+      <div class="col-lg-5 col-md-12">
+        <div class="footer-links">
+          <ul class="footer-nav">
+			<li><a href="menu">MENU</a></li>
+            <li><a href="catering">CATERING</a></li>
+            <li><a href="blogs.html">BLOGS</a></li>
+            <li><a href="contact">CONTACT</a></li>
+            <li><a href="about">ABOUT</a></li>
+            <li><a href="careers">CAREERS</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Order Button Column -->
+      <div class="col-lg-2 col-md-6 text-center text-lg-end">
+        <a href="https://onlineorders.pitaway.com" class="footer-order-btn">
+          <img loading="lazy" src="images/WebiconPNG.png" alt="Order">ORDER NOW
+        </a>
+      </div>
+      
+    <!-- Social Icons Column -->
+<div class="col-lg-2 col-md-6 text-center text-lg-end">
+	<div class="col-12 text-center mb-3">
+	<ul class="f-social">
+	<li><a href="https://www.facebook.com/PitaWayMI" aria-label="Follow us on Facebook">
+	<img loading="lazy" src="images/facebook-logo.png" alt="Facebook" class="social-icon">
+	</a></li>
+	<li><a href="https://www.instagram.com/pitaway/?hl=en" aria-label="Follow us on Instagram">
+	<img loading="lazy" src="images/instagram-logo.png" alt="Instagram" class="social-icon">
+	</a></li>
+	<li><a href="https://www.tiktok.com/@pitaway?lang=en" aria-label="Follow us on TikTok">
+	<img loading="lazy" src="images/tiktok-logo.png" alt="TikTok" class="social-icon">
+	</a></li>
+	</ul>
+	</div>
+	</div>
+	</div>
+    
+    <!-- Mobile Footer (Hidden on Desktop) -->
+    <div class="row mobile-footer">
+      <div class="col-12 text-center mb-4">
+        <img src="images/logo.png?v=20260624" alt="Pita Way Logo" class="footer-logo">
+      </div>
+      
+      <div class="col-12">
+        <div class="footer-links">
+          <ul class="footer-nav">
+            <li><a href="menu">MENU</a></li>
+            <li><a href="catering">CATERING</a></li>
+            <li><a href="blogs.html">BLOGS</a></li>
+            <li><a href="contact">CONTACT</a></li>
+            <li><a href="about">ABOUT</a></li>
+            <li><a href="careers">CAREERS</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="col-12 text-center mt-3 mb-4">
+        <a href="https://onlineorders.pitaway.com" class="footer-order-btn">
+          <img loading="lazy" src="images/WebiconPNG.png" alt="Order">ORDER NOW
+        </a>
+      </div>
+      
+	  <div class="col-12 text-center mb-3">
+		<ul class="f-social">
+		<li><a href="https://www.facebook.com/PitaWayMI" aria-label="Follow us on Facebook">
+		<img loading="lazy" src="images/facebook-logo.png" alt="Facebook" class="social-icon">
+		</a></li>
+		<li><a href="https://www.instagram.com/pitaway/?hl=en" aria-label="Follow us on Instagram">
+		<img loading="lazy" src="images/instagram-logo.png" alt="Instagram" class="social-icon">
+		</a></li>
+		<li><a href="https://www.tiktok.com/@pitaway?lang=en" aria-label="Follow us on TikTok">
+		<img loading="lazy" src="images/tiktok-logo.png" alt="TikTok" class="social-icon">
+		</a></li>
+		</ul>
+		</div>
+		</div>
+		</div>
+
+  <div class="copyright">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 text-center">
+          <p class="company-name">© 2025 Pita Way. All Rights Reserved. Operated by Pita Way <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a> | <a href="accessibility.html">Accessibility</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- End Footer -->
+
+<a href="#" id="back-to-top" title="Back to top" style="display: none;"><i class="fa fa-paper-plane-o" aria-hidden="true"></i></a>
+
+<script>
+/* Marble prototypes: shared motion.
+   [data-in]    -> gets .is-in once on screen
+   [data-prog]  -> --p goes 0..1 as the element travels from the bottom of the screen to its "settle" point
+                   (data-prog="0.55" = settled when its top reaches 55% of the screen height)
+   [data-pin]   -> --p goes 0..1 while a tall pinned section scrolls through (sticky child inside) */
+(function () {
+  var root = document.documentElement; root.classList.add('mb-js');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ins = [].slice.call(document.querySelectorAll('.mb [data-in]'));
+  if (reduce || !('IntersectionObserver' in window)) { ins.forEach(function (e) { e.classList.add('is-in'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+    ins.forEach(function (e) { io.observe(e); });
+  }
+  var progs = [].slice.call(document.querySelectorAll('.mb [data-prog]'));
+  var pins = [].slice.call(document.querySelectorAll('.mb [data-pin]'));
+  var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  function frame() {
+    var vh = window.innerHeight;
+    progs.forEach(function (el) {
+      if (reduce) { el.style.setProperty('--p', 1); return; }
+      var r = el.getBoundingClientRect(), settle = parseFloat(el.getAttribute('data-prog')) || 0.5;
+      var p = clamp((vh - r.top) / (vh * (1 - settle)));
+      el.style.setProperty('--p', ease(p).toFixed(4));
+    });
+    pins.forEach(function (el) {
+      var r = el.getBoundingClientRect(), span = r.height - vh;
+      var p = reduce ? 0 : clamp(-r.top / (span > 0 ? span : 1));
+      el.style.setProperty('--p', p.toFixed(4));
+      if (el._onp) el._onp(p);
+    });
+  }
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  window.mbFrame = frame;
+  frame();
+})();
+
+</script>
+<!-- ALL JS FILES -->
+<script src="js/jquery-3.2.1.min.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<!-- ALL PLUGINS -->
+<script src="js/jquery.superslides.min.js"></script>
+<script src="js/images-loded.min.js"></script>
+<script src="js/isotope.min.js"></script>
+<script src="js/baguetteBox.min.js"></script>
+<script src="js/form-validator.min.js"></script>
+<script src="js/contact-form-script.js"></script>
+<script src="js/custom.js?v=20260727a"></script>
+<!-- Immediate navigation highlighting - runs before other scripts -->
+<script>
+(function() {
+  function highlightNav() {
+    try {
+      var pathname = window.location.pathname;
+      var href = window.location.href;
+      var pageName = '';
+      
+      // Extract page name from pathname (works for web URLs like /about, /menu, etc.)
+      // Remove leading/trailing slashes and get the last segment
+      var cleanPath = pathname.replace(/^\/+|\/+$/g, '');
+      if (cleanPath) {
+        var segments = cleanPath.split('/');
+        var lastSegment = segments[segments.length - 1];
+        // Remove .html if present
+        pageName = lastSegment.replace(/\.html$/i, '').toLowerCase();
+      }
+      
+      // Fallback: check href for .html files (for local file:// URLs)
+      if (!pageName && href.includes('.html')) {
+        var match = href.match(/\/([^\/]+)\.html/i);
+        if (match) {
+          pageName = match[1].toLowerCase();
+        }
+      }
+      
+      console.log('Nav highlight - pathname:', pathname, 'pageName:', pageName);
+      
+      if (pageName && (pageName === 'menu' || pageName === 'catering' || pageName === 'specials' || pageName === 'about')) {
+        // Find ALL nav links and check their hrefs
+        var allLinks = document.querySelectorAll('.navbar-nav a.nav-link, .side-menu a.nav-link');
+        allLinks.forEach(function(link) {
+          var linkHref = link.getAttribute('href');
+          if (!linkHref || linkHref.includes('onlineorders')) return;
+          
+          // Normalize link href
+          var normalizedLinkHref = linkHref.toLowerCase().replace(/^\/+/, '').replace(/\.html$/, '').replace(/\/$/, '');
+          
+          // Check if this link matches the current page
+          if (normalizedLinkHref === pageName) {
+            link.classList.add('active');
+            var navItem = link.closest('.nav-item');
+            if (navItem) {
+              navItem.classList.add('active');
+            }
+            // Force red color with inline style (highest priority)
+            link.style.setProperty('color', '#cf1818', 'important');
+            link.style.setProperty('font-weight', '600', 'important');
+            console.log('✓ Highlighted:', linkHref, 'for page:', pageName);
+          }
+        });
+      }
+    } catch(e) {
+      console.error('Nav highlight error:', e);
+    }
+  }
+  
+  // Run immediately
+  highlightNav();
+  
+  // Also run when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', highlightNav);
+  }
+  
+  // Run multiple times to catch dynamically created menus
+  setTimeout(highlightNav, 100);
+  setTimeout(highlightNav, 500);
+  setTimeout(highlightNav, 1500);
+  setTimeout(highlightNav, 3000);
+  
+  // Run on window load
+  window.addEventListener('load', function() {
+    setTimeout(highlightNav, 100);
+    setTimeout(highlightNav, 1000);
+  });
+})();
+</script>
+
+<!-- Menu navigation (category bar + detail views) -->
+<script>
+// Menu page: the overview, eight detail views and the category bar that ties them together.
+// Live site addresses stay the same (/menu and /menu/sandweech ...). Anywhere else (the prototype) it uses #sandweech.
+(function () {
+  var CATS = { sandweech: 'Sandweech', bowl: 'Bowl', sides: 'Sides & Chips', legacy: 'Legacy Menu', salads: 'Salads & Soup', minicombo: 'Mini Combo', kids: 'Kids Menu', desserts: 'Desserts' };
+  var PATH = /\/menu(\/|$)/.test(location.pathname);
+  var root = document.querySelector('.mn'), overview = document.getElementById('menu-overview'), hero = document.getElementById('menu-top');
+  var bar = document.querySelector('.mnbar'), nav = document.querySelector('.top-navbar .navbar');
+  var hide = ['kids-section', 'order-banner'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+  function href(c) { return PATH ? (c ? '/menu/' + c : '/menu') : (c ? '#' + c : location.pathname + location.search); }
+  function current() {
+    var m = PATH ? location.pathname.match(/\/menu\/([a-z]+)\/?$/) : [0, location.hash.slice(1)];
+    return m && CATS[m[1]] ? m[1] : null;
+  }
+  function render(c) {
+    root.classList.toggle('is-detail', !!c);
+    overview.hidden = !!c; hero.hidden = !!c;
+    hide.forEach(function (el) { el.style.display = c ? 'none' : ''; });
+    [].forEach.call(document.querySelectorAll('.menu-detail-page'), function (p) { p.classList.toggle('active', p.id === c + '-detail'); });
+    [].forEach.call(bar.querySelectorAll('a[data-cat]'), function (a) {
+      if (a.getAttribute('data-cat') === (c || '') && c) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = c ? CATS[c] + ' | Pita Way Menu' : 'Menu | Pita Way';
+    if (c) { // bring the open detail view's entrances in
+      [].forEach.call(document.querySelectorAll('#' + c + '-detail [data-in]'), function (e) { e.classList.add('is-in'); });
+      var a = bar.querySelector('a[aria-current]'); if (a && a.scrollIntoView) { var r = a.getBoundingClientRect(), b = bar.querySelector('.mnbar__in');
+        b.scrollLeft += r.left - b.getBoundingClientRect().left - (b.clientWidth - r.width) / 2; }
+    }
+  }
+  function go(c, push) {
+    if (push) history.pushState({ c: c }, '', href(c));
+    render(c);
+    window.scrollTo(0, 0);  // a detail view opens at its top, title in view
+    stuck();
+  }
+  // every category link (overview, bar, "On the Legacy menu", back links) goes through here
+  [].forEach.call(document.querySelectorAll('a[data-cat]'), function (a) { a.setAttribute('href', href(a.getAttribute('data-cat'))); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-cat]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); var c = a.getAttribute('data-cat') || null; if (c !== current() || c) go(c, c !== current());
+  });
+  addEventListener('popstate', function () { render(current()); });
+  if (!PATH) addEventListener('hashchange', function () { render(current()); });
+
+  // the bar tucks under the nav, wherever the nav ends (it changes height on some screens)
+  function place() { if (nav) document.documentElement.style.setProperty('--bar-top', Math.max(0, nav.getBoundingClientRect().bottom) + 'px'); }
+  function stuck() { var t = parseFloat(getComputedStyle(bar).top) || 0; bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= t + 1 && scrollY > 0); }
+  var ticking = false;
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; place(); stuck(); }); } }, { passive: true });
+  addEventListener('resize', function () { place(); stuck(); });
+  if (nav) document.documentElement.style.setProperty('--navh', nav.getBoundingClientRect().height + 'px');
+  place();
+
+  // drinks drop onto the table once, when they come into view
+  var d = document.querySelector('.mnd');
+  if (d) { if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { d.classList.add('is-on'); io.disconnect(); } }, { threshold: .3 }); io.observe(d); } else d.classList.add('is-on'); }
+
+  // the floating Order Now hides while another Order button is visible (no two red buttons on top of each other)
+  var fab = document.querySelector('.floating-order-btn');
+  if (fab && 'IntersectionObserver' in window) {
+    var seen = new Set();
+    var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); fab.classList.toggle('is-away', seen.size > 0); });
+    [].forEach.call(document.querySelectorAll('.mn .mb-btn, #order-banner .btn-custom'), function (b) { fio.observe(b); });
+  }
+  render(current()); stuck();
+  // older links and buttons on the site call these
+  window.showMenuDetail = function (c) { go(c, true); }; window.showMainMenu = function () { go(null, true); };
+  window.menuRouter = { navigateTo: window.showMenuDetail, navigateToMain: window.showMainMenu, showDetailPage: function (c) { render(c); }, showMainMenu: function () { render(null); } };
+})();
+
+</script>
+
+<!-- Side Menu JS -->
+<script>
+$(document).ready(function() {
+  // Create side menu elements
+  var sideMenu = $('<div class="side-menu"></div>');
+  var overlay = $('<div class="side-menu-overlay"></div>');
+  var closeButton = $('<button class="side-menu-close" aria-label="Close menu"></button>');
+  
+  // Create Order Now button for top of side menu
+  var orderBtnTop = $('<button class="order-now-btn-top" onclick="window.location.href=\'https://onlineorders.pitaway.com\'"></button>');
+  orderBtnTop.html('<img loading="lazy" src="images/WebiconPNG.png" alt="Order"><span class="nav-link">ORDER NOW</span>');
+  
+  // Clone the navbar nav to the side menu
+  var navClone = $('.navbar-nav').clone();
+  
+  // Add close button to side menu first
+  sideMenu.append(closeButton);
+  // Add Order Now button at top
+  sideMenu.append(orderBtnTop);
+  // Add navigation
+  sideMenu.append(navClone);
+  
+  // Insert side menu and overlay into the body
+  $('body').append(sideMenu);
+  $('body').append(overlay);
+  
+  // Toggle side menu on hamburger click
+  $('.navbar-toggler').on('click', function(e) {
+    e.preventDefault();
+    var expanded = $(this).attr('aria-expanded') === 'true';
+    $(this).attr('aria-expanded', !expanded);
+    
+    if (!expanded) {
+      // Open menu
+      overlay.addClass('active');
+      setTimeout(function() {
+        sideMenu.addClass('open');
+        $('body').css('overflow', 'hidden');
+      }, 50);
+    } else {
+      // Close menu
+      closeMenu();
+    }
+  });
+  
+  // Close menu when clicking the X button
+  closeButton.on('click', function(e) {
+    e.preventDefault();
+    closeMenu();
+  });
+  
+  // Close menu when clicking overlay
+  overlay.on('click', function() {
+    closeMenu();
+  });
+  
+  // Close menu when clicking a nav
+  sideMenu.find('.nav-link').not('.order-now-btn-top .nav-link').on('click', function() {
+    closeMenu();
+  });
+  
+  // Close menu function
+  function closeMenu() {
+    sideMenu.removeClass('open');
+    $('.navbar-toggler').attr('aria-expanded', 'false');
+    
+    // Delayed removal of overlay
+    setTimeout(function() {
+      overlay.removeClass('active');
+      $('body').css('overflow', '');
+    }, 250);
+  }
+  
+  // Prevent default behavior for links with '#' href
+  $('a[href="#"]').on('click', function(e) {
+    e.preventDefault();
+  });
+
+  // Handle window resize events
+  var resizeTimer;
+  $(window).on('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      if ($(window).width() > 1400) {
+        sideMenu.removeClass('open');
+        overlay.removeClass('active');
+        $('.navbar-toggler').attr('aria-expanded', 'false');
+        $('body').css('overflow', '');
+      }
+    }, 250);
+  });
+  
+  // Set initial menu height
+  var initialViewportHeight = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+  sideMenu.css('height', initialViewportHeight + 'px');
+  
+  // Update height on orientation change
+  $(window).on('orientationchange', function() {
+    setTimeout(function() {
+      var viewportHeight = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+      sideMenu.css('height', viewportHeight + 'px');
+    }, 200);
+  });
+  
+  // Update all "Order Now" links in the side menu as well
+  sideMenu.find('a:contains("Order Now")').attr('href', 'https://onlineorders.pitaway.com');
+  sideMenu.find('a:contains("FIND A PITA WAY")').attr('href', 'https://onlineorders.pitaway.com');
+});
+
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Use the correct selector for the menu page
+    const video = document.querySelector('.pw-catering-header.menu-hero video');
+    
+    if (video) {
+        // Force play on mobile if autoplay fails
+        video.play().catch(function(error) {
+            console.log('Autoplay failed:', error);
+        });
+        
+        // Additional mobile-specific handling
+        if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            video.load(); // Reload video element on mobile
+            setTimeout(() => {
+                video.play().catch(() => {
+                    // Silent fail
+                });
+            }, 100);
+        }
+    }
+});
+
+</script>
+
+
+
+
+
+
+
+
+  
+
+		<!-- Menu Structured Data -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Menu",
+				"name": "Pita Way Mediterranean Menu",
+				"description": "Fresh Mediterranean and Middle Eastern cuisine featuring customizable bowls, sandwiches, and catering options. All halal proteins available.",
+				"inLanguage": "en-US",
+				"menuAddOn": [
+					{
+						"@type": "MenuSection",
+						"name": "Sandweech",
+						"description": "Traditional rolled up sandwich on white pita bread with customizable proteins, toppings, and sauces",
+						"hasMenuItem": [
+							{
+								"@type": "MenuItem",
+								"name": "Grilled Chicken Sandweech",
+								"description": "Fresh & filling Mediterranean sandwich with halal grilled chicken",
+								"offers": {
+									"@type": "Offer",
+									"priceCurrency": "USD",
+									"availability": "https://schema.org/InStock"
+								},
+								"nutrition": {
+									"@type": "NutritionInformation",
+									"calories": "210-1220 calories"
+								}
+							}
+						]
+					},
+					{
+						"@type": "MenuSection",
+						"name": "Pita Way Bowl",
+						"description": "Choose a base, choose a protein and customize to perfection",
+						"hasMenuItem": [
+							{
+								"@type": "MenuItem",
+								"name": "Mediterranean Bowl",
+								"description": "All-in-one meal bowl with customizable base, protein, and toppings",
+								"offers": {
+									"@type": "Offer",
+									"priceCurrency": "USD",
+									"availability": "https://schema.org/InStock"
+								},
+								"nutrition": {
+									"@type": "NutritionInformation",
+									"calories": "100-2100 calories"
+								}
+							}
+						]
+					},
+					{
+						"@type": "MenuSection",
+						"name": "Kids Menu",
+						"description": "Perfect portions for little appetites - Kids eat free with adult entree purchase",
+						"hasMenuItem": [
+							{
+								"@type": "MenuItem",
+								"name": "Kids Bowl",
+								"description": "Mini rice bowls with chicken, gyro, or falafel - Kids 12 and under eat free",
+								"offers": {
+									"@type": "Offer",
+									"priceCurrency": "USD",
+									"price": "0.00",
+									"availability": "https://schema.org/InStock"
+								}
+							}
+						]
+					}
+				],
+				"hasMenuSection": [
+					{
+						"@type": "MenuSection",
+						"name": "Proteins",
+						"description": "Premium halal proteins including grilled chicken, gyro, falafel, and crispy chicken"
+					},
+					{
+						"@type": "MenuSection",
+						"name": "Sides & Chips",
+						"description": "Perfect complements including hummus, fries, fire fries, and fresh sides"
+					},
+					{
+						"@type": "MenuSection",
+						"name": "Legacy Menu",
+						"description": "Classic favorites and limited-time specials including Detroit-style shawarmas, wings, the Buffalo Chicken Wrap and the Cheesy Curry Bowl"
+					},
+					{
+						"@type": "MenuSection",
+						"name": "Salads & Soup",
+						"description": "Fattoush or custom salads with optional halal protein, plus house-made soup"
+					},
+					{
+						"@type": "MenuSection",
+						"name": "Desserts",
+						"description": "Limited-time desserts including Baklava Cheesecake and Caramel Dream Cake"
+					}
+				],
+				"provider": {
+					"@type": "Restaurant",
+					"name": "Pita Way",
+					"url": "https://pitaway.com",
+					"servesCuisine": ["Mediterranean", "Middle Eastern", "Halal"]
+				}
+			}
+			</script>
+		
+			<!-- Website Structured Data for Menu Page Sitelinks -->
+			<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebSite",
+				"name": "Pita Way Menu | Fresh Mediterranean Food",
+				"url": "https://pitaway.com/menu",
+				"mainEntity": {
+					"@type": "ItemList",
+					"itemListElement": [
+						{
+							"@type": "SiteNavigationElement",
+							"position": 1,
+							"name": "Sandweech",
+							"description": "Traditional rolled up sandwich on white pita bread - fresh & filling Mediterranean style",
+							"url": "https://pitaway.com/menu#sandweech"
+						},
+						{
+							"@type": "SiteNavigationElement",
+							"position": 2,
+							"name": "Bowl",
+							"description": "All-in-one customizable Mediterranean meal bowls with your choice of base and protein",
+							"url": "https://pitaway.com/menu#bowl"
+						},
+						{
+							"@type": "SiteNavigationElement",
+							"position": 3,
+							"name": "Kids Eat Free",
+							"description": "Mini rice bowls for kids 12 and under - completely free with adult entree purchase",
+							"url": "https://pitaway.com/menu#kids"
+						},
+						{
+							"@type": "SiteNavigationElement",
+							"position": 4,
+							"name": "Catering",
+							"description": "Family platters and party packs perfect for feeding groups of any size",
+							"url": "https://pitaway.com/catering"
+						},
+						{
+							"@type": "SiteNavigationElement",
+							"position": 5,
+							"name": "Order Online",
+							"description": "Order your fresh Mediterranean favorites online for pickup or delivery",
+							"url": "https://onlineorders.pitaway.com"
+						}
+					]
+				}
+			}
+			</script>
+		
+			<!-- Breadcrumb Structured Data -->
+			<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"position": 1,
+						"name": "Home",
+						"item": "https://pitaway.com"
+					},
+					{
+						"@type": "ListItem",
+						"position": 2,
+						"name": "Menu",
+						"item": "https://pitaway.com/menu"
+					}
+				]
+			}
+			</script>
+		
+			<!-- Restaurant Reference for Menu -->
+			<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Restaurant",
+				"name": "Pita Way",
+				"hasMenu": {
+					"@type": "Menu",
+					"name": "Pita Way Mediterranean Menu",
+					"url": "https://pitaway.com/menu"
+				},
+				"servesCuisine": ["Mediterranean", "Middle Eastern", "Halal"],
+				"priceRange": "$",
+				"address": {
+					"@type": "PostalAddress",
+					"addressRegion": "MI",
+					"addressCountry": "US"
+				},
+				"url": "https://pitaway.com",
+				"sameAs": [
+					"https://www.instagram.com/pitaway/?hl=en",
+					"https://www.facebook.com/PitaWayMI/",
+					"https://www.tiktok.com/@pitaway?lang=en",
+					"https://x.com/pitaway?lang=en"
+				]
+			}
+			</script>
+		
+			<!--[if lt IE 9]>
+			  <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+			  <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+			<![endif]-->
+		
+
+<script src="js/a11y.js?v=20261212" defer></script>
+<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b" href="m2b-people-video.html">1</a><a class="rb-b on" href="menu-page.html">2</a></nav>
+</body>
+<html>
+
+
+
+
+
+
