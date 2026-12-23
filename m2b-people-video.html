@@ -843,19 +843,6 @@
     .ppf { padding-top:20px; }
   }
   @media (prefers-reduced-motion: reduce) { .mb-js .pp-slot[data-in] { opacity:1 !important; transform:none !important; } }
-  /* ---------- Dec 22: red hand-drawn squiggle under "menu" in New on the menu; it draws itself in when the title arrives ---------- */
-  .sq { position:relative; display:inline-block; }
-  .sq__line { position:absolute; left:-4%; width:108%; bottom:-.16em; height:.24em; overflow:visible; pointer-events:none; }
-  .sq__line path { fill:none; stroke:#cf1818; stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
-  .mb-js .sq__line path { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1) .45s; }
-  .mb-js .is-in .sq__line path, .mb-still .sq__line path { stroke-dashoffset:0; }
-  .fli__row { margin-top:clamp(14px, 1.6vw, 20px) !important; }
-  @media (prefers-reduced-motion: reduce) { .mb-js .sq__line path { transition:none; stroke-dashoffset:0; } }
-  /* nav: the same squiggle under FIND A PITA WAY (phones / tablets, where that link shows) */
-  .top-navbar .find-location-btn .nav-link { position:relative; }
-  .top-navbar .find-location-btn .find-text, .top-navbar .find-location-btn .pita-text { padding-bottom:5px;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7' viewBox='0 0 14 7'%3E%3Cpath d='M0 3.5 Q3.5 0.6 7 3.5 T14 3.5' fill='none' stroke='%23cf1818' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom / 14px 7px; }
-  .top-navbar .find-location-btn .find-text { margin-right:0 !important; padding-right:.32em; } .top-navbar .find-location-btn .pita-text { margin-left:0 !important; }  /* one unbroken squiggle */
   /* ---------- titles where the red script word wraps under the line above: give it room so it never touches (audit Dec 22, 320-1440) ---------- */
   .cmc__title { line-height:1 !important; }
   .cmc__title em { display:inline-block; padding-top:.12em; line-height:.9; }
@@ -952,7 +939,7 @@
   <!-- New on the menu -->
   <section class="fli" aria-label="New on the menu">
     <div class="fl-wrap">
-      <h2 class="mb-title fli__title" data-in>New on the <em class="sq">menu<svg class="sq__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 8.5 C 22 3, 38 12, 58 7 S 96 2.5, 118 7.5 S 160 12, 178 6.5 S 194 4.5, 197 5.5"/></svg></em></h2>
+      <h2 class="mb-title fli__title" data-in>New on the <em>menu</em></h2>
       <div class="fli__row" data-in style="--d:.1"><span class="mb-plaque mb-plaque--wide">Just added</span></div>
     </div>
   </section>
