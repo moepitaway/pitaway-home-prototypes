@@ -218,6 +218,13 @@ body { background:#faf7f1 url('mb/marble.webp') repeat !important; background-si
   color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.45); }
 @media (max-height:520px) { .mb-hero .skip-to-menu-btn { display:none; } .mb-hero .pw-catering-overlay { padding-bottom:calc(var(--rise) + 28px) !important; } }
 
+/* ---------- guards against the old page stylesheets (design-c.css forces its own heading font) ---------- */
+.mb .mb-title { font-family:'Anton', 'Oswald', Impact, sans-serif !important; font-weight:400 !important; text-transform:uppercase !important; letter-spacing:.004em !important; }
+.mb .mb-title em { font-family:'Semringah', cursive !important; text-transform:none !important; font-style:normal !important; }
+.mb-btn--ghost { background:transparent !important; color:#161616 !important; border:2px solid #161616 !important; padding:13px 30px !important; }
+.mb-btn--ghost:hover { background:#161616 !important; color:#fff !important; }
+.mb-hero .a11y-vbtn { bottom:calc(var(--rise) + 16px) !important; right:18px !important; }
+
 /* ========================= Catering page (on top of sitewide.css) ========================= */
 :root { --s:clamp(64px, 7.4vw, 120px); --navh:104px; }
 @media (max-width:991px) { :root { --navh:80px; } }
@@ -1430,11 +1437,21 @@ $(document).ready(function() {
     var head = g.querySelector('.ctg__head'), barH = bar.offsetHeight, top = parseFloat(getComputedStyle(bar).top) || 0;
     var y = head.getBoundingClientRect().top + scrollY - (top + barH) - 24;
     window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // the nav can change size during the jump, so when scrolling has stopped, nudge the title to just under where the bar sits once stuck
+    // (measure the stuck spot, not the bar's current one: before the jump the bar is still in the page, lower down)
+    var settle = 0, moved = false, done = function () { removeEventListener('scroll', onScroll); place();
+        var stuckBottom = (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight, d = head.getBoundingClientRect().top - (stuckBottom + 24);
+        if (Math.abs(d) > 3) window.scrollBy({ top: d, behavior: 'auto' }); },
+      onScroll = function () { moved = true; clearTimeout(settle); settle = setTimeout(done, 180); };
+    addEventListener('scroll', onScroll, { passive: true });
+    setTimeout(function () { if (!moved) done(); }, 1200);  // the page was already there: check once
     history.replaceState(null, '', '#' + g.id);
   }); });
   var ticking = false;
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; place(); spy(); }); } }, { passive: true });
   addEventListener('resize', function () { place(); spy(); });
+  // the nav animates its size after scrolling starts or stops; re-measure when it finishes so the bar never sits under it
+  if (nav) nav.addEventListener('transitionend', function () { place(); spy(); });
   if (nav) document.documentElement.style.setProperty('--navh', nav.getBoundingClientRect().height + 'px');
   place(); spy();
 
@@ -1689,6 +1706,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script src="js/a11y.js?v=20261212" defer></script>
-<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b" href="m2b-people-video.html">1</a><a class="rb-b" href="menu-page.html">2</a><a class="rb-b on" href="catering-page.html">3</a></nav>
+<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b" href="m2b-people-video.html">1</a><a class="rb-b" href="menu-page.html">2</a><a class="rb-b on" href="catering-page.html">3</a><a class="rb-b" href="locations-page.html">4</a></nav>
 </body>
 </html>
