@@ -299,8 +299,7 @@
 	<div class="find-location-btn d-lg-none">
 	  <a class="nav-link" href="https://onlineorders.pitaway.com">
 		<img loading="lazy" src="images/location-icon.png" alt="Location">
-		<span class="find-text">FIND A</span>
-		<span class="pita-text">PITA WAY</span>
+		<span class="find-words"><span class="find-text">FIND A</span> <span class="pita-text">PITA WAY</span></span>
 	  </a>
 	</div>
 	
@@ -850,8 +849,8 @@
   .mb-js .is-in .swash__line, .mb-still .swash__line { clip-path:inset(0 0 0 0); }
   .fli__row { margin-top:clamp(16px, 1.8vw, 22px) !important; }
   @media (prefers-reduced-motion: reduce) { .mb-js .swash__line { transition:none; clip-path:none; } }
-  .top-navbar .find-location-btn .find-text { padding-bottom:6px; }  /* keeps FIND A level with PITA WAY */
-  .top-navbar .find-location-btn .pita-text { padding-bottom:6px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath fill='%23cf1818' d='M2 15.5 C 50 10.5, 140 6.6, 297 5.4 C 299.5 5.3 299.6 7 297.4 7.3 C 160 10.4, 72 15.8, 7 21.2 C 3.2 21.6 0.2 17 2 15.5 Z'/%3E%3C/svg%3E") no-repeat left bottom / 100% 6px; }
+  .top-navbar .find-location-btn .find-words { display:inline-flex; align-items:center; gap:.3em; padding-bottom:6px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath fill='%23cf1818' d='M2 15.5 C 50 10.5, 140 6.6, 297 5.4 C 299.5 5.3 299.6 7 297.4 7.3 C 160 10.4, 72 15.8, 7 21.2 C 3.2 21.6 0.2 17 2 15.5 Z'/%3E%3C/svg%3E") no-repeat left bottom / 100% 6px; }
+  .top-navbar .find-location-btn .find-words > span { margin:0 !important; }
   /* ---------- titles where the red script word wraps under the line above: give it room so it never touches (audit Dec 22, 320-1440) ---------- */
   .cmc__title { line-height:1 !important; }
   .cmc__title em { display:inline-block; padding-top:.12em; line-height:.9; }
