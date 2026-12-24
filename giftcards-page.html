@@ -2107,7 +2107,8 @@ $(document).ready(function() {
       // michiganLocations, or giftMichiganLocations on the Gift Cards page
       var slug = g.id.replace(/^gift/, '').replace('Locations', '').toLowerCase(), n = g.querySelectorAll('.location-card:not(.coming-soon)').length;
       if (!n) return;
-      [].forEach.call(document.querySelectorAll('[data-count="' + slug + '"]'), function (el) { el.textContent = el.closest('.lcbar') ? n : n + (n === 1 ? ' location' : ' locations'); });
+      [].forEach.call(document.querySelectorAll('[data-count="' + slug + '"]'), function (el) { var t = el.closest('.lcbar') ? String(n) : n + (n === 1 ? ' location' : ' locations');
+        if (el.textContent !== t) el.textContent = t; });  // write only when it changes: no change, no DOM mutation for other observers to react to
     });
   }
   function searching() { var u = document.getElementById('unifiedResults') || document.getElementById('giftUnifiedResults'); return !!(u && u.style.display !== 'none'); }
@@ -2115,7 +2116,7 @@ $(document).ready(function() {
   function place() { if (!nav || !bar) return; var t = Math.round(Math.max(0, nav.getBoundingClientRect().bottom)); if (t !== lastTop) { lastTop = t; bar.style.setProperty('--bar-top', t + 'px'); } }
   function spy() {
     if (!bar) return;
-    bar.hidden = searching();
+    var hide = searching(); if (bar.hidden !== hide) bar.hidden = hide;
     if (bar.hidden) return;
     var t = parseFloat(getComputedStyle(bar).top) || 0, br = bar.getBoundingClientRect();
     bar.classList.toggle('is-stuck', br.top <= t + 1 && scrollY > 0);
@@ -2152,7 +2153,17 @@ $(document).ready(function() {
   if (nav) nav.addEventListener('transitionend', function () { place(); spy(); });
   // the live script redraws the cards on search/clear; recount and re-check the bar whenever it does
   var list = document.querySelector('.lc-list');
-  if (list && 'MutationObserver' in window) new MutationObserver(function () { counts(); spy(); }).observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+  // Only real redraws count (cards added/removed, sections shown/hidden), batched to one update per frame. Our own count text and
+  // anything other scripts do (Google Tag Manager watches the page too) are ignored: reacting to those made an endless loop
+  // with GTM that froze the page on pitaway.com (Dec 24).
+  var queued = false;
+  function redrawn(recs) { return recs.some(function (r) {
+    if (r.target.closest && r.target.closest('[data-count]')) return false;
+    if (r.type === 'attributes') return true;
+    return [].some.call(r.addedNodes, function (x) { return x.nodeType === 1; }) || [].some.call(r.removedNodes, function (x) { return x.nodeType === 1; }); }); }
+  if (list && 'MutationObserver' in window) new MutationObserver(function (recs) {
+    if (queued || !redrawn(recs)) return; queued = true; requestAnimationFrame(function () { queued = false; counts(); spy(); });
+  }).observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
   function start() { if (nav && !scrollY) document.documentElement.style.setProperty('--navh', nav.getBoundingClientRect().height + 'px');  // again once the logo has loaded
     counts(); place(); spy(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else start();
