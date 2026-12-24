@@ -2605,12 +2605,13 @@ function shareLocation(locationData) {
 
   function counts() { // open stores per state, from the cards the live script drew
     [].forEach.call(document.querySelectorAll('.locations-grid[id$="Locations"]'), function (g) {
-      var slug = g.id.replace('Locations', ''), n = g.querySelectorAll('.location-card:not(.coming-soon)').length;
+      // michiganLocations, or giftMichiganLocations on the Gift Cards page
+      var slug = g.id.replace(/^gift/, '').replace('Locations', '').toLowerCase(), n = g.querySelectorAll('.location-card:not(.coming-soon)').length;
       if (!n) return;
       [].forEach.call(document.querySelectorAll('[data-count="' + slug + '"]'), function (el) { el.textContent = el.closest('.lcbar') ? n : n + (n === 1 ? ' location' : ' locations'); });
     });
   }
-  function searching() { var u = document.getElementById('unifiedResults'); return !!(u && u.style.display !== 'none'); }
+  function searching() { var u = document.getElementById('unifiedResults') || document.getElementById('giftUnifiedResults'); return !!(u && u.style.display !== 'none'); }
   function place() { if (nav) document.documentElement.style.setProperty('--bar-top', Math.max(0, nav.getBoundingClientRect().bottom) + 'px'); }
   function spy() {
     if (!bar) return;
@@ -2652,13 +2653,14 @@ function shareLocation(locationData) {
   // the live script redraws the cards on search/clear; recount and re-check the bar whenever it does
   var list = document.querySelector('.lc-list');
   if (list && 'MutationObserver' in window) new MutationObserver(function () { counts(); spy(); }).observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
-  function start() { counts(); place(); spy(); }
+  function start() { if (nav && !scrollY) document.documentElement.style.setProperty('--navh', nav.getBoundingClientRect().height + 'px');  // again once the logo has loaded
+    counts(); place(); spy(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else start();
   addEventListener('load', start);
 })();
 
 </script>
 <script src="js/a11y.js?v=20261212" defer></script>
-<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b" href="m2b-people-video.html">1</a><a class="rb-b" href="menu-page.html">2</a><a class="rb-b" href="catering-page.html">3</a><a class="rb-b on" href="locations-page.html">4</a><a class="rb-b" href="about-page.html">5</a><a class="rb-b" href="careers-page.html">6</a><a class="rb-b" href="specials-page.html">7</a></nav>
+<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b" href="m2b-people-video.html">1</a><a class="rb-b" href="menu-page.html">2</a><a class="rb-b" href="catering-page.html">3</a><a class="rb-b on" href="locations-page.html">4</a><a class="rb-b" href="about-page.html">5</a><a class="rb-b" href="careers-page.html">6</a><a class="rb-b" href="specials-page.html">7</a><a class="rb-b" href="giftcards-page.html">8</a></nav>
 </body>
 </html>
