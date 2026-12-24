@@ -877,6 +877,11 @@ body { background:#faf7f1 url('mb/marble.webp') repeat !important; background-si
 .caa__pad input[type=file]::file-selector-button { font-family:'Oswald', sans-serif; font-weight:600; letter-spacing:.07em; text-transform:uppercase; font-size:14px; border:2px solid #161616; background:transparent;
   color:#161616; border-radius:999px; padding:9px 18px; margin-right:14px; cursor:pointer; }
 .caa__pad input[type=file]::file-selector-button:hover { background:#161616; color:#fff; }
+.caa__pad .ca-age fieldset { border:0; margin:0; padding:0; min-width:0; }
+.caa__pad .ca-age legend { font-family:'Oswald', sans-serif; font-weight:600; font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:#3a332b; margin:0 0 8px; padding:0; width:auto; float:none; }
+.caa__pad label.ca-radio { display:inline-flex !important; align-items:center; gap:9px; margin:0 26px 0 0 !important; font-family:'Rubik', sans-serif !important; font-weight:400 !important; font-size:18px !important;
+  letter-spacing:0 !important; text-transform:none !important; color:#161616 !important; cursor:pointer; min-height:44px; }
+.caa__pad .ca-radio input { width:22px; height:22px; margin:0; accent-color:#cf1818; cursor:pointer; }
 .caa__pad .location-dropdowns { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; }
 .caa__pad #submitBtn { border:0 !important; cursor:pointer; margin-top:6px; width:auto !important; background:#cf1818 !important; color:#fff !important; border-radius:999px !important;
   padding:15px 32px !important; font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:17px !important; letter-spacing:.07em !important; text-transform:uppercase; }
@@ -991,7 +996,7 @@ body { background:#faf7f1 url('mb/marble.webp') repeat !important; background-si
         <ul class="caa__roles"><li>Crew Members</li><li>Shift Leaders</li><li>Assistant Managers</li><li>General Managers</li></ul>
         <h3 class="caa__h3">Growth &amp; training</h3>
         <p class="mb-text">Start your journey and advance your career with our comprehensive training</p>
-        <figure class="ca-print caa__photo"><img src="mb/people/team-900.webp" width="900" height="600" alt="A Pita Way team together in the kitchen" loading="lazy" decoding="async"></figure>
+        <figure class="ca-print caa__photo"><img src="mb/people/kenny-900.webp" srcset="mb/people/kenny-560.webp 560w, mb/people/kenny-900.webp 900w" sizes="(max-width: 991px) 80vw, 440px" width="900" height="1125" alt="A smiling Pita Way crew member behind the line" loading="lazy" decoding="async"></figure>
       </div>
       <div class="caa__pad" data-in style="--d:.12">
         <div id="emailjs-status"></div>
@@ -1011,6 +1016,7 @@ body { background:#faf7f1 url('mb/marble.webp') repeat !important; background-si
                             <label for="phone">Phone <span class="required">*</span></label>
                             <input type="tel" id="phone" name="phone" required>
                         </div>
+                        <div class="form-group ca-age"><fieldset><legend>Are you 18 or older? <span class="required">*</span></legend><label class="ca-radio"><input type="radio" name="over_18" value="Yes" required> Yes</label><label class="ca-radio"><input type="radio" name="over_18" value="No"> No</label></fieldset></div>
 
                         <!-- Location Dropdowns Section -->
                         <div class="location-dropdowns">
@@ -1918,6 +1924,13 @@ body { background:#faf7f1 url('mb/marble.webp') repeat !important; background-si
 // (the prototype must never email a test application to the hiring inbox).
 (function () {
   var n = document.querySelector('.top-navbar .navbar'); if (n) document.documentElement.style.setProperty('--navh', n.getBoundingClientRect().height + 'px');
+  // "Are you 18 or older?": the EmailJS template only prints fields it already names, so the answer also goes on the first line
+  // of the comments box (which the template does print). Runs first; strips an earlier copy if the form is sent again.
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (!f || f.id !== 'careersForm') return;
+    var pick = f.querySelector('input[name="over_18"]:checked'), c = document.getElementById('comments');
+    if (pick && c) c.value = '18 or older: ' + pick.value + '\n\n' + c.value.replace(/^18 or older: (Yes|No)\n\n/, '');
+  }, true);
   if (!/(^|\.)pitaway\.com$/.test(location.hostname)) {
     document.addEventListener('submit', function (e) {
       if (!e.target || e.target.id !== 'careersForm') return;
