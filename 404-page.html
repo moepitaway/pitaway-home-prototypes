@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Page Not Found | Pita Way</title>
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=20261212a">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+    <link rel="stylesheet" href="css/responsive.css?v=20260712">
+    <link rel="stylesheet" href="css/custom.css?v=20260712">
+    <link rel="stylesheet" href="css/design-c.css?v=20261212a">
+    
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Pita Way site-wide look (from the Dec 2026 homepage, Design 2B).
+   Every redesigned page loads this first, then its own page sheet.
+   Assembled Dec 22 2026 from the homepage sources (marble/base.css, m1 page CSS, m2-people/make.py). Edit here.
+   ========================================================================== */
+/* ===== Marble prototypes: shared base (canvas, type, plaques, buttons) ===== */
+.mb { --ink:#161616; --red:#cf1818; --red-d:#a50f0f; --plaque:#f8f2e6; --nav:108px;
+  position:relative; overflow:hidden; overflow:clip; color:var(--ink);
+  background:#faf7f1 url('mb/marble.webp') repeat; background-size:1500px auto; }
+@media (max-width:991px){ .mb { --nav:76px; background-size:1000px auto; } }
+/* soft hand-off into the white Our Menu section */
+.mb::after { content:""; position:absolute; left:0; right:0; bottom:0; height:120px; background:linear-gradient(rgba(255,255,255,0), #fff); pointer-events:none; z-index:0; }
+.mb > * { position:relative; z-index:1; }
+
+.mb-title { font-family:'Anton', 'Oswald', Impact, sans-serif; font-weight:400; text-transform:uppercase; line-height:.93; letter-spacing:.004em; color:var(--ink); margin:0; }
+.mb-title em { font-style:normal; color:var(--red); }
+.mb-plaque { display:inline-block; background:var(--plaque); color:var(--ink); border-radius:9px; padding:.62em 1.05em .56em;
+  font-family:'Oswald', sans-serif; font-weight:600; font-size:15px; line-height:1.1; text-transform:uppercase; letter-spacing:.015em; white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 1px 2px rgba(70,45,15,.16), 0 8px 18px rgba(70,45,15,.10); }
+.mb-plaque--wide { letter-spacing:.32em; padding-left:1.4em; padding-right:1.1em; font-size:14px; }
+.mb-plaque--sm { font-size:12.5px; padding:.55em .85em .5em; border-radius:7px; }
+.mb-food { display:block; max-width:100%; height:auto; filter:drop-shadow(0 14px 18px rgba(70,45,15,.20)) drop-shadow(0 3px 4px rgba(70,45,15,.12)); }
+.mb-btn { display:inline-flex; align-items:center; gap:10px; padding:15px 30px; border-radius:999px; background:var(--red); color:#fff !important; text-decoration:none !important;
+  font-family:'Oswald', sans-serif; font-weight:600; font-size:16px; letter-spacing:.06em; text-transform:uppercase; box-shadow:none; transition:background .25s ease, transform .25s ease; }
+.mb-btn:hover { background:var(--red-d); transform:translateY(-2px); }
+.mb-btn img { width:22px; height:auto; }
+.mb-btn--ghost { background:transparent; color:var(--ink) !important; box-shadow:inset 0 0 0 2px var(--ink); }
+.mb-btn--ghost:hover { background:var(--ink); color:#fff !important; }
+.mb-link { font-family:'Oswald', sans-serif; font-weight:600; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink) !important; text-decoration:none !important; border-bottom:2px solid var(--red); padding-bottom:3px; }
+.mb a:focus { outline:none; } .mb a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+/* reveal on enter (only once JS is running, so nothing can stay hidden) */
+.mb-js [data-in] { opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--d, 0) * 1s); }
+.mb-js [data-in].is-in { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) { .mb-js [data-in] { opacity:1; transform:none; transition:none; } }
+
+/* one marble table for the whole page */
+body { background:#faf7f1 url('mb/marble.webp') repeat !important; background-size:1500px auto !important; }
+@media (max-width:991px) { body { background-size:1000px auto !important; } }
+.mb { background:none; overflow:visible; }
+.mb::after { display:none; }
+.fl-wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
+.mb-food { filter:drop-shadow(0 7px 8px rgba(90,60,25,.14)); }
+.mb-btn { font-size:17px; padding:15px 32px; letter-spacing:.07em; box-shadow:none !important; }
+.mb-btn:hover { box-shadow:none !important; background:#a50f0f; }
+.mb-link { font-size:17px; }
+.mb-js .mb [data-in] { transform:translateY(20px); transition:opacity .7s ease, transform .9s cubic-bezier(.22,1,.36,1); transition-delay:calc(var(--d, 0) * 1s); }
+.mb-js .mb [data-in].is-in { opacity:1; transform:none; }
+/* one red word per title, in the brand script */
+.mb .mb-title em { font-family:'Semringah', cursive !important; font-style:normal; font-weight:400; text-transform:none; color:#cf1818 !important; font-size:1.12em; letter-spacing:0; line-height:.8; }
+/* tags and subtitles: plain red spaced capitals, no box */
+.mb-tag { display:inline-block; font-family:'Oswald', sans-serif; font-weight:600; font-size:clamp(15px, 1.4vw, 19px); letter-spacing:.16em; text-transform:uppercase; color:#cf1818; line-height:1.2; }
+.mb-text { font-family:'Rubik', sans-serif; font-size:clamp(17.5px, 1.5vw, 21px); line-height:1.55; color:#2a241e; }
+/* one tapered red brush stroke under a script word */
+  .swash { position:relative; display:inline-block; }
+  .swash__line { position:absolute; left:-3%; width:106%; bottom:-.2em; height:.22em; fill:#cf1818; overflow:visible; pointer-events:none; }
+  .mb-js .swash__line { clip-path:inset(0 100% 0 0); transition:clip-path .7s cubic-bezier(.65,0,.35,1) .45s; }
+  .mb-js .is-in .swash__line, .mb-still .swash__line { clip-path:inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .mb-js .swash__line { transition:none; clip-path:none; } }
+
+/* ---------- nav ---------- */
+  /* ---------- nav: the same marble as the page, Oswald links, red Order Now (not flat white) ---------- */
+  /* nav: the page's own marble color (sampled: #f8f4ee), slightly see-through with a soft blur, so it always blends with whatever is behind it */
+  .top-navbar .navbar { background:rgba(248,244,238,.97) !important; -webkit-backdrop-filter:blur(16px) saturate(1.15); backdrop-filter:blur(16px) saturate(1.15);
+    box-shadow:0 1px 0 rgba(120,90,50,.10), 0 16px 30px -22px rgba(60,40,15,.40) !important; border-radius:0 0 34px 34px !important; }
+  .top-navbar .navbar-nav .nav-item:not(.order-now-btn) .nav-link { font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:15.5px !important; letter-spacing:.09em !important;
+    text-transform:uppercase; color:#161616 !important; padding:8px 2px !important; margin:0 11px; background:linear-gradient(#cf1818, #cf1818) no-repeat left bottom / 0 2px; transition:color .2s ease, background-size .25s ease; }
+  .top-navbar .navbar-nav .nav-item:not(.order-now-btn) .nav-link:hover, .top-navbar .navbar-nav .nav-item.active .nav-link { color:#cf1818 !important; background-size:100% 2px; }
+  .top-navbar .order-now-btn { background:none !important; box-shadow:none !important; }
+  .top-navbar .order-now-btn .nav-link { display:inline-flex !important; align-items:center; gap:9px; background:#cf1818 !important; color:#fff !important; border-radius:999px !important;
+    font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:15.5px !important; letter-spacing:.08em !important; text-transform:uppercase; padding:11px 24px !important; box-shadow:none !important; }
+  .top-navbar .order-now-btn .nav-link:hover { background:#a50f0f !important; }
+  .top-navbar .order-now-btn .nav-link img { width:20px; height:auto; margin:0 !important; }
+  .top-navbar .find-location-btn .find-text, .top-navbar .find-location-btn .pita-text { font-family:'Oswald', sans-serif !important; font-weight:600 !important; letter-spacing:.08em; }
+  .top-navbar .find-location-btn .pita-text { color:#cf1818 !important; }
+  @media (max-width:991px) { .top-navbar .navbar { border-radius:0 0 26px 26px !important; } }
+  .top-navbar .find-location-btn .find-words { display:inline-flex; align-items:center; gap:.3em; padding-bottom:6px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath fill='%23cf1818' d='M2 15.5 C 50 10.5, 140 6.6, 297 5.4 C 299.5 5.3 299.6 7 297.4 7.3 C 160 10.4, 72 15.8, 7 21.2 C 3.2 21.6 0.2 17 2 15.5 Z'/%3E%3C/svg%3E") no-repeat left bottom / 100% 6px; }
+  .top-navbar .find-location-btn .find-words > span { margin:0 !important; }
+
+/* ---------- Order More / Save More banner title: bold Anton words, the highlight in yellow script ---------- */
+  /* Save More title matches "Pull up a chair": bold Anton words, the highlight in yellow script */
+  body .qt-box.qt-background p.lead strong { font-family:'Anton', 'Oswald', sans-serif !important; font-weight:400 !important; text-transform:uppercase !important; letter-spacing:.004em !important;
+    font-size:clamp(40px, 4.6vw, 70px) !important; line-height:.95 !important; color:#fff !important; }
+  body .qt-box.qt-background p.lead strong .highlight { font-family:'Semringah', cursive !important; text-transform:none !important; font-size:1.12em; color:#ffde17 !important; letter-spacing:0 !important; }
+
+/* ---------- footer ---------- */
+  /* footer: bigger text, and the footer's gray runs to the very bottom (its pattern image now covers the whole footer) */
+  .footer-area { background-color:#242223 !important; background-size:cover !important; background-position:center top !important; }
+  .footer-area .footer-nav li a, .footer-area .footer-nav a { font-size:18px !important; letter-spacing:.05em !important; }
+  .footer-area .company-name, .footer-area .company-name a { font-size:16px !important; line-height:1.7 !important; }
+  @media (max-width:991px) { .footer-area .footer-nav li a, .footer-area .footer-nav a { font-size:18px !important; } .footer-area .company-name, .footer-area .company-name a { font-size:15.5px !important; } }
+
+  @media (min-width:992px) {
+    .footer-area .desktop-footer { align-items:center; }
+    .footer-area .desktop-footer > div:nth-child(1) { flex:0 0 20%; max-width:20%; }
+    .footer-area .desktop-footer > div:nth-child(2) { flex:0 0 46%; max-width:46%; }
+    .footer-area .desktop-footer > div:nth-child(3), .footer-area .desktop-footer > div:nth-child(4) { flex:0 0 17%; max-width:17%; }
+    .footer-area .desktop-footer .footer-nav { display:grid !important; grid-template-columns:repeat(3, auto); justify-content:center; gap:12px 28px; margin:0; padding:0; }
+    .footer-area .desktop-footer .footer-nav li { margin:0 !important; padding:0 !important; text-align:center; }
+    .footer-area .desktop-footer .footer-nav a { font-size:clamp(16px, 1.25vw, 18px) !important; white-space:nowrap; }
+  }
+  @media (min-width:1280px) { .footer-area .desktop-footer .footer-nav { grid-template-columns:repeat(6, auto); gap:12px clamp(16px, 1.6vw, 26px); } }
+
+
+/* Kids Eat Free sits on the marble */
+.kfc, section.kfc { background:transparent !important; border-top:0 !important; }
+
+/* ---------- page openings (the photo or video hero on top of each page) ----------
+   Sized by their own content and the screen, never by a fixed height + fixed gap: the words always start below the nav,
+   the button never meets "Skip to menu", and the marble that rises over the bottom never covers either.
+   --navh is measured by the page script; --rise is how far the marble panel comes up over the hero. */
+:root { --rise:64px; }
+@media (max-width:767px) { :root { --rise:40px; } }
+.mb-hero { position:relative; height:auto !important; max-height:none !important; min-height:clamp(440px, 78vh, 860px); min-height:clamp(440px, 78svh, 860px);
+  display:flex; flex-direction:column; overflow:hidden; border-bottom:0 !important; margin:0 !important; }
+.mb-hero > img, .mb-hero > video { position:absolute !important; top:0 !important; left:0 !important; width:100% !important; height:100% !important; object-fit:cover; }
+.mb-hero .pw-catering-overlay { position:relative !important; top:auto !important; left:auto !important; height:auto !important; flex:1 0 auto; display:flex; align-items:center;
+  padding:calc(var(--navh, 104px) + clamp(18px, 4vh, 48px)) 0 calc(var(--rise) + clamp(84px, 11vh, 120px)) !important; }
+.mb-hero .pw-catering-content { padding:0 20px !important; }
+.mb-hero .pw-catering-content h1 { font-size:clamp(38px, min(6.2vw, 10vh), 92px) !important; line-height:1.02 !important; margin:0 0 clamp(10px, 2vh, 18px) !important; }
+.mb-hero .pw-catering-content p { font-size:clamp(16px, min(1.5vw, 2.6vh), 21px) !important; line-height:1.5 !important; margin:0 auto clamp(16px, 3vh, 30px) !important; }
+.mb-hero .pw-catering-content p:last-child { margin-bottom:0 !important; }
+.mb-hero .cater-now-btn { display:inline-flex !important; align-items:center; gap:10px; background:#cf1818 !important; border:0 !important; color:#fff !important; box-shadow:none !important;
+  font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:clamp(16px, 2.2vh, 18px) !important; letter-spacing:.07em !important; text-transform:uppercase;
+  padding:clamp(12px, 1.9vh, 16px) clamp(26px, 3vw, 36px) !important; border-radius:999px !important; transition:background .25s ease, transform .25s ease; }
+.mb-hero .cater-now-btn:hover { background:#a50f0f !important; transform:translateY(-2px); }
+.mb-hero .cater-now-btn img { position:static !important; display:block; width:24px !important; height:auto !important; margin:0 !important; transform:none !important; }
+.mb-hero .skip-to-menu-btn { bottom:calc(var(--rise) + clamp(14px, 2.6vh, 28px)) !important; font-family:'Oswald', sans-serif; font-weight:600; letter-spacing:.12em; text-transform:uppercase; font-size:14px;
+  color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.45); white-space:nowrap; }
+@media (max-height:520px) { .mb-hero .skip-to-menu-btn { display:none; } .mb-hero .pw-catering-overlay { padding-bottom:calc(var(--rise) + 28px) !important; } }
+
+/* ---------- guards against the old page stylesheets (design-c.css forces its own heading font) ---------- */
+.mb .mb-title { font-family:'Anton', 'Oswald', Impact, sans-serif !important; font-weight:400 !important; text-transform:uppercase !important; letter-spacing:.004em !important; }
+.mb .mb-title em { font-family:'Semringah', cursive !important; text-transform:none !important; font-style:normal !important; }
+.mb-btn--ghost { background:transparent !important; color:#161616 !important; border:2px solid #161616 !important; padding:13px 30px !important; }
+.mb-btn--ghost:hover { background:#161616 !important; color:#fff !important; }
+.mb-hero .a11y-vbtn { bottom:calc(var(--rise) + 16px) !important; right:18px !important; }
+
+/* ========================= Privacy / Terms / Accessibility + 404 (on top of sitewide.css) ========================= */
+:root { --navh:104px; }
+@media (max-width:991px) { :root { --navh:80px; } }
+.lg { display:flow-root; position:relative; padding:calc(var(--navh) + clamp(40px, 5vw, 80px)) 0 clamp(64px, 7vw, 110px); }
+.lg-head { max-width:1180px; margin:0 auto clamp(30px, 3.6vw, 54px); }
+.lg-title { font-size:clamp(52px, 7.4vw, 118px); }
+.lg-lead { margin:18px 0 0; max-width:680px; }
+.lg-updated { font-family:'Oswald', sans-serif; font-weight:600; font-size:15px; letter-spacing:.12em; text-transform:uppercase; color:#cf1818; margin:14px 0 0; }
+.lg-in { max-width:1180px; margin:0 auto; }
+.lg-in--toc { display:grid; grid-template-columns:minmax(230px, .3fr) minmax(0, 1fr); gap:clamp(30px, 5vw, 80px); align-items:start; }
+/* on this page */
+.lg-toc { position:sticky; top:calc(var(--navh) + 24px); max-height:calc(100vh - var(--navh) - 48px); overflow:auto; scrollbar-width:thin; padding-right:6px; }
+.lg-toc summary { list-style:none; cursor:default; font-family:'Oswald', sans-serif; font-weight:600; font-size:15px; letter-spacing:.12em; text-transform:uppercase; color:#161616; padding:0 0 10px; border-bottom:3px solid #161616; }
+.lg-toc summary::-webkit-details-marker { display:none; }
+.lg-toc ol { list-style:none; margin:0; padding:0; }
+.lg-toc li { border-bottom:1px solid rgba(22,22,22,.14); }
+.lg-toc a { display:block; padding:9px 0 8px; font-family:'Rubik', sans-serif; font-size:15px; line-height:1.35; color:#3a332b !important; text-decoration:none !important; transition:color .2s ease; }
+.lg-toc a:hover { color:#cf1818 !important; }
+.lg-toc a[aria-current="true"] { color:#cf1818 !important; font-weight:500; box-shadow:inset 3px 0 0 #cf1818; padding-left:12px; }
+.lg-toc a:focus-visible { outline:3px solid #161616; outline-offset:2px; }
+/* the document */
+.lg-doc { max-width:780px; font-family:'Rubik', sans-serif; font-size:clamp(16.5px, 1.2vw, 18px); line-height:1.65; color:#2a241e; }
+.lg-sec { padding:0 0 clamp(22px, 2.4vw, 34px); scroll-margin-top:calc(var(--navh) + 24px); }
+.lg-sec + .lg-sec { border-top:1px solid rgba(22,22,22,.16); padding-top:clamp(22px, 2.4vw, 34px); }
+.lg-doc .lg-h2 { font-family:'Anton', 'Oswald', sans-serif !important; font-weight:400 !important; font-size:clamp(26px, 2.4vw, 36px) !important; line-height:1.05 !important; text-transform:uppercase;
+  color:#161616 !important; margin:0 0 14px !important; text-align:left !important; letter-spacing:.004em !important; }
+.lg-doc .lg-h2::after, .lg-doc h3::after { display:none !important; }
+.lg-doc h3 { font-family:'Oswald', sans-serif !important; font-weight:600 !important; font-size:clamp(17px, 1.3vw, 19px) !important; letter-spacing:.08em !important; text-transform:uppercase; color:#161616 !important; margin:1.4em 0 .5em !important; }
+.lg-doc p { margin:0 0 1em; color:#2a241e !important; font-size:inherit !important; line-height:inherit !important; }
+.lg-doc ul, .lg-doc ol { margin:0 0 1.1em; padding-left:1.2em; }
+.lg-doc li { margin:0 0 .45em; color:#2a241e; }
+.lg-doc li::marker { color:#cf1818; }
+.lg-doc strong { color:#161616; font-weight:600; }
+.lg-doc a { color:#cf1818 !important; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+@media (max-width:991px) {
+  .lg-in--toc { grid-template-columns:1fr; gap:26px; }
+  .lg-toc { position:static; max-height:none; overflow:visible; padding:0; }
+  .lg-toc__box { background:#fffdf8; border-radius:6px; padding:14px 18px 6px; box-shadow:0 1px 2px rgba(60,40,15,.12), 0 18px 34px -22px rgba(60,40,15,.40); }
+  .lg-toc summary { cursor:pointer; border-bottom:0; padding:2px 0 10px; display:flex; justify-content:space-between; align-items:center; }
+  .lg-toc summary::after { content:""; width:10px; height:10px; border-right:2px solid #161616; border-bottom:2px solid #161616; transform:rotate(45deg) translateY(-3px); transition:transform .2s ease; }
+  .lg-toc details[open] summary::after { transform:rotate(-135deg) translateY(-2px); }
+  .lg-toc details[open] summary { border-bottom:2px solid #161616; margin-bottom:2px; }
+  .lg-toc a[aria-current="true"] { box-shadow:none; padding-left:0; }
+}
+@media (max-width:560px) { .fl-wrap { padding:0 18px; } }
+
+/* ---------- 404 ---------- */
+body.nf-body { margin:0; background:#faf7f1; }
+.nf { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:48px 20px 40px; overflow:hidden; }
+.nf__logo img { display:block; width:clamp(130px, 14vw, 180px); height:auto; margin:0 auto clamp(24px, 3vw, 40px); }
+.nf__title { font-size:clamp(50px, 8vw, 120px); }
+.nf__text { margin:18px auto 28px; max-width:520px; }
+.nf__acts { display:flex; justify-content:center; flex-wrap:wrap; gap:12px 14px; }
+.nf__more { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 30px; margin:24px 0 0; }
+.nf__food { width:clamp(170px, 20vw, 260px); height:auto; margin-top:clamp(26px, 4vh, 48px); }
+@media (max-height:640px) { .nf__food { display:none; } }
+
+</style>
+</head>
+<body class="nf-body">
+    <main class="mb nf" id="main-content">
+  <a class="nf__logo" href="m2b-people-video.html"><img src="images/logo.png?v=20260624" alt="Pita Way home" width="1000" height="665"></a>
+  <h1 class="mb-title nf__title">Page not <em class="swash">found<svg class="swash__line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 15.5 C 50 10.5, 140 6.6, 297 5.4 C 299.5 5.3 299.6 7 297.4 7.3 C 160 10.4, 72 15.8, 7 21.2 C 3.2 21.6 0.2 17 2 15.5 Z"/></svg></em></h1>
+  <p class="mb-text nf__text">Sorry, the page you're looking for doesn't exist or has been moved.</p>
+  <div class="nf__acts">
+    <a class="mb-btn" href="m2b-people-video.html">Go Home</a>
+    <a class="mb-btn mb-btn--ghost" href="menu-page.html">View Menu</a>
+  </div>
+  <p class="nf__more"><a class="mb-link" href="locations-page.html">Find a Location</a><a class="mb-link" href="https://onlineorders.pitaway.com">Order online</a></p>
+  <img class="nf__food mb-food" src="menu-images/newbowl.png" alt="" width="720" height="720" loading="lazy">
+</main>
+<script src="js/a11y.js?v=20261212" defer></script>
+<style>.rbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);font:600 13px/1 system-ui,sans-serif;color:#bbb}.rbar a{color:#fff;text-decoration:none}.rbar .rb-all{padding:8px 10px;border-radius:8px;background:#333}.rbar .rb-b{min-width:32px;height:30px;display:grid;place-items:center;border-radius:8px;background:#333}.rbar .rb-b.on{background:#cf1818}footer.footer-area{padding-bottom:98px !important}</style><nav class="rbar" aria-label="Prototype review"><a class="rb-all" href="index.html">&larr; Back</a><span>Draft for review &middot; not live</span><a class="rb-b" href="m2b-people-video.html">1</a><a class="rb-b" href="menu-page.html">2</a><a class="rb-b" href="catering-page.html">3</a><a class="rb-b" href="locations-page.html">4</a><a class="rb-b" href="about-page.html">5</a><a class="rb-b" href="careers-page.html">6</a><a class="rb-b" href="specials-page.html">7</a><a class="rb-b" href="giftcards-page.html">8</a><a class="rb-b" href="contact-page.html">9</a><a class="rb-b" href="blogs-page.html">10</a></nav>
+</body>
+</html>
